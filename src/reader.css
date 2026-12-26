@@ -397,6 +397,35 @@ details[open] summary {
   border-left: 0;
   border-top: 1px solid var(--line);
 }
+.coordinate-form {
+  display: grid;
+  gap: 13px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.coordinate-form label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.coordinate-form input {
+  width: 100%;
+  display: block;
+  min-width: 0;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #adc1b3;
+  border-radius: 8px;
+  font-size: 16px;
+  padding: 8px 10px;
+  margin-top: 5px;
+}
+.coordinate-form [role='alert'] {
+  color: #953517;
+}
+.activity-address,
+.paper-note {
+  display: none;
+}
 .note textarea {
   width: 100%;
   resize: vertical;
@@ -1296,7 +1325,16 @@ input::placeholder {
   .foot-actions,
   .notice,
   .lesson-wrap aside,
-  .mini-lab,
+  .lesson-wrap .practise-skill,
+  .lesson-wrap .quiz .meta,
+  .lesson-wrap .feedback small,
+  .note textarea,
+  .note small,
+  .mini-lab .workbench,
+  .mini-lab .setup-link,
+  .mini-lab .lab-analysis,
+  .mini-lab details:not([open]),
+  .task details:not([open]),
   .btn,
   .icon,
   .bottom-nav,
@@ -1314,6 +1352,13 @@ input::placeholder {
     width: 100%;
     padding: 0;
   }
+  .activity-address {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #222;
+    font: 10pt var(--mono);
+    margin-top: 10pt;
+  }
   .panel,
   .example,
   .prose .task {
@@ -1330,13 +1375,32 @@ input::placeholder {
   .prose p.concept,
   .prose,
   .prose details,
-  .note textarea {
+  .paper-note {
     font-size: 12pt;
   }
-  .note textarea {
-    border: 0;
-    field-sizing: content;
+  .prose p,
+  .prose p.concept {
+    line-height: 1.46;
+  }
+  .quiz.panel .minor {
+    margin-block: 8pt;
+    font-size: 14pt;
+  }
+  .quiz .options {
+    gap: 4pt;
+  }
+  .quiz .options button {
+    padding: 3pt 6pt;
+  }
+  .paper-note {
+    display: block;
     min-height: 5em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .paper-note:empty::before {
+    content: 'Record your prediction and explain what you observed.';
+    font-size: 10pt;
   }
   .plot > svg {
     width: 65%;

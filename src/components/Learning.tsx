@@ -299,6 +299,9 @@ function Activity({ activity }: Pick<Lesson, 'activity'>) {
       )}
       <h2>{title}</h2>
       <p>{prompt}</p>
+      <small className="activity-address">
+        {location.origin + location.pathname + '#/' + route}
+      </small>
       {lab ? (
         <>
           <button className="textlink" aria-expanded={open} onClick={() => setOpen(!open)}>

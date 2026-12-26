@@ -19,6 +19,15 @@ export const position =
     value.length === 2 &&
     range(-180, 180, step)(value[0]) &&
     range(-90, 90, step)(value[1])
+// The worksheet asks for latitude first. Data exports use longitude first.
+export function readCoordinates(latitude: string, longitude: string): [number, number] | null {
+  const parse = (raw: string) => {
+    const value = raw.trim().replace('−', '-').replace(',', '.')
+    return /^[+-]?(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/.test(value) ? Number(value) : NaN
+  }
+  const pair: [number, number] = [parse(longitude), parse(latitude)]
+  return position(0.01)(pair) ? pair : null
+}
 export const traverseLegs: Check = (value) =>
   Array.isArray(value) &&
   value.length === 4 &&

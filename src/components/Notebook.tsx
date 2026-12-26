@@ -167,6 +167,7 @@ export function Note({
           })
         }}
       />
+      <div className="paper-note">{value}</div>
       <small>
         {volatile ? 'Session only' : value ? 'Saved in this browser' : 'Private to this browser'} ·{' '}
         {value.length.toLocaleString()} / 12,000

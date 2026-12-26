@@ -45,8 +45,9 @@
 .map-key span:nth-child(4) i {
   width: 6px;
   height: 15px;
-  background: #073f36;
-  border: none;
+  /* Keep the bar visible when printing without background colours. */
+  border-top: none;
+  border-left: 6px solid #073f36;
 }
 .campus-choices {
   padding: 20px 24px;

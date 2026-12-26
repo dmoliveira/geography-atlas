@@ -1,6 +1,6 @@
-import { useMemo, useRef, type PointerEvent } from 'react'
+import { useMemo, useRef, useState, useEffect, type PointerEvent } from 'react'
 import { useSetting } from './Settings'
-import { oneOf, range, position } from './parameters'
+import { oneOf, range, position, readCoordinates } from './parameters'
 import {
   geoContains,
   geoDistance,
@@ -259,6 +259,73 @@ export function WorldMap({
   )
 }
 const roundPoint = (xy: XY): XY => [+xy[0].toFixed(2), +xy[1].toFixed(2)]
+function ExactFields({
+  point: [x, y],
+  target,
+  place,
+}: {
+  point: XY
+  target: string
+  place: (p: XY) => void
+}) {
+  const [lat, north] = useState(String(y))
+  const [lon, east] = useState(String(x))
+  const [invalid, warn] = useState(false)
+  useEffect(() => {
+    north(String(y))
+    east(String(x))
+    warn(false)
+  }, [x, y])
+  return (
+    <form
+      className="coordinate-form"
+      onSubmit={(e) => {
+        e.preventDefault()
+        const pair = readCoordinates(lat, lon)
+        warn(pair === null)
+        if (pair) place(pair)
+      }}
+    >
+      <p>Use signed degrees with up to two decimal places. South and west are negative.</p>
+      <label>
+        Latitude · −90 to 90
+        <input
+          aria-label="Exact latitude"
+          value={lat}
+          autoComplete="off"
+          onChange={(e) => {
+            warn(false)
+            north(e.target.value)
+          }}
+        />
+      </label>
+      <label>
+        Longitude · −180 to 180
+        <input
+          aria-label="Exact longitude"
+          value={lon}
+          autoComplete="off"
+          onChange={(e) => {
+            warn(false)
+            east(e.target.value)
+          }}
+        />
+      </label>
+      {invalid && (
+        <p role="alert">
+          Check both ranges. Enter numbers such as −12 and −77 without degree symbols.
+        </p>
+      )}
+      <button className="btn line" type="submit">
+        Place marker {target}
+      </button>
+      <small aria-live="polite">
+        Marker {target} is at {coords([x, y])}.
+      </small>
+    </form>
+  )
+}
+
 export function Globe() {
   const [view, setView] = useSetting<View>('view', 'Globe', oneOf(projections))
   const [center, setCenter] = useSetting<XY>('center', [10, 25], position(0))
@@ -323,6 +390,10 @@ export function Globe() {
                 ))}
             </select>
           </label>
+          <details>
+            <summary>Enter exact coordinates</summary>
+            <ExactFields key={target} point={point} target={target} place={(p) => pick(p, true)} />
+          </details>
           <Slider
             title="Latitude"
             value={point[1]}

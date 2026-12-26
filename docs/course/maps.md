@@ -46,7 +46,7 @@ Stretch a string around the equator. Latitude measures angular position north or
 
 **Worked example** An approximate location for Sydney is 33.87° S, 151.21° E. In latitude-first notation that becomes (−33.87, 151.21). GeoJSON stores the same point as [151.21, −33.87]. Always label the order when passing a pair to software.
 
-**Try it** Write out 12° S, 77° W as signed latitude then longitude. In the globe lab put marker A there. Set marker B to the same longitude and move it 24 degrees north of A. Which line do you cross?
+**Try it** Write out 12° S, 77° W as signed latitude then longitude. In the globe lab, select marker A. Open “Enter exact coordinates” and type the two numbers. Set marker B to the same longitude and move it 24 degrees north of A. Which line do you cross?
 
 <details>
 <summary>Compare your approach</summary>
@@ -286,7 +286,7 @@ On a sphere the shortest surface path between two non-opposite points follows th
 
 **Worked example** A one-degree arc along a meridian has length 6,371 × π ÷ 180 ≈ 111.2 km using a spherical Earth of radius 6,371 km. A degree along the parallel at 60° latitude covers only about 55.6 km because that parallel has half the equatorial radius.
 
-**Try it** Put A at (0°, 0°) and B at (0°, 10°) in latitude-first order. Estimate the distance and check Shortest arc. Raise both latitudes to 60° N. Compare the new reading with your estimate for a 10° trip along that parallel. Why do they differ?
+**Try it** On the globe, open “Enter exact coordinates”. In latitude-first order, put A at (0°, 0°) and B at (0°, 10°). Estimate the distance and check Shortest arc. Raise both latitudes to 60° N. Compare the new reading with your estimate for a 10° trip along that parallel. Why do they differ?
 
 <details>
 <summary>Compare your approach</summary>
