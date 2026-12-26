@@ -23,6 +23,15 @@ The outlines are generalised. Small features may be absent. The educational
 locations are approximate, and boundaries do not express a political position.
 Lab scenarios use simplified or synthetic examples for classroom use.
 
+Global city comparisons · January 1991 through December 2020
+Data from NASA Langley Research Center's POWER project, funded through the
+NASA Earth Science Division. Source grid from MERRA-2, POWER Climatology API
+v2.10.2, accessed 2026/12/26. T2M and PRECTOTCORR for 24 sample points
+are reformatted as monthly series. Annual depths, comparisons and water
+balances are TerraLab calculations. No NASA endorsement is implied.
+https://power.larc.nasa.gov/docs/services/api/temporal/climatology/
+https://github.com/dmoliveira/geography-atlas/tree/main/data
+
 English read-aloud uses the browser's speech service. Its availability and
 handling of text depend on your device and selected voice.
 No private notes or progress are included in speech.
