@@ -19,8 +19,8 @@ function chunks(text: string) {
 export function Listen({ text, label = 'Listen' }: { text: string; label?: string }) {
   const supported =
     typeof window !== 'undefined' &&
-    'speechSynthesis' in window &&
-    'SpeechSynthesisUtterance' in window
+    typeof window.speechSynthesis?.speak === 'function' &&
+    typeof window.SpeechSynthesisUtterance === 'function'
   const [state, set] = useState<'idle' | 'playing' | 'paused' | 'failed'>('idle')
   const playId = useRef(0)
   const speech = useRef<SpeechSynthesisUtterance | null>(null)
@@ -28,13 +28,21 @@ export function Listen({ text, label = 'Listen' }: { text: string; label?: strin
   const stop = () => {
     ++playId.current
     if (speech.current && supported) {
-      speechSynthesis.cancel()
       speech.current = null
+      try {
+        speechSynthesis.cancel()
+      } catch {
+        /* The device speech service closed. */
+      }
     }
   }
   useEffect(() => () => stop(), [text])
   if (!supported)
     return <small>Read-aloud needs browser speech support. The full text is below.</small>
+  function failed() {
+    stop()
+    set('failed')
+  }
   function begin() {
     stop()
     const token = playId.current,
@@ -47,25 +55,30 @@ export function Listen({ text, label = 'Listen' }: { text: string; label?: strin
         speech.current = null
         return
       }
-      const u = new SpeechSynthesisUtterance(line)
-      u.lang = 'en'
-      u.rate = rate
-      const voices = speechSynthesis.getVoices().filter((v) => v.lang.startsWith('en'))
-      const voice = voices.find((v) => v.localService) ?? voices[0]
-      if (voice) u.voice = voice
-      u.onend = read
-      u.onerror = () => {
-        if (token === playId.current) {
-          set('failed')
-          speech.current = null
+      try {
+        const u = new SpeechSynthesisUtterance(line)
+        u.lang = 'en'
+        u.rate = rate
+        const voices = speechSynthesis.getVoices().filter((v) => v.lang.startsWith('en'))
+        const voice = voices.find((v) => v.localService) ?? voices[0]
+        if (voice) u.voice = voice
+        u.onend = read
+        u.onerror = () => {
+          if (token === playId.current) failed()
         }
+        speech.current = u
+        speechSynthesis.speak(u)
+      } catch {
+        failed()
       }
-      speech.current = u
-      speechSynthesis.speak(u)
     }
-    speechSynthesis.resume()
-    set('playing')
-    read()
+    try {
+      speechSynthesis.resume()
+      set('playing')
+      read()
+    } catch {
+      failed()
+    }
   }
   const active = state === 'playing' || state === 'paused'
   return (
@@ -75,12 +88,16 @@ export function Listen({ text, label = 'Listen' }: { text: string; label?: strin
           <button
             className="btn line"
             onClick={() => {
-              if (state === 'paused') {
-                speechSynthesis.resume()
-                set('playing')
-              } else {
-                speechSynthesis.pause()
-                set('paused')
+              try {
+                if (state === 'paused') {
+                  speechSynthesis.resume()
+                  set('playing')
+                } else {
+                  speechSynthesis.pause()
+                  set('paused')
+                }
+              } catch {
+                failed()
               }
             }}
           >
