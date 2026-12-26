@@ -1,0 +1,38 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { decode, blank, answer, setComplete, completion, toggle, intervals } from '../src/progress'
+const key = 'lesson/maps-02'
+test('a wrong answer leaves new work incomplete and a correct one schedules review', () => {
+  const first = answer(blank(), key, false, 0)
+  assert.equal(first.done.length, 0)
+  let state = answer(first, key, true, 0)
+  for (const [step, days] of intervals.entries()) {
+    assert.equal(state.reviews[key].step, step)
+    const start = state.reviews[key].due
+    assert.equal(answer(state, key, true, start - 1).reviews[key].due, start)
+    state = answer(state, key, true, start)
+    assert.equal(state.reviews[key].due, start + 86400000 * (intervals[step + 1] ?? days))
+  }
+  assert.equal(answer(state, key, false, 100).reviews[key].due, 600100)
+  assert.equal(setComplete(state, key, false).reviews[key], undefined)
+  assert.deepEqual(completion(state, [key, 'lesson/maps-03']), { count: 1, total: 2, percent: 50 })
+})
+test('backups round trip notes, reviews, project steps and bookmarks', () => {
+  const seed = answer(blank(), key, true)
+  seed.notes[key] = '<img> a café in São Paulo'
+  seed.milestones = ['project/maps/0']
+  seed.saved = toggle(seed.saved, 'path/maps')
+  seed.last = key
+  assert.deepEqual(decode(JSON.stringify(seed)), seed)
+  assert.throws(() => decode('{'))
+  for (const patch of [
+    { version: 99 },
+    { saved: ['javascript:foo'] },
+    { last: 3 },
+    { notes: { [key]: 3 } },
+    { attempts: { [key]: -1 } },
+    { reviews: { [key]: { step: 40, due: 0 } } },
+    { milestones: ['bad'] },
+  ])
+    assert.throws(() => decode(JSON.stringify({ ...seed, ...patch })))
+})
