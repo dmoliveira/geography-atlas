@@ -34,6 +34,7 @@ import {
 } from '../course'
 import { trips } from '../course/trips'
 import { landmarks } from '../course/places'
+import { skills, skillIds } from '../practice/skills'
 import { blank, completion, decode, STORAGE_KEY, type RecordBook } from '../progress'
 import { CopyLink, courseKeys, download, resume, Save, useJournal } from './Notebook'
 import { Bar, ButtonLink, Crumbs, Intro, Modal, PublicLink, Status } from './Shared'
@@ -62,6 +63,18 @@ const entries: Item[] = [
     },
     { id: 'project/' + p.id, title: p.project, label: 'Field project', detail: p.brief },
   ]),
+  {
+    id: 'practice',
+    title: 'Calculation practice',
+    label: 'Practice',
+    detail: 'Questions new values programs maths JavaScript',
+  },
+  ...skillIds.map((k) => ({
+    id: 'practice/' + k,
+    title: skills[k],
+    label: 'Practice · ' + getLesson(k)!.title,
+    detail: 'calculations numbers problems',
+  })),
   ...trips.map((t) => ({
     id: 'trip/' + t.id,
     title: t.title,
@@ -617,6 +630,24 @@ export function Progress() {
                 : 'Review after a day, a week, a month, three months, six months and then annually.'}
             </p>
             <ButtonLink href="#/review">{due ? 'Start review' : 'Practice quiz'}</ButtonLink>
+          </div>
+          <div className="panel">
+            <span className="kicker">Calculation practice</span>
+            <h2 className="minor">
+              {skillIds.filter((k) => book.practice['lesson/' + k] > 0).length} of {skillIds.length}{' '}
+              skills solved
+            </h2>
+            <p>
+              Work with new inputs, check the units and take the JavaScript with you. Calculations
+              are separate from lesson completion.
+            </p>
+            <ButtonLink
+              href={
+                '#/practice/' + (skillIds.find((k) => !book.practice['lesson/' + k]) ?? skillIds[0])
+              }
+            >
+              Practise calculations
+            </ButtonLink>
           </div>
           <Transfers />
           <ButtonLink kind="line" href="#/saved">

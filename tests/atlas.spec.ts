@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { paths } from '../src/course/paths'
+import { skillIds } from '../src/practice/skills'
 import { parseBook } from '../src/course/parse'
 import { duration, type FilmId } from '../src/course/films'
 import { trips } from '../src/course/trips'
@@ -26,7 +27,8 @@ test('all 96 lesson routes open with their own exercise, correct answer and no b
     'progress',
     'labs',
     'atlas',
-    'atlas?area=Brazil',
+    'practice',
+    ...skillIds.map((id) => 'practice/' + id),
     'community',
     'trips',
     ...trips.map((t) => 'trip/' + t.id),
@@ -252,6 +254,8 @@ test('representative routes meet automated WCAG checks and fit a narrow display'
     'trips',
     'trip/alpine',
     'atlas',
+    'atlas?area=Brazil',
+    'practice',
     'community',
     'saved',
     'progress',
@@ -262,7 +266,15 @@ test('representative routes meet automated WCAG checks and fit a narrow display'
   for (const url of routes) {
     await page.goto('./#/' + url)
     await page
-      .locator(url.startsWith('lab/') ? '.plot' : url.startsWith('atlas') ? '.world' : 'h1')
+      .locator(
+        url.startsWith('lab/')
+          ? '.plot'
+          : url === 'practice'
+            ? '.numeric'
+            : url.startsWith('atlas')
+              ? '.world'
+              : 'h1',
+      )
       .waitFor()
     await page.evaluate(() => document.fonts.ready)
     const result = await new AxeBuilder({ page })

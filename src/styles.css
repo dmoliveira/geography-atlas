@@ -279,7 +279,7 @@ svg + span {
 }
 .head-inner {
   height: 76px;
-  gap: clamp(38px, 6.2vw, 99px);
+  gap: clamp(24px, 3vw, 53px);
   justify-content: space-between;
 }
 .logo {
@@ -294,7 +294,7 @@ svg + span {
   height: 39px;
 }
 .main-nav {
-  gap: clamp(26px, 2.7vw, 45px);
+  gap: clamp(19px, 2.3vw, 37px);
   height: 100%;
   font-size: 15px;
   font-weight: 570;
@@ -418,7 +418,7 @@ svg + span {
 .footnote a:hover {
   text-decoration: underline;
 }
-@media (max-width: 1120px) {
+@media (max-width: 1190px) {
   :root {
     --space: 4vw;
   }
@@ -432,7 +432,7 @@ svg + span {
     margin: 0 10px 0 6px;
   }
 }
-@media (max-width: 955px) {
+@media (max-width: 1065px) {
   .head-inner {
     height: 68px;
   }

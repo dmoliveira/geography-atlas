@@ -1,4 +1,7 @@
 /* Shared reader, tools and project layouts */
+.practise-skill {
+  margin-top: 16px;
+}
 .setup-link {
   display: flex;
   align-items: center;

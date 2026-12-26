@@ -17,12 +17,15 @@ import { Home } from './components/Home'
 import { LabPage, Labs, LessonPage, PathPage, ProjectPage } from './components/Learning'
 import { Community, Plan, Progress, Review, Saved, SearchDialog } from './components/Study'
 import { FieldTrip, Trips } from './components/Media'
+import { skillFor, skillIds } from './practice/skills'
+const Practice = lazy(() => import('./practice/Practice'))
 const Atlas = lazy(() => import('./components/Atlas'))
 const menu = [
   ['', 'Explore'],
   ['atlas', 'World atlas'],
   ['labs', 'Labs'],
   ['trips', 'Field trips'],
+  ['practice', 'Practice'],
   ['community', 'Community'],
 ]
 const secondary = [
@@ -185,12 +188,20 @@ function RouteView({ here }: { here: string }) {
   const p = findPath(id),
     lesson = getLesson(id),
     trip = tripFor(id)
-  if (extra === undefined && (!id || ['path', 'lab', 'trip', 'lesson', 'project'].includes(type)))
+  if (
+    extra === undefined &&
+    (!id || ['path', 'lab', 'trip', 'lesson', 'project', 'practice'].includes(type))
+  )
     switch (type) {
       case '':
         return <Home />
       case 'plan':
         return <Plan />
+      case 'practice': {
+        const skill = id ? skillFor(id) : skillIds[0]
+        if (skill) return <Practice id={skill} />
+        break
+      }
       case 'atlas':
         return <Atlas />
       case 'labs':
@@ -245,7 +256,9 @@ function App() {
     const name =
       here.split('?')[0] === 'atlas'
         ? 'World atlas'
-        : (main.querySelector('h1')?.textContent ?? 'Geography')
+        : here.startsWith('practice')
+          ? 'Calculation practice'
+          : (main.querySelector('h1')?.textContent ?? 'Geography')
     document.title = here ? name + ' · TerraLab' : 'TerraLab · Interactive geography'
     if (here) main.focus({ preventScroll: true })
     const id = history.state?.visitId ?? ++visitId

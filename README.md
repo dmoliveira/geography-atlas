@@ -60,6 +60,7 @@ Prefer reading on GitHub? Open the [12 Markdown chapters](docs/course/). Each in
 ## 🔖 Make it your own
 
 - **Find a topic.** Press `/` or `Ctrl/⌘ K` to search. Use bookmarks to keep lessons, paths, experiments, projects and trips together.
+- **Practise a calculation.** Choose from [24 skills](https://dmoliveira.github.io/geography-atlas/#/practice), request fresh values or share the same question with a classmate. Reveal the worked answer for help, or solve it to advance your practice record. Download the exact [JavaScript calculation](examples/) and try a different input in Node.js.
 - **Compare experiments.** Choose **Copy experiment link** below any lab to share its settings. Try [the same route with the north bridge closed](https://dmoliveira.github.io/geography-atlas/#/lab/routing?bridges=North+closed&from=A&to=F). Globe links include the two coordinates you selected. Private notes and progress are excluded.
 - **Keep a notebook.** Record predictions and save notes as Markdown. Export lab data as CSV to check in a spreadsheet or a program.
 - **Review over time.** A correct quick check completes the lesson. [My progress](https://dmoliveira.github.io/geography-atlas/#/progress) tracks labs and projects separately and schedules questions for later recall. Try a five-question mixed session between reviews.

@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Check,
   CircleHelp,
+  Calculator,
   FlaskConical,
   Flag,
   MapPinned,
@@ -37,6 +38,7 @@ import { Bar, ButtonLink, Crumbs, Intro, MetaTime, PublicLink, Sources, Status }
 import { useJournal, Note, Save, CopyLink } from './Notebook'
 import { Listen } from './Listen'
 import { Campus } from './Campus'
+import { skills, skillFor, practiceFor } from '../practice/skills'
 const Experiment = lazy(() => import('../labs'))
 
 function PathProgress({ path: p }: { path: Path }) {
@@ -80,6 +82,11 @@ function Contents({ path: p, selected }: { path: Path; selected?: string }) {
       <a href={'#/lab/' + p.id} className="side-link">
         <FlaskConical size={18} />
         {p.lab}
+        <ArrowRight size={16} />
+      </a>
+      <a href={'#/practice/' + practiceFor(p.id)[0]} className="side-link">
+        <Calculator size={18} />
+        Calculation practice
         <ArrowRight size={16} />
       </a>
       <a href={'#/project/' + p.id} className="side-link">
@@ -246,6 +253,7 @@ export function LessonPage({ lesson: l }: { lesson: Lesson }) {
     next = lessons[lessons.indexOf(l) + 1]
   const [open, setOpen] = useState(false)
   const done = book.done.includes(key)
+  const skill = skillFor(l.id)
   useEffect(() => {
     if (book.last !== key) update((s) => ({ ...s, last: key }))
   }, [key])
@@ -294,6 +302,13 @@ export function LessonPage({ lesson: l }: { lesson: Lesson }) {
               <summary>Compare your approach</summary>
               <p>{l.solution}</p>
             </details>
+            {skill && (
+              <a className="textlink practise-skill" href={'#/practice/' + skill}>
+                <Calculator size={17} />
+                Practise with new values · {skills[skill]}
+                <ArrowRight size={16} />
+              </a>
+            )}
           </section>
           <section className="mini-lab panel">
             <div className="between">
@@ -498,6 +513,13 @@ export function LabPage({ path: p }: { path: Path }) {
               <summary>What to look for</summary>
               <p>{p.observation}</p>
             </details>
+            {practiceFor(p.id).map((skill) => (
+              <a key={skill} href={'#/practice/' + skill} className="textlink practise-skill">
+                <Calculator size={17} />
+                Practise · {skills[skill]}
+                <ArrowRight size={16} />
+              </a>
+            ))}
           </section>
           <Note id={key} />
           <div className="actions">
