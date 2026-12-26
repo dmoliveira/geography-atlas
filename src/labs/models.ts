@@ -169,25 +169,66 @@ export const heights = Array.from({ length: width * width }, (_, i) => {
       8 * Math.sin(x * 0.8) * Math.cos(y * 0.6),
   )
 })
+// Interpolate each face as two triangles sharing the NW–SE diagonal.
+// Positions are continuous column and row indices, starting at the upper left.
+// Using one half-open rule for every edge avoids dividing by zero on flats.
+export function contourSegments(grid: number[], cols: number, level: number) {
+  const segments: [XY, XY][] = []
+  const cross = (a: number, b: number) => {
+    const fraction = (level - grid[a]) / (grid[b] - grid[a])
+    const interpolate = (x: number, y: number) => x + fraction * (y - x)
+    return [
+      interpolate(a % cols, b % cols),
+      interpolate(Math.floor(a / cols), Math.floor(b / cols)),
+    ] as XY
+  }
+  function triangle(a: number, b: number, c: number) {
+    const corners = [a, b, c]
+    const hits: XY[] = []
+    for (const [i, p] of corners.entries()) {
+      const q = corners[(i + 1) % 3]
+      if (grid[p] < level !== grid[q] < level) hits.push(cross(p, q))
+    }
+    if (hits.length === 2 && distance(hits[0], hits[1]) > 0) segments.push([hits[0], hits[1]])
+  }
+  for (let i = 0; i < grid.length - cols; i++) {
+    if ((i + 1) % cols === 0) continue
+    triangle(i, i + 1, i + cols + 1)
+    triangle(i, i + cols + 1, i + cols)
+  }
+  return segments
+}
+
+// Divide by cell spacing to express the drop per grid step as m/m.
+// D8 needs the ordering only. The inspector also needs the physical grade.
+export function neighbours(grid: number[], cols: number, cell: number) {
+  const x = cell % cols,
+    y = Math.floor(cell / cols)
+  const result = []
+  if (!x || x === cols - 1 || !y || y === grid.length / cols - 1) return []
+  for (let dy = -1; dy <= 1; dy++)
+    for (let dx = -1; dx <= 1; dx++) {
+      if (!dy && !dx) continue
+      const next = cell + dx + dy * cols
+      const drop = grid[cell] - grid[next]
+      const length = Math.hypot(dx, dy)
+      const direction = ['N', '', 'S'][dy + 1] + ['W', '', 'E'][dx + 1]
+      result.push({ next, direction, drop, length, gradient: drop / length })
+    }
+  return result
+}
 export function flow(grid: number[], cols: number, start: number) {
   const result = [start]
   let cell = start
   while (true) {
-    const x = cell % cols,
-      y = Math.floor(cell / cols)
-    if (!x || x === cols - 1 || !y || y === grid.length / cols - 1) break
     let next = cell,
       steepest = 0
-    for (let dy = -1; dy <= 1; dy++)
-      for (let dx = -1; dx <= 1; dx++) {
-        if (!dy && !dx) continue
-        const candidate = cell + dx + dy * cols
-        const gradient = (grid[cell] - grid[candidate]) / Math.hypot(dx, dy)
-        if (gradient > steepest) {
-          steepest = gradient
-          next = candidate
-        }
+    for (const { next: candidate, gradient } of neighbours(grid, cols, cell)) {
+      if (gradient > steepest) {
+        steepest = gradient
+        next = candidate
       }
+    }
     if (next === cell) break
     result.push(next)
     cell = next

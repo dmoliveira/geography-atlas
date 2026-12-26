@@ -2,7 +2,7 @@
 
 ## 01 · From samples to surfaces
 
-A digital elevation model stores height samples on a grid or an irregular set of points. Check what the height describes. A surface model can include trees and rooftops, while a bare-earth terrain model aims to represent the ground underneath. The sample spacing and vertical reference are separate properties. Smoothing can hide small but important breaks in slope.
+A digital elevation model stores height samples on a grid or an irregular set of points. Check what the height describes. A surface model can include trees and rooftops, while a bare-earth terrain model aims to represent the ground underneath. The sample spacing and vertical reference are separate properties. The lab stores 29 rows and 29 columns of elevations at 50 m spacing. From the first to the last sample there are 28 gaps, so the span is 28 × 50 = 1,400 m. Smoothing can hide small but important breaks in slope.
 
 **Worked example** Over a 15 m building, a surface model reports 127 m and the terrain model reports 112 m. Their difference estimates object height only if the grids, dates and vertical references are compatible.
 
@@ -62,12 +62,12 @@ Aspect is the direction of steepest descent. In this course it is measured clock
 
 **Worked example** If height rises only towards the east, steepest descent points west, or 270°. A low light from the east leaves much of this west-facing surface dark. Reversing the light can reverse apparent relief without changing the heights.
 
-**Try it** Use the terrain lab to turn the virtual light by half a circle. Compare the same ridge using shading and contours. Which properties should stay fixed?
+**Try it** Choose Plan in Terrain studio. Keep the source at row 11, column 13. Leave contours at 50 m and turn the light from 310° to 130°. Compare the shading, the contours, the marked height and the drainage trace. Which should stay fixed?
 
 <details>
 <summary>Compare your approach</summary>
 
-The bright and dark sides change. Elevation, contour positions and slope remain fixed for an unchanged surface. Rotate the viewpoint separately so you can distinguish lighting from geometry.
+Bright and dark sides change. The source stays at 353 m, the trace drops 183 m over 13 steps and the contour lines stay in place. The model uses original heights to calculate slopes. Rotate the viewpoint separately so you can distinguish lighting from geometry.
 
 </details>
 
@@ -86,9 +86,9 @@ The bright and dark sides change. Elevation, contour positions and slope remain 
 
 ## 04 · Where water goes
 
-A single-flow D8 model sends water from each cell to one of its eight neighbours. Select the steepest positive drop divided by horizontal travel distance. A diagonal step spans √2 times the side length. Ties, flats, edges and pits require explicit rules. This discrete approximation can favour grid directions.
+A single-flow D8 model sends water from each cell to one of its eight neighbours. Select the steepest positive drop divided by horizontal travel distance. For square cells a diagonal step spans √2 times the side length. Ties, flats, edges and pits require explicit rules. In the lab examine neighbours from the top row to the bottom, left to right within each row. Keep the first steepest descent in a tie. Stop at the grid edge or if no neighbour is lower. This approximation can favour grid directions.
 
-**Worked example** From height 100 m on a 10 m grid the east neighbour is 94 m and the northeast neighbour 92 m. Drops are 6 and 8 m, but gradients are 0.60 and about 0.566. The east path is steeper despite its smaller drop.
+**Worked example** From height 100 m on a 10 m grid the east neighbour is 94 m and the northeast neighbour 92 m. Drops are 6 and 8 m, but gradients are 0.60 and about 0.566. The east path is steeper despite its smaller drop. In Terrain studio choose Check the first step to see how this comparison works with eight neighbours on a 50 m grid.
 
 **Try it** Lower the northeast cell to 91 m and recompute both gradients. What happens if every neighbour instead sits above the centre?
 
@@ -142,7 +142,7 @@ B now has two, C four and E six. Six times 400 is 2,400 square metres or 0.24 he
 
 ## 06 · Depressions and reservoir volume
 
-A depression is a locally low region. Some are real lakes or quarries. Others result from missing culverts, noise or grid artefacts. Filling raises the depression to a spill elevation to create a path out. Breaching cuts a route through a barrier instead. Both interventions change the surface, so preserve the original and record each adjustment.
+A depression is a locally low region. Some are real lakes or quarries. Others result from missing culverts, noise or grid artefacts. Filling raises the depression to its spill elevation. Water can then reach the rim across a flat surface, but a strictly downhill algorithm still needs a rule to route across that flat. Breaching cuts a route through a barrier instead. Both interventions change the surface, so preserve the original and record each adjustment.
 
 **Worked example** Three submerged 10 m square cells have floor heights 96, 98 and 99 m beneath a level surface at 100 m. Their depths total 7 m. Multiplying each depth by 100 square metres gives a volume of 700 cubic metres.
 
@@ -179,7 +179,7 @@ In a short planar profile, the sight line interpolates between observer and targ
 <details>
 <summary>Compare your approach</summary>
 
-Raising the target by x raises the line at the ridge by 0.4x. Set 0.4x = 3 to get 7.5 m. Radio design also considers diffraction, Fresnel clearance and other effects beyond a geometric line.
+Raising the target by x raises the line at the ridge by 0.4x. Set 0.4x = 3 to get 7.5 m. This only gives grazing contact. A radio wave also spreads through space around that line. Obstructions in this region, called the Fresnel zone, can affect the signal even when the centre line is clear.
 
 </details>
 
@@ -198,7 +198,7 @@ Raising the target by x raises the line at the ridge by 0.4x. Set 0.4x = 3 to ge
 
 ## 08 · Least-cost paths over terrain
 
-A friction raster assigns cost per unit distance to each cell. Connect neighbouring centres and estimate a step cost by multiplying the mean endpoint friction by step length. A shortest-path algorithm can then compare routes around high-cost areas. Impassable cells should be excluded explicitly. Uphill and downhill can require different directed costs.
+A friction raster assigns cost per unit distance to each cell. Connect neighbouring centres and estimate a step cost by multiplying the mean endpoint friction by step length. The product is an edge weight in minutes when friction is in minutes per kilometre and distance in kilometres. With nonnegative costs, Dijkstra’s algorithm can compare detours around expensive cells. Impassable cells should be excluded explicitly. Uphill and downhill can require different directed costs.
 
 **Worked example** Two adjacent cells have friction 2 and 4 minutes per kilometre. A 0.1 km orthogonal step costs 0.3 minutes. At the same resolution a diagonal step with the same endpoint costs takes about 0.424 minutes.
 

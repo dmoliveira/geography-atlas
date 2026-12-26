@@ -30,7 +30,7 @@ Only the C list changes, becoming [A]. The journeys A to C and C to B take two l
 
 ## 02 · Choosing edge costs
 
-A weight converts a segment into the quantity being minimised. For a constant speed in kilometres per hour, trip minutes equal 60 times distance in kilometres divided by speed. Keep costs additive and comparable. Distance, time and price can favour different paths. A turn penalty may require knowing which edge the traveller used to arrive.
+A weight converts a segment into the quantity being minimised. For a constant speed in kilometres per hour, trip minutes equal 60 times distance in kilometres divided by speed. Keep costs additive and comparable. Distance, time and price can favour different paths. A turn penalty may depend on which edge the traveller used to arrive. In that case represent the search state as a pair of junction and incoming edge. Two arrivals at the same junction can have different onward costs.
 
 **Worked example** One road is 3 km at 30 km per hour. Another is 4 km at 60 km per hour. Their times are six and four minutes respectively. A delay of three minutes on the second road reverses the ranking.
 
@@ -60,14 +60,14 @@ The first takes ten minutes moving plus two waiting. The second takes ten minute
 
 With nonnegative edge costs, Dijkstra’s algorithm finalises the smallest unsettled tentative distance. Start with zero at the source and infinity elsewhere. To relax an outgoing edge, compare the known distance to its target with the distance through the current vertex. Keep the smaller value and update its predecessor on improvement.
 
-**Worked example** From A, B costs 5 and C costs 2. Another edge goes from C to B for 1. After settling A, settle C. Relaxing C → B improves B from 5 to 3. Stopping when B was first discovered would have missed the cheaper path.
+**Worked example** In the route planner choose A to F with both crossings open. Trace the search. Settling A gives B a label of 5 and C a label of 2 minutes. Settle C next. Going through C gives B a new label of 2 + 1 = 3. Its predecessor changes from A to C. Settling B as soon as it was first discovered would have locked in the wrong cost.
 
-**Try it** Add edges B → D for 4 and C → D for 9. List the settled order, the last two tentative values of D and the final route. Reconstruct it backwards using predecessors.
+**Try it** Keep stepping through the open network. Record the settled order and the first finite label for F. Where does that label improve? Reconstruct the route backwards from F and check its total against the edge labels.
 
 <details>
 <summary>Compare your approach</summary>
 
-Settle A, C, B, D. D first receives 11 through C and then 7 through B. Its predecessor chain is D ← B ← C ← A. Read forward to obtain A → C → B → D.
+Settle A, C, B, D, E, F. From D, F first receives 7 + 6 = 13. E improves from 11 to 10 via D, then offers F a cost of 10 + 2 = 12. Follow F ← E ← D ← B ← C ← A. Read forward and add 2 + 1 + 4 + 3 + 2 = 12 minutes. A search can settle vertices outside the final path too.
 
 </details>
 
@@ -86,7 +86,7 @@ Settle A, C, B, D. D first receives 11 through C and then 7 through B. Its prede
 
 ## 04 · Queues and running time
 
-A binary min-heap can find the smallest tentative distance without scanning every vertex. One implementation inserts a fresh entry whenever a label improves. An older entry can still be popped later. Skip stale entries whose cost is greater than the current best label. Adjacency lists make outgoing-edge scans proportional to the number of stored links.
+A binary min-heap can find the smallest tentative distance without scanning every vertex. One implementation inserts a fresh entry whenever a label improves. An older entry can still be popped later. Skip stale entries whose cost is greater than the current best label. With V vertices and E directed edges you scan at most E links and insert at most E + 1 queue entries. Each heap operation costs at most order log(E + 2), giving O(V + (E + 1) log(E + 2)) time including initialisation. The six-node lab sorts remaining vertices each turn for clarity.
 
 **Worked example** The queue contains (2,C) and (5,B). Settling C yields (3,B). Pop (3,B) next. If (5,B) appears later, the recorded distance of 3 exposes it as stale. Scanning B again would waste work.
 
@@ -95,7 +95,7 @@ A binary min-heap can find the smallest tentative distance without scanning ever
 <details>
 <summary>Compare your approach</summary>
 
-The dense matrix has 2.5 billion cells, or 10 billion bytes. Edge records occupy 1.2 million bytes plus row offsets and implementation overhead. The sparse structure wins because most possible links do not exist.
+The dense matrix has 50,000² = 2.5 billion cells, or 10 billion bytes. Edge records occupy 150,000 × 8 = 1.2 million bytes. A packed layout with 50,001 four-byte row offsets adds 200,004 bytes before other overhead. The sparse structure wins because most possible links do not exist.
 
 </details>
 
@@ -112,18 +112,18 @@ The dense matrix has 2.5 billion cells, or 10 billion bytes. Edge records occupy
 
 </details>
 
-## 05 · A star and lower bounds
+## 05 · A* search and lower bounds
 
-A* orders candidate vertices by the cost already paid g plus an estimate h of the remaining cost. An admissible estimate never exceeds the true minimum remaining cost. For graph search that permanently closes vertices, consistency across each edge is a sufficient extra condition. Using h = 0 recovers Dijkstra’s ordering.
+A* orders candidate vertices by the cost already paid g plus an estimate h of the remaining cost. An admissible estimate never exceeds the true minimum remaining cost. Set h at the goal to zero. If the search closes vertices permanently, check consistency on every edge from u to v. The estimate h(u) must be no larger than the edge cost plus h(v). With this rule, g + h cannot fall as you follow a path. Using h = 0 recovers Dijkstra’s ordering.
 
-**Worked example** Suppose the destination is 6 km away in a straight line and no segment permits more than 60 km per hour. Six minutes is a lower bound on travel time in a model where route distance cannot be shorter than that straight line. A typical speed of 30 might overestimate the minimum.
+**Worked example** Suppose the destination is 6 km away in a straight line and no segment permits more than 60 km per hour. Six minutes is a lower bound on travel time in a model where route distance cannot be shorter than that straight line. At a typical speed of 30 km per hour the estimate becomes twelve minutes. A direct 60 km per hour road would beat that estimate. A typical speed can give an inadmissible heuristic.
 
-**Try it** Compare candidate P with g = 7 and h = 5 against Q with g = 9 and h = 2. Which candidate is expanded first? Give a reason to question a heuristic based on a road speed limit.
+**Try it** Compare candidate P with g = 7 and h = 5 against Q with g = 9 and h = 2. Which candidate comes first? If P leads to Q in two minutes, test consistency. Give a reason to question a heuristic based on a road speed limit.
 
 <details>
 <summary>Compare your approach</summary>
 
-Q has total priority 11, ahead of P at 12. Check whether a faster train, ferry or special link is also present. A speed bound must apply to the entire model.
+Q has priority 11, ahead of P at 12. But 5 exceeds 2 + 2, so the estimate at P fails the edge test. Check whether a faster train, ferry or special link is present. A speed bound must apply to the entire model.
 
 </details>
 
@@ -142,7 +142,7 @@ Q has total priority 11, ahead of P at 12. Check whether a faster train, ferry o
 
 ## 06 · Travel-time catchments
 
-An isochrone connects places reachable within the same time budget from a source. On a network, compute the shortest time to each vertex and stop expanding beyond the limit. A boundary may cut through an edge. A smoothed polygon is an approximation and may incorrectly include unreachable space across a barrier.
+An isochrone connects places with the same minimum travel time from a source. A travel-time catchment includes all places reachable in that much time or less. On a network, compute the shortest time to each vertex and stop expanding beyond the limit. A boundary may cut through an edge. A smoothed polygon is an approximation and may incorrectly include unreachable space across a barrier.
 
 **Worked example** A traveller reaches junction J in 8 minutes. The next edge takes 6 minutes at uniform speed. A ten-minute budget permits travel through one third of that edge. Omitting every partially reachable edge understates access.
 
@@ -172,7 +172,7 @@ A and B are reachable. Three minutes remain at B, permitting 3 ÷ 7 of the edge 
 
 A graph bridge in an undirected network is an edge whose removal increases the number of connected components. A physical bridge might have alternate crossings and fail this mathematical test. Even when all vertices remain connected, losing an edge can impose long detours. Measure changes for more than one origin and destination.
 
-**Worked example** Two neighbourhoods have crossings north and south. Removing the northern bridge changes a commute from 8 to 20 minutes. The ratio is 2.5 and the added time is 12 minutes. The network is still connected for that trip.
+**Worked example** Two neighbourhoods have crossings north and south. Removing the northern bridge changes a commute from 8 to 20 minutes. The ratio is 2.5 and the added time is 12 minutes. The trip is still possible. In the route planner, remove the northern crossing and then both crossings. The pair is a cut set, a group of edges whose removal disconnects the network. Each crossing alone has an alternative.
 
 **Try it** Draw a triangle with a fourth vertex attached to just one corner. Identify every graph bridge. Then remove the cheapest edge of the triangle and explain what can still change.
 
@@ -198,9 +198,9 @@ Only the edge leading to the fourth vertex is a bridge. Removing a triangle edge
 
 ## 08 · Choosing a facility on a network
 
-The best location depends on the objective. A weighted median-style objective minimises total travel time across demand. A centre-style objective minimises the longest trip. Compute actual shortest paths in the correct direction, include all demand points and state how unreachable places are treated before comparing sites.
+A facility planner must choose between, for example, reducing everyone’s total travel time and protecting the most distant user. A weighted median-style objective minimises total travel time across demand. A centre-style objective minimises the longest trip. Compute actual shortest paths in the correct direction, include all demand points and state how unreachable places are treated before comparing sites.
 
-**Worked example** Nine users live at A and one at B. Site X takes 2 minutes from A and 18 from B. Site Y takes 6 from both. Weighted totals are 36 and 60 person-minutes. X wins on total time while Y wins on the worst trip.
+**Worked example** Nine users live at A and one at B. Site X takes 2 minutes from A and 18 from B. Site Y takes 6 from both. Weighted totals are 9 × 2 + 1 × 18 = 36 and 10 × 6 = 60 person-minutes. X wins on total time while Y wins on the worst trip.
 
 **Try it** Repeat the comparison with five users at each origin. Find the number of A users out of ten at which X first has a strictly smaller total.
 

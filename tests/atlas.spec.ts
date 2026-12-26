@@ -141,6 +141,36 @@ test('change the viewpoint, measure a crossing, trace a route and close bridges'
   await expect(page.locator('.stats')).toContainText('No route')
 })
 
+test('terrain contours use elevations and D8 uses unexaggerated distances', async ({ page }) => {
+  await page.goto('./#/lesson/terrain-03')
+  await button(page, 'Run experiment here').click()
+  await button(page, 'Plan').click()
+  const map = page.locator('.contours')
+  const layers = map.locator('path')
+  const signature = () => layers.evaluateAll((paths) => paths.map((path) => path.getAttribute('d')))
+  await expect(layers).toHaveCount(7)
+  await expect(map.locator('text')).toHaveText(['100', '200', '300', '400'])
+  const original = await signature()
+  const source = page.locator('.stats')
+  await expect(source).toContainText('353 m')
+  await expect(source).toContainText('183 m')
+  await page.getByRole('slider', { name: 'Light direction' }).press('Home')
+  expect(await signature()).toEqual(original)
+  await button(page, '25 m').click()
+  await expect(layers).toHaveCount(14)
+  await button(page, 'Off').click()
+  await expect(map).toHaveCount(0)
+  await page.getByText('Check the first step', { exact: true }).click()
+  const table = page.getByRole('table', { name: 'D8 neighbours at the source' })
+  await expect(table.locator('tbody tr')).toHaveCount(8)
+  await expect(table.locator('tr').filter({ hasText: '→ E' })).toContainText('56%')
+  await button(page, 'Relief').click()
+  await page.getByRole('slider', { name: 'Vertical exaggeration' }).press('End')
+  await expect(source).toContainText('183 m')
+  await page.getByRole('slider', { name: 'Source column' }).press('Home')
+  await expect(page.getByText(/grid edge\. The trace stops/)).toBeVisible()
+})
+
 test('world atlas filters regions, rotates and quizzes without revealing the name', async ({
   page,
 }) => {

@@ -1,8 +1,18 @@
 import { useRef, useMemo } from 'react'
 import { useSetting } from './Settings'
 import { oneOf, range } from './parameters'
-import { clamp, flow, heights as z, width as n, spacing, rad, type XY } from './models'
-import { Choice, Metric, Slider, Stats, Workbench } from './Controls'
+import {
+  clamp,
+  contourSegments,
+  neighbours,
+  flow,
+  heights as z,
+  width as n,
+  spacing,
+  rad,
+  type XY,
+} from './models'
+import { Choice, Metric, Slider, Stats, Workbench, fmt } from './Controls'
 import { CSV } from '../components/Notebook'
 
 const palette = [
@@ -19,12 +29,129 @@ const palette = [
   '#d4d4cf',
   '#f3f6ec',
 ]
+const planPosition = (x: number, y: number): XY => [340 + 13.6 * (x - 14), 215 + 13.6 * (y - 14)]
+const intervals = ['Off', '25 m', '50 m'] as const
+
+function Contours({ interval }: { interval: number }) {
+  const lines = useMemo(() => {
+    const paths = []
+    const low = Math.ceil(Math.min(...z) / interval) * interval,
+      high = Math.max(...z)
+    for (let level = low; level <= high; level += interval) {
+      const segments = contourSegments(z, n, level)
+      if (!segments.length) continue
+      const d = segments
+        .map(([a, b]) => 'M' + planPosition(...a).join(',') + 'L' + planPosition(...b).join(','))
+        .join('')
+      // Use real contour points. Keep the lowest label off the southern frame.
+      const anchor = segments
+        .flat()
+        .reduce((p, q) => ((level === low ? q[1] < p[1] : q[1] > p[1]) ? q : p))
+      paths.push({ level, d, label: planPosition(...anchor) })
+    }
+    return paths
+  }, [interval])
+  return (
+    <g className="contours" fill="none" strokeLinecap="round">
+      {lines.map(({ level, d }) => (
+        <path
+          d={d}
+          key={level}
+          data-level={level}
+          stroke="#172f27"
+          opacity={level % 100 ? 0.65 : 0.9}
+          strokeWidth={level % 100 ? 0.9 : 1.9}
+        >
+          <title>{level} m contour</title>
+        </path>
+      ))}
+      {lines
+        .filter(({ level }) => level % 100 === 0)
+        .map(({ level, label: [x, y] }) => (
+          <text
+            key={level}
+            x={x}
+            y={y}
+            textAnchor="middle"
+            dy=".34em"
+            paintOrder="stroke"
+            stroke="#fffef3"
+            strokeWidth="5"
+            strokeLinejoin="round"
+            fill="#152f27"
+            fontWeight="700"
+            fontSize="16"
+          >
+            {level}
+          </text>
+        ))}
+    </g>
+  )
+}
+
+function FirstStep({ cell, next }: { cell: number; next?: number }) {
+  const steps = neighbours(z, n, cell)
+  return (
+    <details>
+      <summary>Check the first step</summary>
+      {steps.length ? (
+        <>
+          <p>
+            Divide the drop by the distance. A negative grade here goes uphill.{' '}
+            {next === undefined
+              ? 'No neighbour is lower.'
+              : 'The arrow marks the steepest descent.'}
+          </p>
+          <table aria-label="D8 neighbours at the source">
+            <thead>
+              <tr>
+                <th>Move</th>
+                <th>Drop</th>
+                <th>Run</th>
+                <th>Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              {steps.map((s) => (
+                <tr key={s.next}>
+                  <th scope="row">
+                    {s.next === next && (
+                      <span role="img" aria-label="Chosen">
+                        →{' '}
+                      </span>
+                    )}
+                    {s.direction}
+                  </th>
+                  <td>{s.drop} m</td>
+                  <td>{fmt(s.length * spacing)} m</td>
+                  <td>{fmt((s.gradient * 100) / spacing)}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <small>Compare unrounded slopes. In a tie take the first maximum in this table.</small>
+        </>
+      ) : (
+        <p>
+          This source sits on the grid edge. The trace stops here because heights beyond the frame
+          are unknown.
+        </p>
+      )}
+    </details>
+  )
+}
+
 export function Terrain() {
   const [az, setAz] = useSetting('rotation', 32, range(0, 360)),
     [el, setEl] = useSetting('elevation', 32, range(18, 42)),
     [factor, setFactor] = useSetting('scale', 1.7, range(0.5, 2.1, 0.1)),
     [light, setLight] = useSetting('light', 310, range(0, 360))
   const [view, setView] = useSetting<'Relief' | 'Plan'>('view', 'Relief', oneOf(['Relief', 'Plan']))
+  const [interval, setInterval] = useSetting<(typeof intervals)[number]>(
+    'contours',
+    '50 m',
+    oneOf(intervals),
+  )
   const [cell, setCell] = useSetting('cell', 10 * n + 12, range(0, n * n - 1))
   const drag = useRef<{ x: number; y: number; az: number; el: number; move: boolean } | null>(null)
   const trace = flow(z, n, cell)
@@ -38,7 +165,7 @@ export function Terrain() {
       const depth = x * Math.sin(a) + y * Math.cos(a)
       const s = 14
       return flat
-        ? { p: [340 + 13.6 * x, 215 + 13.6 * y], depth: y }
+        ? { p: planPosition(i % n, Math.floor(i / n)), depth: y }
         : {
             p: [
               340 + s * (x * Math.cos(a) - y * Math.sin(a)),
@@ -79,9 +206,10 @@ export function Terrain() {
       caption={
         <>
           A synthetic 1.4 km square · {spacing} m spacing ·{' '}
-          {flat ? 'North is up.' : 'Drag the model to rotate.'} Tap to move the white source. The
-          blue overlay follows the steepest downhill neighbour until a sink or edge. Ties use row
-          order.
+          {flat ? 'North is up.' : 'Drag the model to rotate.'}{' '}
+          {flat && interval !== 'Off' && <>Contours every {interval}, bold every 100 m. </>}
+          Tap to move the white source. The blue overlay follows the steepest downhill neighbour
+          until a sink or edge. Ties use row order.
         </>
       }
       controls={
@@ -92,6 +220,17 @@ export function Terrain() {
             active={view}
             onChange={setView}
           />
+          {flat && (
+            <div>
+              <strong>Contour interval</strong>
+              <Choice
+                label="Contour interval"
+                options={intervals}
+                active={interval}
+                onChange={setInterval}
+              />
+            </div>
+          )}
           {!flat && (
             <>
               <Slider title="Rotation" max={360} value={az} onChange={setAz} unit="°" />
@@ -134,6 +273,7 @@ export function Terrain() {
             <Metric name="Drop" value={z[cell] - z[end] + ' m'} />
             <Metric name="Steps" value={trace.length - 1} />
           </Stats>
+          <FirstStep cell={cell} next={trace[1]} />
           <CSV
             name="terrain"
             rows={[
@@ -199,6 +339,7 @@ export function Terrain() {
             opacity=".25"
           />
         ))}
+        {flat && interval !== 'Off' && <Contours interval={parseInt(interval)} />}
         {[
           ['#103f57', 7],
           ['#79f1ff', 3.5],
@@ -244,7 +385,7 @@ export function Terrain() {
             408+
           </text>
           <text x="648" y="322">
-            100 m
+            &lt;128 m
           </text>
         </g>
       </svg>

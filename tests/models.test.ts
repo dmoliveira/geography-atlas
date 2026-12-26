@@ -13,6 +13,8 @@ import {
   patterns,
   route,
   edges,
+  contourSegments,
+  neighbours,
   flow,
   heights,
   width,
@@ -79,6 +81,34 @@ test('Dijkstra settles labels, handles closures and refuses negative costs', () 
   assert.equal(route('A', 'A', []).total, 0)
   assert.equal(route('A', 'B', []).total, Infinity)
   assert.throws(() => route('A', 'B', [['A', 'B', -1]]))
+})
+test('contours interpolate between samples and ignore flats at the contour height', () => {
+  // A ramp with elevation increasing 20 metres per column.
+  const segments = contourSegments([0, 20, 40, 0, 20, 40], 3, 25)
+  assert.equal(segments.length, 2)
+  for (const p of segments.flat()) near(p[0], 1.25)
+  near(
+    segments.reduce((a, [p, q]) => a + distance(p, q), 0),
+    1,
+  )
+  assert.deepEqual(contourSegments([5, 5, 5, 5], 2, 5), [])
+  assert.deepEqual(contourSegments([5, 6, 8, 9], 2, 10), [])
+})
+test('the terrain project and source inspector agree with the published traces', () => {
+  const at = (row: number, col: number) => (row - 1) * width + col - 1
+  for (const [row, col, dir, endRow, endCol, steps] of [
+    [9, 8, 'SW', 16, 1, 7],
+    [9, 10, 'NE', 1, 16, 8],
+    [11, 13, 'E', 1, 23, 13],
+  ] as const) {
+    const i = at(row, col)
+    const trace = flow(heights, width, i)
+    assert.equal(trace.length - 1, steps)
+    assert.equal(trace.at(-1), at(endRow, endCol))
+    assert.equal(neighbours(heights, width, i).find((n) => n.next === trace[1])?.direction, dir)
+  }
+  assert.equal(heights[at(11, 13)] - heights[at(1, 23)], 183)
+  assert.deepEqual(neighbours(heights, width, 0), [])
 })
 test('D8 normalises diagonal distance and terminates for every start', () => {
   const grid = [105, 105, 92, 105, 100, 94, 105, 105, 105]

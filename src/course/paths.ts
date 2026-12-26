@@ -287,9 +287,9 @@ export const paths = [
     type: '2D',
     question: 'Which crossing saves the most time?',
     investigation:
-      'Trace the search one settled vertex at a time. Record the first route found to the target and its final cost. Close a bridge and compare. Try another origin.',
+      'From A to F with both crossings open, trace the search one settled vertex at a time. Record the first finite time at F and its final cost. Close the north crossing, then close both. Try another origin.',
     observation:
-      'A tentative distance can improve. Closing a crossing can increase the minimum time or remove a route entirely. Dijkstra’s guarantee here relies on nonnegative costs.',
+      'With both open, the first estimate for F is 13 minutes and the final route takes 12. Closing the north crossing makes the best trip 13 minutes. Closing both leaves no route. Dijkstra’s guarantee here relies on nonnegative costs.',
     project: 'The missing crossing',
     brief:
       'Assess a bridge closure in a small walking network. Design a test suite that would catch a routing error.',
@@ -300,11 +300,15 @@ export const paths = [
     ],
     deliverable: 'A route comparison, test cases and an algorithm explanation.',
     benchmark:
-      'Every path cost equals its edge sum. The trace stops only on settlement, and a lost connection is reported explicitly.',
+      'For A to F, losing the north crossing adds 1 minute, a time ratio of 13 ÷ 12. With both closed there is no finite ratio. For a reachable target stop when it settles. For an unreachable one stop after all reachable vertices settle.',
     sources: [
       [
         'NetworkX · Dijkstra’s algorithm',
         'https://networkx.org/documentation/stable/reference/algorithms/shortest_paths/dijkstra.html',
+      ],
+      [
+        'Berkeley CS 188 · Consistent heuristics',
+        'https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/lectures/cs188-sp24-lec04.pdf#page=15',
       ],
       [
         'NetworkX · A* search',
@@ -320,20 +324,20 @@ export const paths = [
     type: '3D',
     question: 'Which way would water leave this ridge?',
     investigation:
-      'Rotate the surface and trace a flow line from two nearby cells. Change vertical exaggeration and the light angle. Compare the drainage result with the plan view.',
+      'Trace a flow line from two nearby cells and check the first step against the slope table. Change vertical exaggeration in Relief. In Plan compare the 25 m and 50 m contours, then turn the light. What stays fixed?',
     observation:
       'Illumination and exaggeration change the drawing. D8 compares the original height drop per unit horizontal step, so the flow path stays fixed unless the starting point or underlying surface changes.',
     project: 'Trace a divide in code',
     brief:
       'Recover a drainage path on a synthetic elevation model and check how the graphic can mislead an observer.',
     steps: [
-      'Download the grid. Mark two cells on different sides of a ridge. Calculate the first downhill step at each, accounting for diagonals.',
+      'Download the grid. In row 9 mark columns 8 and 10 on opposite sides of the high point. Calculate the first downhill step from each source using 50 m spacing and the longer diagonal distance.',
       'Trace to the edge or a sink. Prove why a strict drop prevents loops. Document how you choose among equal slopes.',
       'Show the surface at two exaggerations. Annotate a feature whose appearance changes and one computed property that does not.',
     ],
     deliverable: 'A plan and a perspective view, plus annotated routing pseudocode.',
     benchmark:
-      'The trace agrees with the raw heights. Distances use grid spacing. The handling of pits and edge cells is explicit.',
+      'From (row 9, column 8) the first move is southwest to 397 m, ending at row 16, column 1. From (9, 10) it is northeast to 412 m, ending at row 1, column 16. Check the two traces take seven and eight steps respectively.',
     sources: [
       [
         'GRASS · Slope and aspect',
