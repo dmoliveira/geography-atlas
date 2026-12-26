@@ -2,7 +2,7 @@
 
 ## 01 · Plates in motion
 
-Earth’s rigid outer shell is divided into moving plates. At divergent boundaries they pull apart. At convergent boundaries they approach, which can thicken crust or carry one plate down beneath another. At transform boundaries plates slide past one another. A map of earthquakes provides evidence of these boundaries, although some earthquakes occur far inside plates.
+Earth’s rigid outer shell, the lithosphere, includes the crust and the uppermost mantle. It is divided into moving plates. At divergent boundaries they pull apart. At convergent boundaries they approach, which can thicken crust or carry one plate down beneath another. That downward motion is called subduction. At transform boundaries plates slide past one another. A map of earthquakes provides evidence of these boundaries, although some earthquakes occur far inside plates.
 
 **Worked example** Along the Andes, oceanic lithosphere of the Nazca Plate descends beneath South America. A trench offshore, a volcanic arc inland and a band of progressively deeper earthquakes form a linked set of clues.
 
@@ -60,7 +60,7 @@ Include release, movement and storage. Compare repeated profiles tied to the sam
 
 A watershed is all the land draining to a chosen outlet. Trace the high ground around that outlet to find a surface-water divide. On a topographic map, contours crossing a stream often form a V pointing uphill. Moving the outlet downstream can add entire tributary basins. Groundwater and artificial drains sometimes cross a surface divide.
 
-**Worked example** Two hillsides deliver water to streams A and B. The streams join just above a town. An outlet on A excludes the land draining only to B. An outlet below the junction includes both contributing areas.
+**Worked example** A tributary is a stream that flows into a larger one. The point where streams meet is a confluence. Picture two hillsides delivering water to streams A and B. The streams join just above a town. An outlet on A excludes the land draining only to B. An outlet below the junction includes both contributing areas.
 
 **Try it** Draw two parallel valleys with a ridge between them. Put a town below their confluence. Mark the boundary for a gauge on the western stream, then for a gauge at the town.
 
@@ -88,7 +88,7 @@ The western boundary climbs the shared ridge. The town boundary runs around both
 
 At many bends, fast near-bank flow erodes the outer bank while sand and gravel accumulate on the inner bank as a point bar. Curving flow also drives secondary circulation across the channel. Over years a bend can migrate. A shortcut across a narrow neck may eventually leave an isolated oxbow lake.
 
-**Worked example** A surveyed outer bank moves 12 metres between two aerial surveys six years apart. Its mean displacement rate is 2 m per year. One large event could account for most of that movement.
+**Worked example** A surveyed outer bank moves 12 metres between two aerial surveys six years apart. Its mean displacement rate is 2 m per year. One large event could account for most of that movement. Before dividing, align the two images to fixed points away from the channel. A shift of the whole image could imitate bank movement.
 
 **Try it** Sketch a letter S as a channel. Shade the likely erosion bank and point bar on each bend. Explain why a parcel boundary traced from an old river map could be hard to recover.
 
@@ -116,14 +116,14 @@ The outer bank switches sides between bends. Place each bar on the inside. The p
 
 Thick glacial ice slowly deforms under its own weight and may slide over its bed. Rock debris at the base abrades bedrock, and plucking removes blocks. Ice can widen and deepen a valley along much of its cross section. After retreat, a relatively small stream can occupy the broad floor between steep sides. A U-shaped profile is a clue to investigate.
 
-**Worked example** A tributary glacier may erode less deeply than the main trunk. When the ice retreats, the side valley ends high above the main floor. Water entering this hanging valley can cascade down a cliff.
+**Worked example** A tributary glacier may erode less deeply than the main trunk. When the ice retreats, the side valley ends high above the main floor. A stream leaving this hanging valley may plunge over the lip into the main valley. Bird Woman Falls in Glacier National Park, Montana, is one example.
 
 **Try it** Sketch cross sections of a narrow river-cut gorge and a glacial trough. Label a location where a later stream could deposit gravel. Look for another clue that could support an ice history.
 
 <details>
 <summary>Compare your approach</summary>
 
-Draw a narrow V and a broader U. A flatter floor can store gravel. Parallel scratches on bedrock, unsorted till or a ridge of glacial debris would add evidence. A single silhouette is rarely decisive.
+Draw a narrow V and a broader U. A flatter floor can store gravel. Look for parallel scratches on bedrock or till, a mixture of different grain sizes left directly by ice. A ridge of glacial debris is called a moraine. A single silhouette is rarely decisive.
 
 </details>
 
@@ -142,7 +142,7 @@ Draw a narrow V and a broader U. A flatter floor can store gravel. Parallel scra
 
 ## 06 · Deltas and sediment budgets
 
-At a river mouth, spreading flow can lose the ability to carry sediment. Deposits build bars, and the river may split into branches called distributaries. Waves, tides and currents also remove material. A delta grows outward where delivery and retention outpace losses and the creation of new space by subsidence or rising relative sea level.
+At a river mouth, spreading flow can lose the ability to carry sediment. Deposits build bars, and the river may split into branches called distributaries. Waves, tides and currents also remove material. A delta grows outward where delivery and retention outpace losses and the creation of new space as the land sinks or sea level rises. Sinking of the land is called subsidence.
 
 **Worked example** Over one year a model delta receives 12 million tonnes of sediment and exports 9 million. Storage rises by 3 million tonnes. Converting that mass into surface height requires information about deposit density, area and compaction.
 
@@ -151,7 +151,7 @@ At a river mouth, spreading flow can lose the ability to carry sediment. Deposit
 <details>
 <summary>Compare your approach</summary>
 
-Delivery falls to 8 million tonnes. The balance is 8 − 9 = −1 million tonnes. Channels and coastlines adjust, so export need not stay at the original rate.
+One third of 12 is 4, leaving 8 million tonnes for delivery. The balance is 8 − 9 = −1 million tonnes. The lab uses half-percent steps, so bracket one third with 33% and 33.5%. You should get −0.96 and −1.02 million tonnes per year. Channels and coastlines adjust, so export need not stay at the original rate.
 
 </details>
 
@@ -170,7 +170,7 @@ Delivery falls to 8 million tonnes. The balance is 8 − 9 = −1 million tonnes
 
 ## 07 · Coasts, waves and sediment
 
-Waves approaching obliquely can move sand along a coast. Water runs up the beach at an angle and drains back more directly downslope. The repeated movement contributes to longshore transport. A structure that traps sand on one side can reduce supply farther along the shore. Seasonal reversals complicate observations.
+Waves approaching obliquely can move sand along a coast. Water runs up the beach at an angle and drains back more directly downslope. The repeated movement contributes to longshore transport. A groyne is a barrier built out from the shore. Sand trapped on the side facing the incoming drift is then missing from the supply farther along the coast. Seasonal reversals complicate observations.
 
 **Worked example** On a beach with net drift to the east, sand tends to accumulate against the west side of a new groyne. A narrowing beach to the east could reflect reduced sediment supply, but a recent storm is another explanation.
 
@@ -202,7 +202,7 @@ A hazard is a potentially damaging process. Exposure describes what lies in its 
 
 **Worked example** Two districts each contain 100 buildings inside an illustrative flood footprint. One district has 200 buildings overall, the other 2,000. Their exposed counts match, yet the fractions are 50% and 5%. Neither percentage predicts damage on its own.
 
-**Try it** Draw three columns for a fictional floodplain town. Put water depth, number of homes and floor height in the most useful column. Add one missing piece of information.
+**Try it** Label three columns Hazard, Exposure and Vulnerability for a fictional floodplain town. Put water depth, number of homes and floor height in the most useful column. Add one missing piece of information.
 
 <details>
 <summary>Compare your approach</summary>

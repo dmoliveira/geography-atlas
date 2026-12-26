@@ -41,9 +41,9 @@ export const paths = [
     type: '2D',
     question: 'When does a delta lose sediment?',
     investigation:
-      'Start with an incoming load of 12 and an export of 9 million tonnes per year. Predict the effect of trapping a third upstream. Change the fraction and find equilibrium.',
+      'Set supply to 12, export to 9 million tonnes per year and trapping to 0%. Predict the balance if one third is trapped. Test 33% and 33.5% to bracket that fraction, then find the value where storage stops changing.',
     observation:
-      'Storage changes sign when retained delivery equals export. With these inputs the dividing point is 25% trapped. Mass alone cannot tell you the height of a deposit.',
+      'Storage changes sign when delivery after trapping equals export. With these inputs the dividing point is 25% trapped. Mass alone cannot tell you the height of a deposit.',
     project: 'From ice to a delta',
     brief:
       'Build an illustrated argument for how a valley and its river mouth might be connected through a changing sediment supply.',
@@ -56,6 +56,10 @@ export const paths = [
     benchmark:
       'Every flux has units and a direction. Your interpretation names a piece of field evidence that could overturn it.',
     sources: [
+      [
+        'National Park Service · Glacial valleys and waterfalls',
+        'https://www.nps.gov/glac/learn/nature/glacial-geology.htm',
+      ],
       ['NSIDC · Glacial troughs', 'https://nsidc.org/learn/cryosphere-glossary/glacial-trough'],
       ['USGS · This Dynamic Earth', 'https://pubs.usgs.gov/gip/dynamic/tectonic.html'],
       [
@@ -91,6 +95,11 @@ export const paths = [
         'NOAA · Changing seasons',
         'https://www.noaa.gov/education/resource-collections/climate/changing-seasons',
       ],
+      [
+        'NASA · Rain and vegetation in the Atacama',
+        'https://science.nasa.gov/earth/earth-observatory/atacama-greening-144989/',
+      ],
+      ['NOAA · Coastal upwelling', 'https://oceanexplorer.noaa.gov/ocean-fact/upwelling/'],
       ['NOAA · Weather and climate', 'https://oceanservice.noaa.gov/facts/weather_climate.html'],
       [
         'NOAA · The water cycle',
@@ -104,11 +113,12 @@ export const paths = [
     description: 'Study migration, settlement, transport and whose needs appear on a map.',
     lab: 'A city in numbers',
     type: '2D',
-    question: 'How does a map change when we divide by population?',
+    question:
+      'Which district needs the most connections, and which has the largest share of households without service?',
     investigation:
       'Compare neighbourhoods using counts and percentages. Find the largest count, then the highest rate. Move the service threshold and compare the affected districts.',
     observation:
-      'A district can have the most households needing service but a relatively modest rate. Inspect both denominators and absolute demand before choosing a priority.',
+      'Harbour leads with 150 unserved households out of 1,250. Lake has 80 out of 320, the highest share at 25%. At a 15% threshold only Lake and Pines qualify.',
     project: 'An atlas of unequal access',
     brief:
       'Advise a fictional city on allocating a limited number of service connections. Explain how the answer changes when you prioritise a high unserved share.',
@@ -119,7 +129,7 @@ export const paths = [
     ],
     deliverable: 'A two-map atlas and a short recommendation comparing both policies.',
     benchmark:
-      'Totals reconcile. The maps have named denominators and consistent dates. A reader can see who gains less under each rule.',
+      'Check the six rows sum to 5,220 households with 575 unserved before allocation. After connecting 100 different unserved households, 475 remain. Label each denominator and use a common snapshot. A reader can see who gains less under each rule.',
     sources: [
       [
         'Introduction to Human Geography · Population and migration',

@@ -2,11 +2,11 @@
 
 ## 01 · Reading your first map
 
-Imagine arriving at a campus by bus. You need the library entrance, not the centre of the library roof. A map selects the places and relationships that matter for a purpose. Start with its title and date. Read the legend, which translates symbols into features. Check orientation and scale before following a route. A perfectly accurate bus map may leave out every footpath.
+Imagine arriving at a campus by bus. Finding the library roof on the map is easy. How will you reach the door? A map selects the places and relationships that matter for a purpose. Start with its title and date. Read the legend, which translates symbols into features. Find the north arrow to orient the map. Use the scale bar to convert lengths on the page to distances on the ground. A perfectly accurate bus map may leave out every footpath.
 
-**Worked example** On a sketch, a green line means a walkable path, a dotted grey line marks a fence and a square marks a gate. A green line ending at the fence gives no evidence that you can cross. Look for the square.
+**Worked example** On the campus sketch, a green line is a path, a dotted grey line marks a fence and a square marks a gate. The short path A stops at the fence. With the gate in the east, path B reaches the door in three legs of 120, 70 and 60 m. That makes a 250 m walk. Move the gate west. Which part of your route has to change?
 
-**Try it** Sketch a bus stop south of a fenced library, with a gate to the east. Draw a route from stop to entrance and add a three-symbol legend. Ask someone to trace the route using only the drawing.
+**Try it** Sketch a bus stop south of a fenced library, with a gate to the east. Add two paths, one of which stops at the fence. Mark the entrance and draw a legend for paths, fences, gates and doors. Ask someone to trace the route using only the drawing.
 
 <details>
 <summary>Compare your approach</summary>
@@ -30,11 +30,11 @@ A usable sketch distinguishes the boundary from the path, routes the walker thro
 
 ## 02 · Latitude and longitude
 
-Stretch a string around the equator. Latitude measures angular position north or south of that circle, from 0° to 90° in either direction. Longitude starts at the prime meridian through Greenwich and runs east or west to 180°. Give south and west a minus sign in signed decimal degrees. The angular grid lets a tiny pair of numbers describe a place on Earth.
+Stretch a string around the equator. Latitude measures angular position north or south of that circle, from 0° to 90° in either direction. Lines joining the poles are called meridians. Longitude measures how far east or west you are from the prime meridian near Greenwich, up to 180°. Give south and west a minus sign in signed decimal degrees. Lines of constant latitude are called parallels. They get shorter as you move towards a pole.
 
 **Worked example** An approximate location for Sydney is 33.87° S, 151.21° E. In latitude-first notation that becomes (−33.87, 151.21). GeoJSON stores the same point as [151.21, −33.87]. Always label the order when passing a pair to software.
 
-**Try it** Write out 12° S, 77° W as signed latitude then longitude. Find the approximate position on the globe, then move 24 degrees north without changing longitude. Which line do you cross?
+**Try it** Write out 12° S, 77° W as signed latitude then longitude. In the globe lab put marker A there. Set marker B to the same longitude and move it 24 degrees north of A. Which line do you cross?
 
 <details>
 <summary>Compare your approach</summary>
@@ -86,7 +86,7 @@ Rotate clockwise from the right edge. East points down the page, south points le
 
 ## 04 · Scale and ground distance
 
-The fraction 1 in 25,000 means one unit on a printed map represents 25,000 of the same unit on the ground. A large-scale map such as 1 in 5,000 shows a smaller area in greater detail than a small-scale map such as 1 in 1,000,000 at the same paper size. Measure a curved route in short pieces and keep the units visible.
+A scale of 1 in 25,000, often printed as 1∶25,000, means one unit on a printed map represents 25,000 of the same unit on the ground. A large-scale map such as 1 in 5,000 shows a smaller area in greater detail than a small-scale map such as 1 in 1,000,000 at the same paper size. Measure a curved route in short pieces and keep the units visible.
 
 **Worked example** At 1 in 25,000, 4 cm represents 100,000 cm. Divide by 100 for metres and by 1,000 again for kilometres. The result is 1 km horizontally. A steep trail can be longer than its plan view.
 
@@ -142,9 +142,9 @@ The first averages 20%, the second 10%. Draw the same number of elevation steps 
 
 ## 06 · Why projections distort
 
-Peel an orange and try to flatten the skin. A map projection faces a similar problem. It converts a curved surface to a plane, changing some combination of area, shape, distance and direction. Equal-area projections preserve area ratios. A conformal projection preserves local angles. A familiar rectangular world map can give a very misleading impression of relative size.
+Peel an orange and try to flatten the skin. A map projection faces a similar problem. It converts a curved surface to a plane, changing some combination of area, shape, distance and direction. Equal-area projections preserve area ratios. A conformal projection preserves local angles. Look at the meridians. They meet at the poles on a globe. If a map draws them as parallel lines with fixed spacing, an east–west stretch of land near a pole must expand to fill the gap.
 
-**Worked example** On a spherical Mercator map the local length multiplier is 1 ÷ cos(latitude). At 60° it is 2, so a tiny square appears about four times as large in area as an identical square at the equator, with equal base scale.
+**Worked example** At 60° north a parallel is half as long as the equator. Mercator draws both across the full map width, doubling the local east–west scale there. To preserve angles it also doubles the north–south scale. A small ground square then covers 2 × 2 = 4 times the map area of its equatorial twin. On a sphere the local length multiplier is 1 ÷ cos(latitude).
 
 **Try it** Compare Greenland and Africa in the globe lab using Mercator and Equal Earth. Which would you choose to compare the fraction of world land occupied by each?
 
@@ -172,7 +172,7 @@ Use Equal Earth. Africa occupies far more area than Greenland. The enlarged appe
 
 Earth turns about 360° relative to the Sun in 24 hours. That gives a useful mean solar-time estimate of four minutes per degree. Places farther east generally reach solar noon earlier. Civil time is a social convention. Boundaries bend around regions and governments can change their clocks. For schedules store an instant and the named time zone.
 
-**Worked example** Two towns on 15° E and 45° E differ by 30° of longitude. At mean solar noon in the western town it is about 14 hours on the eastern solar clock. Their legal clocks could still agree.
+**Worked example** Two towns on 15° E and 45° E differ by 30° of longitude. At mean solar noon in the western town, the eastern solar clock is 30 × 4 = 120 minutes ahead. It reads 2 pm. Their legal clocks could still agree.
 
 **Try it** Compare longitudes 179° E and 179° W. Calculate the shorter angular gap and its mean solar-time difference. Explain why the local calendars can still disagree.
 
@@ -202,12 +202,12 @@ On a sphere the shortest surface path between two non-opposite points follows th
 
 **Worked example** A one-degree arc along a meridian has length 6,371 × π ÷ 180 ≈ 111.2 km using a spherical Earth of radius 6,371 km. A degree along the parallel at 60° latitude covers only about 55.6 km because that parallel has half the equatorial radius.
 
-**Try it** Compare the distance from (0°, 0°) to (0°, 10°) with a 10° trip east along 60° N. Estimate both before using the globe. Explain a small discrepancy in the second trip.
+**Try it** Put A at (0°, 0°) and B at (0°, 10°) in latitude-first order. Estimate the distance and check Shortest arc. Raise both latitudes to 60° N. Compare the new reading with your estimate for a 10° trip along that parallel. Why do they differ?
 
 <details>
 <summary>Compare your approach</summary>
 
-Expect about 1,112 and 556 km along the respective parallels. A shortest arc at 60° N bends slightly poleward and is a little shorter. A precise survey would also account for the ellipsoid.
+The equator is a great circle, so both methods give 1,111.9 km. Along 60° N, halve the unrounded equatorial length to get 556.0 km. The lab gives 555.4 km because the shortest arc bends slightly poleward. The difference before rounding is about 530 m. A precise survey would also account for the ellipsoid.
 
 </details>
 

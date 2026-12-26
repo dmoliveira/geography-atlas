@@ -4,7 +4,7 @@
 
 A head count measures how many people live in an area. Population density divides that count by the land area it describes. The same mean density can arise from a compact town in empty countryside or an even spread of houses. Always ask what a boundary includes, which year the count represents and who may have been missed.
 
-**Worked example** A town has 18,000 residents in 6 square kilometres, or 3,000 per square kilometre. The surrounding district has 20,000 residents in 100 square kilometres. The district can have the larger count and the lower density.
+**Worked example** A town has 18,000 residents in 6 square kilometres, or 3,000 per square kilometre. The surrounding district has 20,000 residents in 100 square kilometres. Dividing 20,000 by 100 gives 200 people per square kilometre. The district has more people overall, yet the town packs fifteen times as many into each square kilometre on average.
 
 **Try it** Draw two grids of ten equal cells. Place 100 residents evenly in the first and put everyone in one cell of the second. Compare mean and maximum density if each cell covers a square kilometre.
 
@@ -60,7 +60,7 @@ Departures are 10 and 550 respectively. The second town receives ten times as ma
 
 A formal region groups places by a shared rule such as an administrative boundary. A functional region grows around connections such as commuting, trade or a water supply. A perceived region reflects how people understand a place. These boundaries can overlap. Choosing one determines which relationships a study makes visible.
 
-**Worked example** A rail line carries residents from three municipalities to one employment centre. A study restricted to the centre’s city limits omits many riders. A commuting region based on trip flows captures more of their journeys.
+**Worked example** A rail line carries residents from three municipalities to one employment centre. A study restricted to the centre’s city limits omits many riders. Include municipalities where at least one fifth of employed residents commute to the centre. A town sending 240 of 1,000 workers is now inside. Raise the cutoff to a quarter and it falls outside, even if no one changes their journey.
 
 **Try it** Sketch a school district, the catchment of a library and an area residents might call downtown. Describe a location included in two of them but outside the third.
 
@@ -90,12 +90,12 @@ Cities concentrate jobs, services and infrastructure. Accessibility can raise th
 
 **Worked example** A warehouse becomes a school without changing its roof. A satellite image may show the same built surface before and after. A register of building uses or a field survey could reveal the conversion.
 
-**Try it** List two kinds of evidence for testing whether a new rail stop is associated with changing land use. Select a comparison area and explain one possible confounder.
+**Try it** List two kinds of evidence for testing whether a new rail stop is associated with changing land use. Select a comparison area and name a confounder, a factor associated with both the choice of station site and the change in land use.
 
 <details>
 <summary>Compare your approach</summary>
 
-Compare dated permits and repeated business or land-use surveys near the stop and in a similar area without a new stop. A zoning change introduced at the same time could explain some differences.
+Compare dated permits and repeated business or land-use surveys near the stop and in a similar area without a new stop. If the rail authority chose an area already zoned for growth, the earlier zoning decision could help explain both the station location and later construction. Check trends before the station opened.
 
 </details>
 
@@ -116,14 +116,14 @@ Compare dated permits and repeated business or land-use surveys near the stop an
 
 Accessibility asks which opportunities people can reach under real constraints. A distance circle may include a clinic across a river with no nearby bridge. A travel-time catchment follows connected paths using a stated mode, timetable and cost. Barriers can affect people differently even when their origins are the same.
 
-**Worked example** A station across the river is 400 m away in a straight line. Walking to the bridge, crossing and returning along the opposite bank takes 1.8 km. At 4.5 km per hour the walk takes 24 minutes, ignoring delays.
+**Worked example** A station across the river is 400 m away in a straight line. Walking to the bridge, crossing and returning along the opposite bank takes 1.8 km. At 4.5 km per hour the walk takes (1.8 ÷ 4.5) × 60 = 24 minutes, ignoring delays. A 15-minute walking catchment would exclude it.
 
 **Try it** Compare that station with one 1.1 km away along a direct pavement. Calculate the walk at the same speed. Add a five-minute signal wait and check whether the ranking changes.
 
 <details>
 <summary>Compare your approach</summary>
 
-The direct walk is about 14.7 minutes. Including the signal gives about 19.7 minutes, still less than 24. Check the ranking again for someone who cannot use stairs on either route.
+The direct walk is about 14.7 minutes. Including the signal gives about 19.7 minutes, still less than 24. The direct walk no longer fits a 15-minute budget. For a step-free comparison, first check which paths have stairs and whether accessible alternatives exist.
 
 </details>
 
@@ -144,7 +144,7 @@ The direct walk is about 14.7 minutes. Including the signal gives about 19.7 min
 
 A product links extraction, processing, assembly, distribution and use across places. Maps of trade can show tonnes, monetary value or frequency. These encode different relationships. A large shipment by mass may have modest value, while a small component can be critical to production. A shared port can make separate supply chains dependent on one location.
 
-**Worked example** Two suppliers serve a factory. One ships 80 tonnes a week and the other 20. Both load at the same port. Losing the smaller supplier removes one fifth of mass, but a port closure interrupts both routes.
+**Worked example** Two suppliers serve a factory. One ships 80 tonnes a week and the other 20. Both load at the same port. Losing the smaller supplier removes one fifth of mass, but a port closure interrupts both routes. If the smaller load contains a unique part needed for every product, even that smaller loss could stop assembly.
 
 **Try it** Draw suppliers, port and factory as a network. Add an alternative that survives a closure of the port. Specify a second measure besides tonnes for comparing the alternatives.
 
@@ -172,9 +172,9 @@ A route using a different port or an independent rail corridor could help. Check
 
 A count map can emphasise populous places. A rate divides events by a relevant population or opportunity count. On a choropleth map, where regions are shaded by value, use comparable rates when asking about prevalence. Small denominators can produce unstable rates, and a district average says little about a particular individual.
 
-**Worked example** District A has 30 unserved households among 300. District B has 60 among 1,200. B has the larger number to serve, while A has the larger unserved share at 10% versus 5%.
+**Worked example** In the city lab, Harbour has 150 unserved households out of 1,250. Lake has 80 out of 320. Harbour needs 70 more kits than Lake, yet its unserved share is only 150 ÷ 1,250 = 12% compared with Lake’s 25%. Switch Count to Rate and see which tile becomes darkest.
 
-**Try it** Choose a measure for allocating a fixed number of connection kits and another for comparing service coverage. Explain how one extra unserved household affects a district of ten.
+**Try it** Choose a measure for allocating a fixed number of connection kits and another for comparing service coverage. If one of ten already counted households loses service, how far does the unserved share move?
 
 <details>
 <summary>Compare your approach</summary>
@@ -202,12 +202,12 @@ Publishing the precise coordinates of homes, movement traces or small groups can
 
 **Worked example** A class wants to show how far students commute. Instead of pinning each home, the class can report broad travel-time bands for the entire group and combine sparse categories. Extreme cases can still stand out.
 
-**Try it** Draft a public caption for a map with one unsurveyed district. Specify what is hidden, why it is hidden and what someone should avoid inferring.
+**Try it** Draft a public caption for a map with one unsurveyed district. Also include a district where nobody responded and one where a small count is withheld. What can readers infer in each case?
 
 <details>
 <summary>Compare your approach</summary>
 
-Use a distinct pattern keyed as “No survey responses.” Explain the reporting period and why small counts are suppressed. Keep zero and unknown separate, then ask a community reviewer whether the grouping is appropriate.
+A possible caption reads “In the spring survey we did not visit West. In East we received no replies. In South we withheld a small count to protect respondents. None of these marks means zero.” Give each status a distinct legend entry. Reserve zero for a measured count of zero.
 
 </details>
 

@@ -4,7 +4,7 @@
 
 Weather describes atmospheric conditions at a place and time. Climate describes the distribution of conditions over a longer period, including extremes and variability. A 30-year reference period is common for climate normals. A temperature anomaly is an observed value minus the matching baseline average. Match the season and location before comparing anomalies.
 
-**Worked example** In a classroom dataset, January averages 18°C at the coast and 7°C inland. This January the readings are 19°C and 10°C. The coast remains warmer, but the inland anomaly is larger at +3°C.
+**Worked example** In a classroom dataset, long-term January means are 18°C at the coast and 7°C inland. This January the means are 19°C and 10°C. The anomalies are 19 − 18 = +1°C and 10 − 7 = +3°C. The coast is still warmer. The inland month is more unusual in degrees above its own average.
 
 **Try it** A station reports 50, 55, 55 and 100 mm for four successive months. Compare the mean and median. Explain why neither is enough to define a climate normal.
 
@@ -30,16 +30,16 @@ The mean is 65 mm and the median is 55 mm. A wet month pulls the mean up. The sh
 
 ## 02 · Tilt, sunlight and seasons
 
-Earth’s axis tilts about 23.4° from the perpendicular to its orbital plane. When a hemisphere leans towards the Sun, days lengthen and midday sunlight arrives more directly. A beam spreads its energy over more ground at a shallow angle. Opposite hemispheres therefore experience opposite seasons at the same Earth–Sun distance.
+Earth’s axis tilts about 23.4° from the perpendicular to its orbital plane. At the June solstice the north leans towards the Sun. Compare 40° N with 40° S on that date. The northern site gets more daylight and the midday Sun sits higher in its sky. At the December solstice their roles reverse. A beam spreads its energy over more ground at a shallow angle. Opposite hemispheres therefore experience opposite seasons at the same Earth–Sun distance.
 
-**Worked example** At the equator on an equinox the Sun passes nearly overhead at solar noon. At 45° N its noon elevation is about 45°. The same beam covers about 1.41 times as much horizontal ground at that second location.
+**Worked example** An equinox occurs as the Sun crosses the celestial equator. Day and night are then nearly equal in length. At the equator the Sun passes nearly overhead at solar noon. At 45° N its noon elevation is about 45°. The same beam covers about 1.41 times as much horizontal ground at that second location.
 
-**Try it** Predict the longer day in June at 40° N or 40° S. Then compare the two at an equinox in the daylight lab. Explain what happens at the poles in the ideal model.
+**Try it** In the lab choose day 172, near the June solstice. Predict and compare daylight at 40° N and 40° S. Repeat with day 81, the model’s March equinox. Then try 70° N and 70° S on day 172. Do you get both a sunrise and a sunset at each site?
 
 <details>
 <summary>Compare your approach</summary>
 
-June favours the north. At an equinox both midlatitudes receive close to twelve hours. Near the solstices the polar regions can have continuous sunlight or darkness. The model ignores refraction and terrain.
+On day 172 the readings are 14.84 h in the north and 9.16 h in the south. Check that they sum to 24 h. On day 81 both give 12 h. At 70° on day 172, the northern Sun stays above the horizon for all 24 hours. The southern Sun stays below it. The model ignores refraction and terrain.
 
 </details>
 
@@ -58,9 +58,9 @@ June favours the north. At an equinox both midlatitudes receive close to twelve 
 
 ## 03 · The surface energy budget
 
-Sunlight delivers energy. A fraction called albedo reflects back, and the rest is absorbed. Earth also emits infrared radiation. Greenhouse gases absorb and emit infrared radiation, changing how energy escapes to space. At the ground, evaporation, heat exchange with air and storage in materials further influence temperature.
+Sunlight delivers energy. The fraction a surface reflects is its albedo. An opaque surface absorbs the remaining fraction, 1 − albedo. Earth also emits infrared radiation. Greenhouse gases absorb and emit infrared radiation, changing how energy escapes to space. At the ground, evaporation, heat exchange with air and storage in materials further influence temperature.
 
-**Worked example** Two surfaces receive 600 W per square metre of sunlight. With albedos of 0.2 and 0.6, they absorb 480 and 240 W per square metre respectively. These numbers describe shortwave energy only.
+**Worked example** Two surfaces receive 600 W per square metre of sunlight. With albedos of 0.2 and 0.6, they absorb 480 and 240 W per square metre respectively. For the darker surface the calculation is 600 × (1 − 0.2) = 480. These values describe incoming shortwave power absorbed per unit area.
 
 **Try it** A dark roof with albedo 0.15 is replaced by a light surface with albedo 0.65. At 800 W per square metre, calculate the change in absorbed sunlight and name another quantity you would measure.
 
@@ -86,7 +86,7 @@ Absorption falls from 680 to 280 W per square metre, a drop of 400. Measure long
 
 ## 04 · Pressure, rotation and wind
 
-Differences in pressure accelerate air from higher towards lower pressure. On a rotating Earth the Coriolis effect deflects moving air to the right in the Northern Hemisphere and to the left in the Southern Hemisphere. Away from the equator and above surface friction, nearly steady large-scale wind can run parallel to pressure contours called isobars.
+Differences in pressure accelerate air from higher towards lower pressure. Face the direction the air is travelling. Earth’s rotation produces an apparent deflection called the Coriolis effect. Moving air turns to the right in the Northern Hemisphere and to the left in the Southern Hemisphere. Away from the equator and above surface friction, nearly steady large-scale wind can run parallel to pressure contours called isobars.
 
 **Worked example** On a northern midlatitude weather chart, pressure decreases northward. For a west-to-east wind, a rightward deflection points south. It can balance the northward pressure force. Near the surface friction often lets air cross isobars towards lower pressure.
 
@@ -114,9 +114,9 @@ For eastward motion draw south at 45° N and north at 45° S. Reversing the moti
 
 ## 05 · Water moving through a basin
 
-Rain and snow supply a basin. Water leaves as streamflow, evaporation and plant transpiration. Soil, snow and groundwater can store the difference. Write all terms over the same area and time period. For a simple closed-sided basin, storage change equals precipitation minus evapotranspiration minus runoff.
+Rain and snow supply a basin. Water leaves in streams and returns to the air by evaporation from surfaces and transpiration from plants. The combined transfer to the air is evapotranspiration. Soil, snow and groundwater can store the difference. Write all terms over the same area and time period. Assume no water is imported or withdrawn and no groundwater crosses the boundary. Storage change then equals precipitation minus evapotranspiration minus runoff measured at the outlet.
 
-**Worked example** Over one year a catchment receives 950 mm, returns 540 mm to the atmosphere and exports 350 mm in the stream. Estimated storage increases by 60 mm. A large unmeasured groundwater outflow would lower that estimate.
+**Worked example** Over one year a catchment receives 950 mm, returns 540 mm to the atmosphere and exports 350 mm in the stream. Each depth is a volume spread over the whole basin. Storage changes by 950 − 540 − 350 = +60 mm. A large unmeasured groundwater outflow would lower that estimate.
 
 **Try it** Convert 60 mm of stored water across 2 square kilometres to cubic metres. Then calculate the storage change if annual runoff increases by 100 mm with the other terms fixed.
 
@@ -144,7 +144,7 @@ Multiply 0.06 m by 2,000,000 square metres to get 120,000 cubic metres. The revi
 
 Moist air forced up a mountain expands as pressure falls and generally cools. If it cools enough for saturation, droplets can form and precipitation can fall. Descending air on the other side compresses and warms. Its relative humidity can drop, producing a relatively dry rain shadow downwind. Wind direction determines which side is exposed.
 
-**Worked example** A west wind blows from west to east. On a north–south mountain chain, western slopes face that arriving air. If the flow loses moisture over the crest, eastern lowlands can be drier.
+**Worked example** A west wind blows from west to east. On a north–south chain, western slopes face that arriving air. The east can be drier. Reverse the wind and the sides swap. The Atacama Desert in northern Chile lies west of the Andes. The mountains limit moisture arriving from the east, and persistent high pressure also keeps storms away.
 
 **Try it** Sketch a 2 km ridge with an onshore wind. Using a teaching approximation of 6°C cooling per kilometre for a rising moist parcel, estimate its temperature at the crest if it starts at 22°C.
 
@@ -170,9 +170,9 @@ Subtract 12°C to get 10°C. Mark the windward slope and likely cloud zone. The 
 
 ## 07 · Ocean currents and coasts
 
-The ocean stores heat and redistributes it through currents. Near the surface winds transfer momentum to water, while density differences and mixing also influence circulation. In some coastal settings, offshore transport at the surface draws colder water up from below. This upwelling can bring nutrients into sunlit waters.
+The ocean stores heat and redistributes it through currents. Near the surface winds transfer momentum to water, while density differences and mixing also influence circulation. In some coastal settings, offshore transport at the surface draws colder water up from below. This upwelling can bring nutrients into sunlit waters. Along Peru and Chile in the Humboldt Current system, those nutrients feed microscopic algae that help support fisheries.
 
-**Worked example** A coastal buoy cools from 18°C to 14°C while a buoy far offshore stays near 18°C. Persistent winds favouring offshore surface transport make upwelling a plausible explanation. A passing cold current could also contribute.
+**Worked example** In a simulated week a coastal buoy cools from 18°C to 14°C while a buoy far offshore stays near 18°C. Persistent winds favouring offshore surface transport make upwelling a plausible explanation. A passing cold current could also contribute.
 
 **Try it** Design a small observation table to separate local upwelling from uniform regional cooling. Include a measurement below the surface and a time reference.
 
@@ -200,7 +200,7 @@ Use rows for common timestamps and columns for wind, nearshore and offshore surf
 
 Paving, shade, vegetation, building geometry and stored heat all affect urban temperatures. A satellite can estimate the surface temperature of a roof while a shaded weather sensor measures air near people. These are different quantities. Keep the time, instrument and height of observations visible when comparing neighbourhoods.
 
-**Worked example** A midday roof pixel reads 48°C and a nearby air station reports 32°C. Subtracting them yields 16°C, but that difference mixes measurement types. To estimate an air-temperature contrast compare matched air sensors at urban and reference sites.
+**Worked example** A satellite estimates a roof surface at 48°C at midday. A nearby air station reports 32°C. Subtracting them yields 16°C, but that difference mixes measurement types. If a matched air sensor at a nearby reference site reads 30°C at the same time, the urban air contrast is 32 − 30 = 2°C. Repeated comparisons tell us whether that pattern persists.
 
 **Try it** Plan a comparison of a tree-lined campus path and a paved plaza. Specify times, sensor placement, a control for weather and a reason to repeat at night.
 

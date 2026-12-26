@@ -126,6 +126,10 @@ test('change the viewpoint, measure a crossing, trace a route and close bridges'
     await expect(world).toHaveAttribute('aria-label', new RegExp(name))
     await expect(page.locator('.stats strong').first()).toHaveText(km!)
   }
+  await button(page, 'Mercator').click()
+  // The Greenland comparison needs the north coast, above 83° N, inside the crop.
+  const greenland = world.locator('path').filter({ hasText: /^Greenland$/ })
+  expect(await greenland.evaluate((p: SVGGraphicsElement) => p.getBBox().y)).toBeGreaterThan(15)
   await page.goto('./#/lab/routing')
   await expect(page.locator('.stats')).toContainText('12 min')
   await button(page, 'Trace search').click()

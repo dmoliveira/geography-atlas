@@ -19,6 +19,16 @@ import { CSV } from '../components/Notebook'
 import { useId } from 'react'
 const sea = { type: 'Sphere' } as const,
   grid = geoGraticule10()
+// A square world window reaches ±85.05°, keeping northern Greenland in view.
+const mercatorBounds: [XY, XY] = [
+  [128, 15],
+  [512, 399],
+]
+const inWindow = ([x, y]: XY) =>
+  x >= mercatorBounds[0][0] &&
+  x <= mercatorBounds[1][0] &&
+  y >= mercatorBounds[0][1] &&
+  y <= mercatorBounds[1][1]
 const projections = ['Globe', 'Equal Earth', 'Mercator'] as const
 type View = (typeof projections)[number]
 export const places: Record<string, XY> = {
@@ -80,12 +90,9 @@ export function WorldMap({
           .translate([320, 207])
       : view === 'Mercator'
         ? geoMercator()
-            .scale(76)
+            .scale(192 / Math.PI)
             .translate([320, 207])
-            .clipExtent([
-              [81.24, 15],
-              [558.76, 399],
-            ])
+            .clipExtent(mercatorBounds)
         : geoEqualEarth().fitExtent(
             [
               [12, 12],
@@ -129,7 +136,7 @@ export function WorldMap({
     ]
     if (!projection.invert) return
     if (round && Math.hypot(p[0] - 320, p[1] - 207) > 189 * zoom) return
-    if (view === 'Mercator' && (p[0] < 81.24 || p[0] > 558.76 || p[1] < 15 || p[1] > 399)) return
+    if (view === 'Mercator' && !inWindow(p)) return
     const xy = projection.invert(p)
     if (!xy || xy.some((n) => !isFinite(n)) || Math.abs(xy[0]) > 180 || Math.abs(xy[1]) > 90) return
     const test = projection(xy)
@@ -212,7 +219,12 @@ export function WorldMap({
       )}
       {samples.map((m, i) => {
         const point = projection(m)
-        if (!point || (round && geoDistance(center, m) > Math.PI / 2)) return null
+        if (
+          !point ||
+          (round && geoDistance(center, m) > Math.PI / 2) ||
+          (view === 'Mercator' && !inWindow(point))
+        )
+          return null
         return (
           <circle
             key={i}
@@ -231,7 +243,7 @@ export function WorldMap({
           !p ||
           p.some((n) => !Number.isFinite(n)) ||
           (round && geoDistance(center, m) > Math.PI / 2) ||
-          (view === 'Mercator' && (p[1] < 15 || p[1] > 399))
+          (view === 'Mercator' && !inWindow(p))
         )
           return null
         return (
@@ -274,7 +286,7 @@ export function Globe() {
           {view === 'Globe'
             ? 'Drag to rotate or set coordinates. Points on the far side are hidden.'
             : view === 'Mercator'
-              ? 'Polar caps are cropped at approximately 81°.'
+              ? 'Polar caps are cropped near 85°. Compare the size of Greenland with Africa.'
               : 'Equal Earth preserves relative area across latitudes.'}{' '}
           Tap the map to move {target}. The dashed line marks the equator.
         </>
