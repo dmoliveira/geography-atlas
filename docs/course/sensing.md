@@ -11,7 +11,7 @@ Remote sensing measures energy coming from a target without touching it. Passive
 <details>
 <summary>Compare your approach</summary>
 
-A laser scanner can estimate canopy height using differences between treetop and ground returns. Dense leaves may hide the ground. A visible camera records colour but is affected by cloud shadows and illumination.
+An airborne laser scanner (lidar) sends pulses of light and times their return. Subtract a ground elevation from the nearby treetop elevation to estimate canopy height. Dense leaves may hide the ground. A visible camera records colour but is affected by cloud shadows and illumination.
 
 </details>
 
@@ -39,7 +39,7 @@ Spatial resolution concerns ground detail. Spectral resolution describes the abi
 <details>
 <summary>Compare your approach</summary>
 
-Unsigned eight-bit values allow 256 levels and twelve-bit values allow 4,096. Noise, calibration and saturation may still limit effective sensitivity. Inspect actual measurement quality over a stable target.
+Each bit can take two values. Eight bits give 2⁸ = 256 levels (0 to 255), and twelve bits give 2¹² = 4,096 (0 to 4,095). Noise, calibration and saturation may still limit effective sensitivity. Inspect actual measurement quality over a stable target.
 
 </details>
 
@@ -58,16 +58,16 @@ Unsigned eight-bit values allow 256 levels and twelve-bit values allow 4,096. No
 
 ## 03 · Reading spectral signatures
 
-Different materials absorb, reflect and transmit different fractions of incoming energy. Plot reflectance against wavelength to see a spectral signature. Healthy leaves often absorb much red light and reflect strongly in the near infrared. Clear deep water commonly reflects little near infrared. Shadows, sediment and mixtures complicate any simple rule.
+Different materials absorb, reflect and transmit different fractions of incoming energy. Reflectance describes how much of the incoming light a surface reflects. Plot reflectance against wavelength to see a spectral signature. A band records a range of wavelengths. Healthy leaves often absorb much red light and reflect strongly in the near infrared. Clear deep water commonly reflects little near infrared. Shadows, sediment and mixtures complicate any simple rule.
 
 **Worked example** Sample A has red reflectance 0.07 and near-infrared reflectance 0.48. Sample B has 0.04 and 0.02. A is consistent with leafy vegetation and B with a dark surface such as water. That interpretation needs further context.
 
-**Try it** Build a false-colour display by assigning near infrared to screen red, visible red to green and visible green to blue. Predict the colour of a canopy with a strong near-infrared signal.
+**Try it** Sketch a false-colour pixel on paper. Assign near infrared to screen red, visible red to green and visible green to blue. For a canopy with band reflectances 0.60, 0.10 and 0.15 in that order, which screen channel will be strongest if you use the same stretch for each?
 
 <details>
 <summary>Compare your approach</summary>
 
-The canopy will often look bright red. A screen colour is a choice made by the analyst. Show the band mapping in the legend and compare with known surface types.
+Screen red receives 0.60, four times the blue signal and six times the green signal. The canopy will look reddish. A screen colour is a choice made by the analyst. Show the band mapping in the legend and compare with known surface types.
 
 </details>
 
@@ -90,12 +90,12 @@ The normalised difference vegetation index, NDVI, compares near-infrared and red
 
 **Worked example** For a leaf pixel with near infrared 0.60 and red 0.20, NDVI is (0.60 − 0.20) ÷ (0.60 + 0.20) = 0.50. Multiplying both reflectances by a half leaves the same ratio. Two zero inputs give an undefined value.
 
-**Try it** Use the spectrum lab to compare (0.45, 0.15) and (0.15, 0.45) in near-infrared, red order. What would you do with a cloud-covered pixel?
+**Try it** Set Near infrared to 45% and Red to 15% in the lab. Swap them. Compare the readings with the same calculation using 0.45 and 0.15. What would you do with a cloud-covered pixel?
 
 <details>
 <summary>Compare your approach</summary>
 
-The first ratio is +0.5 and the second −0.5. Mask known clouds and retain an explicit missing value. A zero would be a valid measurement with equal positive band values.
+The first ratio is 30 ÷ 60 = +0.5 and the second −30 ÷ 60 = −0.5. Converting both inputs to fractions scales both parts of the ratio equally. Mask known clouds and retain an explicit missing value. A zero would be a valid measurement with equal positive band values.
 
 </details>
 
@@ -123,7 +123,7 @@ One pixel can include several surface types. Under a simple linear area-mixture 
 <details>
 <summary>Compare your approach</summary>
 
-The mixed bands are 0.30 and 0.20, giving 0.20. The weighted index average is 0.125. The normalising denominator varies across components, so the order of operations matters.
+For near infrared, 0.25 × 0.6 + 0.75 × 0.2 = 0.30. Red stays at 0.20, so the mixed index is 0.10 ÷ 0.50 = 0.20. Averaging indices gives 0.25 × 0.5 + 0.75 × 0 = 0.125. The normalising denominator varies across components, so the order of operations matters.
 
 </details>
 
@@ -172,14 +172,14 @@ The medians are 0.4, 0.6 and missing. The valid-count layer contains 2, 1 and 0.
 
 A classifier assigns a label to a pixel or object using measured features. Evaluate it with reference samples separate from training. A confusion matrix compares predictions and references. For a chosen class, precision is the fraction of predicted positives that are correct. Recall is the fraction of reference positives found.
 
-**Worked example** A water map labels 50 sites as water. Of those, 40 are confirmed, and 10 other water sites were missed. Precision is 40 ÷ 50 and recall is 40 ÷ (40 + 10). Both are 80% in this sample.
+**Worked example** Field checks identify 60 water sites and 40 dry sites. A map flags 50 sites as water, including 40 real water sites and 10 false alarms. It misses 20 water sites. Of the 50 flags, 40 are right, so precision is 40 ÷ 50 = 80%. Of the 60 water sites, 40 are found, so recall is 40 ÷ 60 ≈ 66.7%.
 
-**Try it** A stricter rule marks 30 sites, all correct, out of the same 50 reference water sites. Recompute the two scores. Discuss which errors increased.
+**Try it** On the same 100 sites, a stricter rule flags just 30 sites, all water. Count hits, false alarms, missed water sites and correctly rejected dry sites. Recompute precision and recall. Which rule would you choose if missing a pond were the costlier error?
 
 <details>
 <summary>Compare your approach</summary>
 
-Precision becomes 100% and recall falls to 60%. False alarms disappear, but 20 water sites are missed. Choose the trade-off for the intended use and check how the reference sample was selected.
+The stricter rule gives 30 hits, 0 false alarms, 30 misses and 40 correct dry classifications. Precision rises to 30 ÷ 30 = 100%, while recall falls to 30 ÷ 60 = 50%. It trades ten false alarms for ten extra misses. Prefer the original rule if a miss costs more. Test the chosen rule on fresh sites before making a wider claim.
 
 </details>
 
@@ -200,7 +200,7 @@ Precision becomes 100% and recall falls to 60%. False alarms disappear, but 20 w
 
 A difference image can reflect real change, seasonal cycles, shifts in illumination or a small alignment error. Compare calibrated measurements over a common grid, projection, season and quality mask. Overlay stable edges to check registration. Report both the changed area and the area where a comparison was possible.
 
-**Worked example** A coastline shifts one pixel between dates because of a registration error. Subtraction shows a bright strip on one side and a dark strip on the other. Similar paired strips around stable buildings are a warning to check alignment.
+**Worked example** A bright rectangular roof on a dark background shifts one pixel east in the second image because of a registration error. Subtract the first image from the second. The east edge gains a bright strip and the west edge loses one. The roof area is unchanged. Look for the same pattern on other fixed buildings.
 
 **Try it** A study finds 60 changed cells among 800 valid comparisons on a 1,000-cell grid. Each cell is 30 m square. Report changed area, observed proportion and coverage.
 

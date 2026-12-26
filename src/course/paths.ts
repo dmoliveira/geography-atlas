@@ -157,13 +157,17 @@ export const paths = [
       'Prepare a quality report for a synthetic four-leg survey. Identify a mistake that a closure test can detect and one it misses.',
     steps: [
       'Record a baseline, an angular error and a distance error. Tabulate east and north components, endpoints and closure for each case.',
-      'Compute relative closure for a nonzero error and compare it with an independent diagonal measurement.',
+      'For a nonzero gap, calculate the closure ratio. Compare the diagonal from the start to the end of leg two against an independent reference of 141.42 m for the intended square.',
       'Explain the assumed horizontal and height reference, units and epoch. Identify where conversion to true or magnetic north would need new information.',
     ],
     deliverable: 'A reproducible survey notebook with an error budget.',
     benchmark:
       'Another reader can reproduce each displacement. A zero error is reported without division by zero, and independent accuracy is assessed separately.',
     sources: [
+      [
+        'NOAA · Reference frames and epochs',
+        'https://www.ngs.noaa.gov/web/surveys/NA2011/NA2011_FAQ.shtml',
+      ],
       ['GPS.gov · Trilateration', 'https://www.gps.gov/trilateration'],
       ['GPS.gov · Accuracy', 'https://www.gps.gov/gps-accuracy'],
       [
@@ -180,20 +184,20 @@ export const paths = [
     type: '2D',
     question: 'Which locations are covered twice?',
     investigation:
-      'Increase the radius around two sites on the local metre grid. Note which sample points qualify for both. Switch between union and intersection, then coarsen the grid.',
+      'Increase the radius around two sites on the local metre grid. Note which sample points qualify for both. Switch between Union and Overlap (the intersection), then coarsen the grid.',
     observation:
-      'The union includes points reached by either site. The intersection counts only those reached by both. Grid-cell area is an estimate and can change with sampling resolution.',
+      'The union includes points reached by either site. Overlap means both sensors reach the point. At radius 200 m only sample 4 qualifies for Overlap and the circles share zero area. For a larger radius the grid estimate can change with cell size.',
     project: 'A coverage audit',
     brief:
       'Evaluate a hypothetical campus sensor network. Compare the area reached by one or both instruments with the coverage of specific sampling sites.',
     steps: [
       'Export a run from the buffer lab. Check at least three point-to-centre distances by hand, including a point near a boundary.',
-      'Compare the union and overlap areas on two resolutions for three radii. Explain any disagreement.',
+      'For radii of 200, 250 and 350 m, compare Union and Overlap at cell sizes of 20 and 100 m. Explain any disagreement and check whether the study frame clips the circles.',
       'Write a short data dictionary with reference system, units, boundary policy and missing-value handling. Describe how to make a geographic export.',
     ],
     deliverable: 'A methods sheet, comparison table and labelled coverage map.',
     benchmark:
-      'No overlap is counted twice in the union. Point counts and area are distinct, and the chosen resolution is justified.',
+      'Count the overlap once in the union. Keep exact sample counts separate from estimated areas. At 350 m the circles extend beyond the frame. Compare only areas clipped to that same rectangle.',
     sources: [
       [
         'QGIS · Vector data',
@@ -221,17 +225,21 @@ export const paths = [
     brief:
       'Test whether a vegetation index can distinguish several synthetic surface types and explain a failure case.',
     steps: [
-      'Record red and near-infrared reflectance and NDVI for four surfaces. Create a fifth mixed sample by averaging two pairs of bands.',
-      'Compare two classification thresholds. Build a small table of false positives and false negatives using your chosen labels, with a separate missing category.',
+      'Record the four presets. Make a fifth sample with 25% canopy by averaging the bands of Half canopy and Soil. Add a missing sample with both bands zero.',
+      'Treat at least 50% canopy as the reference positive class. Predict positive for NDVI at or above 0.15, then 0.40. For each rule count hits, false alarms and misses. Keep the missing sample separate.',
       'Plan independent verification. Specify dates, weather, sampling strategy and a minimum mapping unit.',
     ],
     deliverable: 'A labelled spectral plot, threshold comparison and validation proposal.',
     benchmark:
-      'The zero-denominator test survives. Soil and water are tested as alternatives and simulated scores are distinguished from field accuracy.',
+      'At 0.15 you get two hits and one false alarm. At 0.40 you get one hit and one miss. Both rules leave five valid samples and one missing. These synthetic trials check your method. Evaluating real performance needs independent labels.',
     sources: [
       [
         'NASA · Active and passive sensors',
         'https://www.nasa.gov/general/what-are-passive-and-active-sensors/',
+      ],
+      [
+        'Google · Precision and recall',
+        'https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall',
       ],
       [
         'USGS · Landsat NDVI',
@@ -253,13 +261,13 @@ export const paths = [
     project: 'Test a cluster claim',
     brief: 'Investigate how much an apparent cluster depends on the definition of neighbourhood.',
     steps: [
-      'Build two arrangements with identical high and low counts. Save the cell data and compute the mean and variance.',
+      'Start with Split and Checkerboard. Verify that each has 18 high and 18 low cells. Save the data and compute the mean and population variance (divide by 36).',
       'Run both adjacency rules. Hand-check the neighbour products for one corner and one central cell. Compare global values across four runs.',
       'Describe a permutation test that keeps the observed values. Explain why a high index alone cannot identify a cause.',
     ],
     deliverable: 'Two grid maps, four index values, and a one-paragraph critique.',
     benchmark:
-      'The matched comparison changes only location or weights at each step. Empty variance is handled, and descriptive measures are distinguished from inference.',
+      'Both grids have mean 0.5 and variance 0.25. With Rook, Split gives 0.8 and Checkerboard −1. With Queen, they give about 0.709 and −0.091. A constant grid has zero variance and no defined index. Explain how the same values produce such different results.',
     sources: [
       [
         'Geographic Data Science with Python · Spatial weights',

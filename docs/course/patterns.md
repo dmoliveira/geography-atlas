@@ -4,7 +4,7 @@
 
 A sample is a set of observations used to learn about a larger population or area. Random sampling gives each unit a specified chance of selection. A systematic grid spreads observations, but it can line up with repeating features. Stratified sampling divides the area into groups so rare environments receive deliberate coverage.
 
-**Worked example** A site contains 90 hectares of grass and 10 of wetland. Ten uniformly random points could miss the wetland entirely. Selecting five locations in each type ensures both are represented but requires area weights for a site-wide average.
+**Worked example** A site contains 90 hectares of grass and 10 of wetland. A uniformly random point has probability 0.9 of landing on grass. For ten independent points, the chance of missing the wetland entirely is 0.9¹⁰ ≈ 0.349. Even ten visits leave about a one-in-three chance of missing it. Selecting five locations in each type ensures both are represented but requires area weights for a site-wide average.
 
 **Try it** Mean soil moisture is 20% in grass and 60% in wetland. Compute the area-weighted mean and compare it with a simple mean of the two group means.
 
@@ -32,7 +32,7 @@ The area-weighted mean is 0.9 × 20 + 0.1 × 60 = 24%. The unweighted result is 
 
 Spatial weights encode which pairs of observations can influence a calculation. Rook neighbours share an edge, while queen neighbours can also touch at a corner. Distance bands and nearest-neighbour rules suit points. The choice represents a hypothesis about a process. An island polygon can have no neighbours under a boundary rule.
 
-**Worked example** At the centre of a three-by-three square grid there are four rook neighbours and eight queen neighbours. A corner cell has two and three respectively. Row standardisation divides each nonempty row of weights by its sum.
+**Worked example** At the centre of a three-by-three square grid there are four rook neighbours and eight queen neighbours. A corner cell has two and three respectively. Use 1 for a neighbour and 0 otherwise. Row standardisation divides each nonempty row of weights by its sum. With rook neighbours, each centre weight becomes ¼ and each corner weight becomes ½. The lab keeps the original binary weights.
 
 **Try it** Draw the binary rook matrix for four cells in a two-by-two square, numbered left to right, row by row. Find the row-standardised first row.
 
@@ -60,7 +60,7 @@ Cell 1 touches 2 and 3 along edges. Row one is [0,1,1,0], becoming [0,0.5,0.5,0]
 
 A spatial lag at one site is a weighted sum of values at neighbouring sites. When the weights in a row sum to one and are nonnegative, the lag is a weighted mean. A high local value beside low neighbours can highlight an anomaly. Inspect the data before treating a contrast as an error.
 
-**Worked example** Four neighbours report 8, 10, 12 and 14 units. With equal weights the lag is 11. If the central reading is 25, the local difference is +14. A different neighbourhood definition can change this contrast.
+**Worked example** Four neighbours report 8, 10, 12 and 14 units. With weights of ¼ the lag is (8 + 10 + 12 + 14) ÷ 4 = 11. Using binary weights of 1 instead would give the sum, 44. If the central reading is 25, the local difference is +14. A different neighbourhood definition can change this contrast.
 
 **Try it** Give the 14-unit neighbour weight 0.4 and each other neighbour weight 0.2. Recompute the lag and explain the direction of change.
 
@@ -86,16 +86,16 @@ The result is 0.2 × (8 + 10 + 12) + 0.4 × 14 = 11.6. Extra weight on the large
 
 ## 04 · Spatial autocorrelation
 
-Nearby values that resemble one another show positive spatial autocorrelation. Alternation between high and low neighbours suggests negative autocorrelation. Global Moran’s I compares products of neighbouring deviations from the overall mean with the total squared deviation, scaling for the number and weights of connections. A single statistic can hide different local patterns.
+Nearby values that resemble one another show positive spatial autocorrelation. Alternation between high and low neighbours suggests negative autocorrelation. To calculate global Moran’s I with the lab’s binary weights, subtract the mean from each of n values. Sum the squared deviations to get S. For each directed neighbour link multiply the two deviations. Sum those products to get P and count the links to get W. Then I = (n ÷ W) × (P ÷ S). A constant grid has S = 0, so I is undefined.
 
-**Worked example** Put four sites on a line with neighbour pairs 1–2, 2–3 and 3–4. For values [1,1,3,3] the deviations are [−1,−1,1,1]. The products along those three edges are +1, −1, +1. Their sum is positive.
+**Worked example** Put four sites on a line with neighbour pairs 1–2, 2–3 and 3–4. For values [1,1,3,3] the deviations are [−1,−1,1,1]. The three products are +1, −1, +1. Count both directions, giving W = 6 and P = 2. All four squared deviations equal 1, so S = 4. The result is (4 ÷ 6) × (2 ÷ 4) = ⅓.
 
-**Try it** Reorder the same values as [1,3,1,3] and repeat the edge calculation. Which features of the data stayed constant?
+**Try it** Reorder the same values as [1,3,1,3] and calculate I again. What stayed constant? In the lab, try Checkerboard with Rook neighbours. Predict the effect of adding diagonals with Queen.
 
 <details>
 <summary>Compare your approach</summary>
 
-Every adjacent product is now −1. The mean and spread are unchanged because the set of numbers is identical. The arrangement changed. Formal inference also requires a specified null model and weights.
+All six directed products are −1, so I = (4 ÷ 6) × (−6 ÷ 4) = −1. The mean, spread and links are unchanged. The lab’s checkerboard also gives −1 with Rook. Diagonals link equals, bringing I to about −0.091 with Queen. To test for unusually high I under random labelling, keep the links fixed, shuffle the values repeatedly and count results at least as high as the observation.
 
 </details>
 
@@ -116,7 +116,7 @@ Every adjacent product is now −1. The mean and spread are unchanged because th
 
 Interpolation estimates a value between observations. In inverse-distance weighting, or IDW, the influence of each sample decreases with distance raised to a chosen power. Divide by the sum of weights. Handle a query exactly on a measured point explicitly to avoid division by zero. A higher power concentrates influence locally.
 
-**Worked example** Two stations record 10 and 30 mm at distances of 1 and 2 km. At power one, weights are 1 and 0.5. The estimate is (10 + 15) ÷ 1.5 ≈ 16.67 mm. At power two the estimate becomes 14 mm.
+**Worked example** Two stations record 10 and 30 mm at distances of 1 and 2 km. At power one, weights are 1 and 0.5. The estimate is (10 + 15) ÷ 1.5 ≈ 16.67 mm. At power two the weights are 1 and 1 ÷ 2² = 0.25. The result is (10 + 7.5) ÷ 1.25 = 14 mm.
 
 **Try it** Estimate at the midpoint for both powers. Then predict a failure of this method when a mountain ridge lies between a station and the query point.
 
@@ -142,7 +142,7 @@ The weights match at the midpoint, so both estimates give 20 mm. Simple distance
 
 ## 06 · Changing boundaries, changing results
 
-Aggregating the same observations into different regions can change patterns and correlations. This is the modifiable areal unit problem. A scale effect comes from changing group size. A zoning effect arises from redrawing groups at a similar size. A robust analysis tests several reasonable choices and explains the intended decision unit.
+Aggregating the same observations into different regions can change patterns and correlations. This is the modifiable areal unit problem (MAUP). A scale effect comes from changing group size. A zoning effect arises from redrawing groups at a similar size. A robust analysis tests several reasonable choices and explains the intended decision unit.
 
 **Worked example** In a two-by-two grid, the top row has values 2 and 2, the bottom 8 and 8. Grouping by rows produces means of 2 and 8. Grouping by columns produces 5 and 5. Both partitions use two regions with equal area.
 
@@ -179,7 +179,7 @@ A prediction model can look impressive when neighbouring samples share local con
 <details>
 <summary>Compare your approach</summary>
 
-Hold out complete valleys and a later time period for final evaluation. Separate model selection from that final test. Adjacent hours and nearby stations share conditions that make random holdouts unusually easy.
+Suppose year 6 in valley C is the target. Train on years 1–5 outside C. Keep all earlier readings from C out of training too. Choose settings using earlier years and other held-out valleys, fit scaling on training rows alone and score year 6 in C just once. Adjacent hours and nearby stations share conditions that make random holdouts unusually easy.
 
 </details>
 
@@ -198,7 +198,7 @@ Hold out complete valleys and a later time period for final evaluation. Separate
 
 ## 08 · Error maps and uncertainty
 
-A residual is an observed value minus a prediction under the convention used here. Mean absolute error measures typical error magnitude. Root mean squared error puts extra weight on large errors. A map of signed residuals can reveal a systematic regional bias even when the average error across the study area is near zero.
+A residual is an observed value minus a prediction under the convention used here. For mean absolute error (MAE), drop the signs and average. For root mean squared error (RMSE), square each residual, average those squares and take the square root. Both report the original unit. RMSE puts extra weight on large errors. A map of signed residuals can reveal a systematic regional bias even when the average error across the study area is near zero.
 
 **Worked example** Errors of −2, −2, +2 and +2 have mean zero and mean absolute error 2. If the negative values cluster along the coast, the model is consistently too high there. Investigate missing coastal processes or sampling differences.
 

@@ -32,7 +32,7 @@ Use connected lines with lengths in metres, station points with pump availabilit
 
 Points mark locations, lines represent paths and polygons enclose areas. Topology describes relationships such as touching, containment and connectivity. Two roads can cross in a drawing while an overpass keeps them disconnected. Conversely, a tiny drafting gap can prevent a routing algorithm from following a real junction.
 
-**Worked example** Two paths end at (10, 5) and (10.02, 5) in metres. A 0.05 m snapping tolerance can join them. Applying the same correction across an entire city could merge separate features where the drawing is more precise.
+**Worked example** Two paths end at (10, 5) and (10.02, 5) in metres. Snapping moves nearby points onto a shared position. Their 0.02 m gap is small enough for a 0.05 m snapping tolerance to join them. Applying the same correction across an entire city could merge separate features where the drawing is more precise.
 
 **Try it** Sketch an overpass and a four-way junction. List the connections a routing graph should allow at each. Describe evidence you would use to distinguish them in a dataset.
 
@@ -86,7 +86,7 @@ There are 200 × 200 cells and six bytes per cell, giving 240,000 bytes. Triplin
 
 ## 04 · Coordinate reference systems
 
-A coordinate reference system tells software how coordinate numbers relate to Earth. A geographic system generally uses angles. A projected system uses plane coordinates in linear units. Assigning a missing definition tells software how to interpret existing numbers. Reprojecting computes new numbers for a target system. Choosing the wrong operation can move a layer far from its true location.
+A coordinate reference system (CRS) tells software how coordinate numbers relate to Earth. A geographic system generally uses angles. A projected system uses plane coordinates in linear units. Assigning a missing definition tells software how to interpret existing numbers. Reprojecting computes new numbers for a target system. Choosing the wrong operation can move a layer far from its true location.
 
 **Worked example** A GPS file contains longitude 151.21 and latitude −33.87 in degrees. Labelling both as metres would place the point close to the target grid origin. First declare the known source correctly, then transform into a suitable local projection for distance calculations.
 
@@ -118,12 +118,12 @@ A buffer represents locations within a chosen distance of a feature. For points 
 
 **Worked example** A point 300 m east and 400 m north of a sensor is exactly 500 m away on a flat grid. A rule including distances up to and including 500 m selects it. A strict less-than test excludes the boundary.
 
-**Try it** Place sensors at (0, 0) and (600, 0) in metres. Find a point inside both 400 m buffers and one inside just the first. Explain when you would merge their buffers.
+**Try it** In the lab choose Overlap and a 200 m radius. The sensors are at (300, 300) and (700, 300) metres from the upper left. Which sample can belong to both circles? Estimate the area in common before checking the grid. Repeat at 250 m for sample 5 at (500, 150).
 
 <details>
 <summary>Compare your approach</summary>
 
-The midpoint (300, 0) is inside both. The first sensor itself lies only in its own buffer. Merge for total covered area without double counting. Keep separate features to count redundant coverage.
+At 200 m the circles touch at sample 4, (500, 300). One point qualifies, yet it has zero area. Sample 5 is √(200² + 150²) = 250 m from each sensor, so both samples qualify at 250 m. The curved overlap now has positive area. Switch to Union to count locations reached by either sensor, counting the overlap once.
 
 </details>
 
@@ -142,9 +142,9 @@ The midpoint (300, 0) is inside both. The first sensor itself lies only in its o
 
 ## 06 · Overlay and spatial joins
 
-Overlay can cut geometry into new pieces. A spatial join associates records according to a spatial relationship. A point-in-polygon join can assign schools to districts without cutting a school. Intersecting a road network with district boundaries creates segments whose lengths can be summed by district. Check whether the desired relationship permits multiple matches.
+Overlay can cut geometry into new pieces. A spatial join associates records according to a spatial relationship. A point-in-polygon join can assign schools to districts without cutting a school. Intersect a road line with each district polygon to get the portions inside each area. Intersect it with boundary lines alone and a simple crossing yields a point. Check whether the desired relationship permits multiple matches.
 
-**Worked example** A road crosses two districts. Joining its entire 8 km length to both would yield 16 km if summed. Split at the boundary and measure each resulting part. If the parts are 3 km and 5 km, their sum recovers the original.
+**Worked example** A road crosses two districts. Joining its entire 8 km length to both would yield 16 km if summed. Split at the boundary and measure each resulting part. If the parts are 3 km and 5 km, their sum recovers the original. For a road running along the shared boundary, both polygons can include the same length. Decide who gets that segment before adding totals.
 
 **Try it** Three monitoring sites sit inside zone A and a fourth lies on the shared boundary of A and B. Define a counting rule and predict the total number of matches.
 
@@ -170,16 +170,16 @@ Strict interior membership produces three matches. Including the shared boundary
 
 ## 07 · Resampling a grid
 
-Moving a raster onto a new grid requires estimates at new cell centres. Nearest neighbour copies the closest old value and preserves category codes. Bilinear interpolation combines four neighbouring values using distance-based weights. It can smooth a continuous field but create meaningless categories. Changing grid spacing does not create new observations.
+Moving a raster onto a new grid requires estimates at new cell centres. Nearest neighbour copies the closest old value and preserves category codes. Bilinear interpolation first blends two values along each of two rows, then blends the two row results. It can smooth a continuous field but create meaningless categories. Changing grid spacing does not create new observations.
 
-**Worked example** Four surrounding temperatures are 12, 14, 18 and 20°C. At their exact centre, equal weights give 16°C. If the numbers are soil types, the value 16 may have no defined meaning.
+**Worked example** Four surrounding temperatures are 12, 14, 18 and 20°C. Arrange 12 and 14 along the top, 18 and 20 along the bottom. At each row midpoint you get 13 and 19. Halfway between those results, (13 + 19) ÷ 2 = 16°C. If the numbers are soil types, the value 16 may have no defined meaning.
 
 **Try it** Compare a 30 m land-cover raster and a 30 m elevation raster resampled to 10 m cells. Recommend a method for each and name a remaining limitation.
 
 <details>
 <summary>Compare your approach</summary>
 
-Use nearest neighbour for land-cover codes. Bilinear interpolation is often suitable for smoothly varying elevation, though it can soften sharp ridges. The source still limits the detail available in both outputs.
+Use nearest neighbour for land-cover codes. Bilinear interpolation is often suitable for smoothly varying elevation, though it can soften sharp ridges. One original footprint now spans nine cells. A finer output grid alone cannot resolve nine independent measurements.
 
 </details>
 
@@ -198,7 +198,7 @@ Use nearest neighbour for land-cover codes. Bilinear interpolation is often suit
 
 ## 08 · A portable GeoJSON layer
 
-GeoJSON represents geographic objects in text. A Feature combines geometry with properties. A FeatureCollection groups features. Standard GeoJSON uses WGS 84 longitude then latitude in decimal degrees, with optional height. A polygon ring must close by repeating its first position and have at least four positions. Validate the shape as well as the syntax.
+GeoJSON represents geographic objects in text. A Feature combines geometry with properties. A FeatureCollection groups features. Standard GeoJSON uses WGS 84 longitude then latitude in decimal degrees. A third coordinate, if present, gives height in metres relative to the WGS 84 ellipsoid. A polygon ring must close by repeating its first position and have at least four positions. Validate the shape as well as the syntax.
 
 **Worked example** A point geometry can be written as {"type":"Point","coordinates":[-3,52]}. The first coordinate lies west of Greenwich and the second north of the equator.
 
@@ -207,7 +207,7 @@ GeoJSON represents geographic objects in text. A Feature combines geometry with 
 <details>
 <summary>Compare your approach</summary>
 
-The geometry is {"type":"Point","coordinates":[145,-36]}. Put this object under the geometry key of a Feature and add "properties":{"id":7}. Check the coordinate order by plotting the point in southeastern Australia.
+A complete record is {"type":"Feature","id":7,"geometry":{"type":"Point","coordinates":[145,-36]},"properties":{}}. The object under geometry is the Point on its own. Plot it in southeastern Australia. Reversing the pair would give a latitude of 145°, outside the valid range.
 
 </details>
 
