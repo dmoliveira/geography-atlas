@@ -5,7 +5,7 @@ import '@fontsource/ibm-plex-mono/500.css'
 import './styles.css'
 import './home.css'
 import './reader.css'
-import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Bookmark, Heart, Menu, Search, X, ArrowUpRight } from 'lucide-react'
 import { findPath, getLesson, repo, donate } from './course'
@@ -251,13 +251,14 @@ const current = () => window.location.hash.replace(/^#\/?/, '').replace(/\/$/, '
 let visitId = 0
 const positions = new Map<number, number>()
 history.scrollRestoration = 'manual'
+function watchRoute(onChange: () => void) {
+  addEventListener('hashchange', onChange)
+  return () => removeEventListener('hashchange', onChange)
+}
 function App() {
-  const [here, navigate] = useState(current)
-  useEffect(() => {
-    const go = () => navigate(current())
-    addEventListener('hashchange', go)
-    return () => removeEventListener('hashchange', go)
-  }, [])
+  // Also read the current URL when subscribing. An early hash navigation can
+  // land between the first render and registration of the browser listener.
+  const here = useSyncExternalStore(watchRoute, current)
   useLayoutEffect(() => {
     const main = document.getElementById('main')!
     const name =

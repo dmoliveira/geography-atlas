@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
-import { blank, STORAGE_KEY, answer } from '../src/progress'
+import { blank, STORAGE_KEY, answer, type RecordBook } from '../src/progress'
 
 const button = (page: Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: typeof name === 'string' })
@@ -10,11 +10,23 @@ const heading = (page: Page, name: string) =>
   page.getByRole('heading', { level: 1, name, exact: true })
 const record = async (page: Page) =>
   JSON.parse((await page.evaluate((k) => localStorage.getItem(k), STORAGE_KEY))!)
-async function seed(page: Page, value: string) {
+async function seed(page: Page, value: string | RecordBook) {
+  // Make the existing journal available before the first app render. Injecting it
+  // after mount can race the initial storage write. Never restore it on reload.
+  await page.addInitScript(
+    ([key, record]) => {
+      if (!sessionStorage.getItem('seeded')) {
+        localStorage.setItem(key, record)
+        sessionStorage.setItem('seeded', '1')
+      }
+    },
+    [STORAGE_KEY, typeof value === 'string' ? value : JSON.stringify(value)],
+  )
   await page.goto('./')
   await heading(page, 'Explore the world, layer by layer.').waitFor()
-  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [STORAGE_KEY, value])
-  await page.reload()
+  if (typeof value === 'string')
+    expect(await page.evaluate((k) => localStorage.getItem(k), STORAGE_KEY)).toBe(value)
+  else expect(await record(page)).toEqual(value)
 }
 async function fileContents(page: Page, label: string) {
   const d = page.waitForEvent('download')
@@ -128,7 +140,7 @@ test('a damaged record remains untouched until recovery is confirmed', async ({ 
 
 test('a due review advances the interval and holds the answer order steady', async ({ page }) => {
   const now = Date.now()
-  await seed(page, JSON.stringify(answer(blank(), lesson, true, now - 2 * 86400000)))
+  await seed(page, answer(blank(), lesson, true, now - 2 * 86400000))
   await page.goto('./#/progress')
   await page.getByRole('link', { name: 'Start review' }).click()
   const options = page.locator('.options button')
@@ -148,7 +160,7 @@ test('a due review advances the interval and holds the answer order steady', asy
 
 test('feedback follows the chosen meaning after review positions rotate', async ({ page }) => {
   const now = Date.now()
-  await seed(page, JSON.stringify(answer(blank(), lesson, true, now - 2 * 86400000)))
+  await seed(page, answer(blank(), lesson, true, now - 2 * 86400000))
   await page.goto('./#/review')
   const options = page.locator('.options button')
   await expect(options.first()).toContainText('north arrow')
@@ -166,7 +178,7 @@ test('an open journal updates when a missed review is due', async ({ page }) => 
   const now = Date.UTC(2026, 3, 15, 12)
   await page.clock.install({ time: now })
   const learned = answer(blank(), lesson, true, now - 2 * 86400000)
-  await seed(page, JSON.stringify(answer(learned, lesson, false, now)))
+  await seed(page, answer(learned, lesson, false, now))
   await page.goto('./#/progress')
   await expect(page.getByText('No reviews due')).toBeVisible()
   await page.clock.fastForward(601000)
