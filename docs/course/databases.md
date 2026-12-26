@@ -15,6 +15,15 @@ Use stable stop and vessel identifiers, a trip or arrival identifier and an even
 
 </details>
 
+**Explore** [Beneath the Andes](https://dmoliveira.github.io/geography-atlas/#/case/andes) · Download the magnitude 5.0 sample, then the 6.0 sample. If you import both, which column can prevent duplicate events? Design a second table that records why each event was selected.
+
+<details>
+<summary>Check your observation</summary>
+
+The smaller sample contains 20 IDs already in the 185-event export. Keep the catalogue ID on each event. A second table can link the event ID to a run ID carrying the filter and boundaries. Preserve a snapshot date for revisions.
+
+</details>
+
 **Quick check** A ferry stop keeps its ID but moves to a new pier in July. What lets a March arrival resolve to the old pier?
 
 - A. Dated location versions joined by stop ID and event time
@@ -43,6 +52,15 @@ In PostGIS, geometry calculations often use the plane and units of a spatial ref
 <summary>Compare your approach</summary>
 
 For two valid WGS 84 geometries with SRID 4326, use ST_DWithin(a.geom::geography, b.geom::geography, 2000). Alternatively use ST_Transform on both geometries to compute coordinates in a suitable local metre grid, then use a planar threshold of 2000. Check projection distortion near the cutoff. ST_SetSRID would only relabel the numbers.
+
+</details>
+
+**Explore** [The living globe](https://dmoliveira.github.io/geography-atlas/#/lab/maps) · Use the globe to measure the arc from Reykjavík to Nuuk. Compare it with a flat calculation of about 30 longitude degrees times 111 km. Which error would a database make by treating all angular differences as equatorial distances?
+
+<details>
+<summary>Check your observation</summary>
+
+The globe reports about 1,430 km. The equatorial rule suggests about 3,330 km. At high latitude meridians are closer together. A distance query must specify a surface or a suitable projection with known units.
 
 </details>
 
@@ -77,6 +95,15 @@ The first pair of results is true and true. The outside point gives false and fa
 
 </details>
 
+**Explore** [Spatial index explorer](https://dmoliveira.github.io/geography-atlas/#/lab/databases) · Set the centre to (21, 26) and radius to 5 m. Find station 0 in the CSV. Compare a closed circle test with a strict interior test. Now shrink the radius by 1 m.
+
+<details>
+<summary>Check your observation</summary>
+
+The point at (21, 31) lies exactly 5 m away. A closed test includes it and a strict one excludes it. At 4 m both exclude it. An inclusive box must retain the point at 5 m so the final test can decide.
+
+</details>
+
 **Quick check** A point is exactly on the shared edge of two valid, adjacent district polygons. How many polygons match ST_Contains and ST_Covers, respectively?
 
 - A. 1 and 1
@@ -105,6 +132,15 @@ A join can multiply rows when a feature matches several geometries. Decide wheth
 <summary>Compare your approach</summary>
 
 Counts become three and one, while there are three distinct libraries. In a table of successful matches, group by library identifier and use HAVING COUNT(DISTINCT district_id) > 1 to find libraries in more than one district. Preserve those rows for resolution before producing an exclusive total.
+
+</details>
+
+**Explore** [Buffer & overlay](https://dmoliveira.github.io/geography-atlas/#/lab/gis) · Select Union at 250 m and export the included IDs. Repeat with Overlap. Build a list of matches that contains one row per sensor and sample. Which sample IDs would a count of rows double-count?
+
+<details>
+<summary>Check your observation</summary>
+
+IDs 4 and 5 occur in both service areas. Retain both matches to describe access options. Count distinct sample IDs for a coverage total. Six covered sites generate eight valid associations.
 
 </details>
 
@@ -139,6 +175,15 @@ Precision starts at 28 ÷ 32 = 87.5%. The second box includes station 0 at a cor
 
 </details>
 
+**Explore** [Spatial index explorer](https://dmoliveira.github.io/geography-atlas/#/lab/databases) · Keep the centre at (300, 180). Change the radius from 12 to 13 m. Trace the orange candidate at (288, 178). Why can the exact count change while the candidate count stays fixed?
+
+<details>
+<summary>Check your observation</summary>
+
+The largest coordinate difference is 12 m. The Euclidean distance is √148, about 12.17 m. The point passes both boxes and only the larger circle. The exact test recovers the difference.
+
+</details>
+
 **Quick check** A circle centred at (0, 0) has radius 5 m. Its bounding box includes its edges. What happens to the point (4, 4)?
 
 - A. It passes both the box and the circle
@@ -167,6 +212,15 @@ A quadtree recursively divides a square into four children. An ideal pyramid sta
 <summary>Compare your approach</summary>
 
 Divide each coordinate by two and round down to get (6, 4) at zoom 4. The first four levels contain 1 + 4 + 16 + 64 = 85 tiles.
+
+</details>
+
+**Explore** [Spatial index explorer](https://dmoliveira.github.io/geography-atlas/#/lab/databases) · Split the 600 by 360 m frame at x = 300 and y = 180. At the default centre and radius, draw the query box. How many first-level quadrants can be skipped? Repeat at (21, 31) with a 5 m radius.
+
+<details>
+<summary>Check your observation</summary>
+
+The default box straddles both splits and visits all four quadrants. The second box spans x = 16 to 26 and y = 26 to 36, wholly inside the upper-left quadrant. Three can be skipped in that hypothetical tree.
 
 </details>
 
@@ -201,6 +255,15 @@ Keep the 2 and 3 km boxes. A boundary case at exactly 3 can tie. The 6 km box ca
 
 </details>
 
+**Explore** [Spatial index explorer](https://dmoliveira.github.io/geography-atlas/#/lab/databases) · Use (300, 180) as the centre. Find the smallest whole-metre radius with a match. Use the CSV to verify which station is nearest and decide whether another point might tie it.
+
+<details>
+<summary>Check your observation</summary>
+
+A 13 m radius returns station 59 at (288, 178). Its squared distance is 148 m². There is no other point in that closed circle, so no omitted point can be nearer or tied.
+
+</details>
+
 **Quick check** Your best exact distance is 3 km. Unvisited boxes have valid lower bounds of 2, 3 and 6 km. Which boxes must remain candidates to preserve every tie?
 
 - A. Only the box at 2 km
@@ -229,6 +292,15 @@ A reliable geographic import records source version, units and coordinate refere
 <summary>Compare your approach</summary>
 
 A pair such as longitude 20°, latitude 50° remains legal as longitude 50°, latitude 20°. Check a documented study extent, expected landmarks or a sample plotted against a trusted reference. Log outliers for inspection.
+
+</details>
+
+**Explore** [Beneath the Andes](https://dmoliveira.github.io/geography-atlas/#/case/andes) · Download the complete CSV. Exchange longitude and latitude for a single row. Compare three checks on the altered file, using world limits, the study bounds and unique event IDs.
+
+<details>
+<summary>Check your observation</summary>
+
+Both coordinates still fit global ranges and the ID is unchanged. In the study area a longitude near −23° or a latitude near −68° fails the regional check. Keep the original row so that the error can be diagnosed.
 
 </details>
 

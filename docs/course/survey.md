@@ -15,6 +15,15 @@ The difference is 300 × 21 ÷ 6,378 ≈ 0.99 mm. A thick pencil could obscure t
 
 </details>
 
+**Explore** [The living globe](https://dmoliveira.github.io/geography-atlas/#/lab/maps) · Set A to the Gulf of Guinea and B to the North Pole by moving its latitude to 90°. Compare that distance with a 90° equatorial arc. Why do they match in the lab?
+
+<details>
+<summary>Check your observation</summary>
+
+Both quarter circles measure about 10,008 km on the lab sphere of radius 6,371 km. A survey on an ellipsoid needs its equatorial radius and flattening. Rotating this globe cannot reveal that difference.
+
+</details>
+
 **Quick check** You convert both radii of an ellipsoid from kilometres to metres. What happens to its flattening (a − b) ÷ a?
 
 - A. It grows by a factor of 1,000
@@ -43,6 +52,15 @@ A geodetic datum relates a coordinate system to Earth. A reference frame puts th
 <summary>Compare your approach</summary>
 
 The apparent eastward rate is 0.42 ÷ 12 = 0.035 m per year. Confirm the same physical mark was observed and express both positions in one frame, retaining their observation epochs. Moving both positions to the same date with an assumed velocity can remove the very motion you seek. Check for local disturbance and measurement error before attributing the shift to a plate.
+
+</details>
+
+**Explore** [Traverse survey](https://dmoliveira.github.io/geography-atlas/#/lab/survey) · Close the loop by setting leg 4 to 100 m. Export the coordinates. In a second copy, add 0.42 m to every easting, including the start. How much does the closure change?
+
+<details>
+<summary>Check your observation</summary>
+
+It stays zero. Each endpoint and the origin move together, so their differences are unchanged. Comparing the two copies with a fixed external mark and a stated epoch could reveal the offset.
 
 </details>
 
@@ -77,6 +95,15 @@ Multiply 300 million metres per second by 20 billionths of a second to get about
 
 </details>
 
+**Explore** [Buffer & overlay](https://dmoliveira.github.io/geography-atlas/#/lab/gis) · Use the two sensor circles as a flat analogy for range measurements. Set radius to 250 m. Sketch the two places exactly 250 m from both centres. How would a third range help?
+
+<details>
+<summary>Check your observation</summary>
+
+The centres are 400 m apart. At the midpoint, move 150 m up or down since 200² + 150² = 250². A third centre off the line through the first two can distinguish the solutions. Satellite positioning adds height and clock error.
+
+</details>
+
 **Quick check** A receiver clock is 2 microseconds fast. Roughly how much extra distance would that add to each uncorrected pseudorange?
 
 - A. 600 m
@@ -105,6 +132,15 @@ A satellite solution may give ellipsoidal height h. A levelled map often uses or
 <summary>Compare your approach</summary>
 
 Calculate 73 − (−15) = 88 m. Identify the tide gauge’s own vertical datum and epoch and obtain a documented relationship to the chosen height system.
+
+</details>
+
+**Explore** [Terrain studio](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) · Read the source height and drop at row 11, column 13. Imagine converting every height to another reference by subtracting 30 m. Recompute the final height and drop.
+
+<details>
+<summary>Check your observation</summary>
+
+The source and endpoint were 353 and 170 m. They become 323 and 140 m. The drop stays 183 m because the offset was constant. Real reference surfaces can vary across a grid.
 
 </details>
 
@@ -139,6 +175,15 @@ The new point is (460, 200). At 0° expect (500, 240) and at 90° expect (540, 2
 
 </details>
 
+**Explore** [Traverse survey](https://dmoliveira.github.io/geography-atlas/#/lab/survey) · Change leg 1 to a bearing of 30° and a length of 100 m. Predict which component will be larger before inspecting the first endpoint in the CSV.
+
+<details>
+<summary>Check your observation</summary>
+
+The endpoint is 50 m east and about 86.60 m north. A small clockwise angle from north leaves the larger component pointing north. At 60° the two components swap.
+
+</details>
+
 **Quick check** A leg has length d and grid bearing θ clockwise from north. Which formula gives its signed easting change?
 
 - A. d × cos θ
@@ -167,6 +212,15 @@ A traverse chains measured displacements. If a route returns to its starting mar
 <summary>Compare your approach</summary>
 
 The first route ends 1 m east. The second closes perfectly, yet its east–west dimension is short by a metre. An independent diagonal of the intended square is √(100² + 100²) ≈ 141.42 m. The rectangle gives √(99² + 100²) ≈ 140.72 m. A diagonal check could expose the error if measured precisely enough.
+
+</details>
+
+**Explore** [Traverse survey](https://dmoliveira.github.io/geography-atlas/#/lab/survey) · Set leg 4 to 100 m, then rotate every bearing by 10° to 10°, 100°, 190° and 280°. Compare the gap and the first exported endpoint with the original square.
+
+<details>
+<summary>Check your observation</summary>
+
+Opposite legs still cancel and the gap is zero. The first point now lies about 17.36 m east and 98.48 m north. One independently known direction would expose the rotation.
 
 </details>
 
@@ -201,6 +255,15 @@ The second set averages 100 m. Its range is 100.2 − 99.8 = 0.4 m, twenty times
 
 </details>
 
+**Explore** [Traverse survey](https://dmoliveira.github.io/geography-atlas/#/lab/survey) · Set all four distances to 101 m with the original bearings. Repeat the calculation of the perimeter as if your measuring tape always reads 1% high. Does the gap help diagnose this bias?
+
+<details>
+<summary>Check your observation</summary>
+
+The displayed perimeter is 404 m. Dividing by 1.01 restores 400 m. The loop closed in either case, so repeated perfect closure could coexist with a length bias.
+
+</details>
+
 **Quick check** A sensor reports 100.39, 100.40 and 100.41 m on a trusted 100.00 m mark. Which problem is most evident?
 
 - A. A large spread between readings
@@ -229,6 +292,15 @@ Georeferencing relates image positions to coordinates on the ground. An affine t
 <summary>Compare your approach</summary>
 
 Spread stable identifiable locations across the scene, including corners and interior. Reserve checks in different parts of the image. Shorelines can move with tides, waves and season, so fixed structures with known coordinates are preferable.
+
+</details>
+
+**Explore** [River city](https://dmoliveira.github.io/geography-atlas/#/trip/city) · Select the river crossing and the rail corridor. Sketch four places where durable features could anchor an old city map. Reserve a fifth point as a check and justify rejecting a waterline.
+
+<details>
+<summary>Check your observation</summary>
+
+A verified bridge abutment or persistent street junction can be located on both dates. Spread the anchors around the scene and test an unused point. Water level and engineering works can move an apparent river edge.
 
 </details>
 

@@ -15,6 +15,15 @@ An inclined band dipping beneath the continent fits these observations. A dense 
 
 </details>
 
+**Explore** [Beneath the Andes](https://dmoliveira.github.io/geography-atlas/#/case/andes) · Test your sketch against 185 earthquakes. Compare the July 2024 event on the map and in the depth section. Look for an eastern event that challenges a simple line through the dots.
+
+<details>
+<summary>Check your observation</summary>
+
+The largest event is about 127 km deep. Shallow east selects a November 2020 event only 8 km deep. A regional trend can accommodate exceptions, and a dot alone cannot identify a plate surface.
+
+</details>
+
 **Quick check** Earthquakes become progressively deeper inland from an offshore trench. Which model best explains that pattern?
 
 - A. Two plates pull apart at a ridge
@@ -43,6 +52,15 @@ A fractured rock can crumble without moving. Weathering breaks down material in 
 <summary>Compare your approach</summary>
 
 Include release, movement and storage. Compare repeated profiles tied to the same reference and tide conditions. A single pile of sand reveals storage but gives no rate of change.
+
+</details>
+
+**Explore** [Alpine valley](https://dmoliveira.github.io/geography-atlas/#/trip/alpine) · Trace a fragment from the valley wall to the braided river. Mark where it might break, what could carry it and where it might rest. Which of those processes can a still image establish?
+
+<details>
+<summary>Check your observation</summary>
+
+Cracking on the wall, transport by ice or water and deposition on a bar form a possible sequence. The illustration locates the wall and bar. Testing the sequence would require observations of the material and movement.
 
 </details>
 
@@ -77,6 +95,15 @@ The western boundary climbs the shared ridge. The town boundary runs around both
 
 </details>
 
+**Explore** [Terrain studio](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) · Switch to Plan and leave the source on row 11. Compare columns 12 and 13. Does the blue route reach the same edge when the source moves by just one cell?
+
+<details>
+<summary>Check your observation</summary>
+
+Column 12 takes 18 steps to the bottom edge. Column 13 takes 13 steps to the top. The cells drain in different directions in this model. Both rivers could still meet outside the grid.
+
+</details>
+
 **Quick check** A gauge on stream A moves just below its junction with stream B. With no diversions, what happens to its surface watershed?
 
 - A. It loses the headwaters of A
@@ -105,6 +132,15 @@ At many bends, fast near-bank flow erodes the outer bank while sand and gravel a
 <summary>Compare your approach</summary>
 
 The outer bank switches sides between bends. Place each bar on the inside. The present water edge may have shifted away from the mapped edge. Check historical surveys and dates before drawing conclusions.
+
+</details>
+
+**Explore** [Alpine valley](https://dmoliveira.github.io/geography-atlas/#/trip/alpine) · Find the braided river. Trace a split around a gravel bar and look for the channels joining again. What would you need to distinguish a moving bar from a shifting outer bank?
+
+<details>
+<summary>Check your observation</summary>
+
+A bar can change shape inside a channel while its banks stay fixed. Compare bar outlines and bank lines separately on dated images taken at similar river levels.
 
 </details>
 
@@ -139,6 +175,15 @@ Draw a narrow V and a broader U. A flatter floor can store gravel. Look for para
 
 </details>
 
+**Explore** [Alpine valley](https://dmoliveira.github.io/geography-atlas/#/trip/alpine) · Pause the film on the valley profile or read the transcript. Draw a horizontal line across the valley at two different heights. Listen to the glacier or read its description. What does each kind of evidence tell you?
+
+<details>
+<summary>Check your observation</summary>
+
+The broad floor and steep sides describe shape. The cracks and splashes record an ice event over seconds. They cannot date the valley or tell you how fast the entire trough was carved.
+
+</details>
+
 **Quick check** A stream falls from a high side valley to the floor of a broad glacial trough. Which explanation fits the height difference?
 
 - A. The tributary glacier cut more deeply
@@ -167,6 +212,15 @@ At a river mouth, spreading flow can lose the ability to carry sediment. Deposit
 <summary>Compare your approach</summary>
 
 One third of 12 is 4, leaving 8 million tonnes for delivery. The balance is 8 − 9 = −1 million tonnes. The lab uses half-percent steps, so bracket one third with 33% and 33.5%. You should get −0.96 and −1.02 million tonnes per year. Channels and coastlines adjust, so export need not stay at the original rate.
+
+</details>
+
+**Explore** [A river in balance](https://dmoliveira.github.io/geography-atlas/#/lab/land) · Use a supply of 12 million tonnes and export of 9 million tonnes per year. Raise trapping from 0% until the ten-year line is flat. Now raise export by one. What happens to the line?
+
+<details>
+<summary>Check your observation</summary>
+
+At 25% trapping, 9 million tonnes arrive and 9 leave. Exporting 10 instead removes one million tonnes per year from storage. Continuing for ten years assumes that much sediment is available.
 
 </details>
 
@@ -201,6 +255,15 @@ Sample both sides at consistent distances and include an unaffected section of s
 
 </details>
 
+**Explore** [River delta](https://dmoliveira.github.io/geography-atlas/#/trip/delta) · Compare the sand bar and the sediment plume. Which one would you outline to track the position of deposited material? Which measurements would help turn a water colour into a mass estimate?
+
+<details>
+<summary>Check your observation</summary>
+
+Trace the exposed bar at comparable water levels. A plume shows suspended material. Estimating a load needs calibrated concentration, water discharge and a time interval.
+
+</details>
+
 **Quick check** Net sand movement is westward along a beach. Where would you expect the first build-up against a new groyne?
 
 - A. Along the groyne’s east face
@@ -229,6 +292,15 @@ A hazard is a potentially damaging process. Exposure describes what lies in its 
 <summary>Compare your approach</summary>
 
 Depth describes the hazard, the homes measure exposure, and floor height can influence vulnerability. A data date or information about building materials could materially change interpretation. This exercise cannot guide an actual emergency.
+
+</details>
+
+**Explore** [Beneath the Andes](https://dmoliveira.github.io/geography-atlas/#/case/andes) · Compare the number of dots at minimum magnitudes 5 and 7. A classmate wants to label the sparsest strip the safest. List two pieces of evidence missing from that claim.
+
+<details>
+<summary>Check your observation</summary>
+
+Raising the cutoff leaves one of 185 records. A short catalogue misses many possible events. Comparing risk also needs evidence about likely shaking, exposed people and buildings, and how those buildings respond.
 
 </details>
 

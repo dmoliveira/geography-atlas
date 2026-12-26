@@ -15,6 +15,15 @@ An airborne laser scanner (lidar) sends pulses of light and times their return. 
 
 </details>
 
+**Explore** [River delta](https://dmoliveira.github.io/geography-atlas/#/trip/delta) · Select Sediment plume. Write down what the image suggests, then design a field sample that could check a satellite estimate of suspended sediment. What should match between image and sample?
+
+<details>
+<summary>Check your observation</summary>
+
+A colour change suggests a target for investigation. Match sampling time, depth and location to the satellite pass and compare several points across the plume. The illustration itself contains no calibrated reflectance.
+
+</details>
+
 **Quick check** You need an image of a coastline at night under dense cloud. Which instrument is most likely to return useful surface information?
 
 - A. A passive visible-light camera on a satellite
@@ -43,6 +52,15 @@ Spatial resolution concerns ground detail. Spectral resolution describes the abi
 <summary>Compare your approach</summary>
 
 Each bit can take two values. Eight bits give 2⁸ = 256 levels (0 to 255), and twelve bits give 2¹² = 4,096 (0 to 4,095). Noise, calibration and saturation may still limit effective sensitivity. Inspect actual measurement quality over a stable target.
+
+</details>
+
+**Explore** [Spectral mixer](https://dmoliveira.github.io/geography-atlas/#/lab/sensing) · Set near infrared to 60% and red to 20%. Raise red by one percentage point. Repeat at 6% and 2%, moving red to 3%. Why do identical input steps have unequal effects?
+
+<details>
+<summary>Check your observation</summary>
+
+The first index drops from 0.500 to about 0.481. The second drops from 0.500 to about 0.333. The same digital increment is large compared with a weak signal.
 
 </details>
 
@@ -77,6 +95,15 @@ Screen red receives 0.60, four times the blue signal and six times the green sig
 
 </details>
 
+**Explore** [Spectral mixer](https://dmoliveira.github.io/geography-atlas/#/lab/sensing) · Select Water, Soil and Canopy. Cover the index display and use only the two bars to predict which sample gives a negative value, which gives zero and which gives a positive value.
+
+<details>
+<summary>Check your observation</summary>
+
+Water reflects less near infrared than red here, giving −0.5. Soil has equal positive values, giving zero. Canopy has more near infrared, giving 0.5. A real surface can give different values under different conditions.
+
+</details>
+
 **Quick check** An image maps near infrared to red, visible red to green and visible green to blue. A patch appears strongly red. Which measured band most likely dominates under equal scaling?
 
 - A. Visible red
@@ -105,6 +132,15 @@ The normalised difference vegetation index, NDVI, compares near-infrared and red
 <summary>Compare your approach</summary>
 
 The first ratio is 30 ÷ 60 = +0.5 and the second −30 ÷ 60 = −0.5. Converting both inputs to fractions scales both parts of the ratio equally. Mask known clouds and retain an explicit missing value. A zero would be a valid measurement with equal positive band values.
+
+</details>
+
+**Explore** [Spectral mixer](https://dmoliveira.github.io/geography-atlas/#/lab/sensing) · Set both bands to 20%, then to 1%. Reduce just the red band to zero. Finally drop near infrared to zero too. How many different meanings can a small signal have?
+
+<details>
+<summary>Check your observation</summary>
+
+Two equal positive bands give zero. A positive near-infrared value divided by itself gives 1 when red is zero. Two zeros leave the ratio undefined. A high index alone does not guarantee a strong signal.
 
 </details>
 
@@ -139,6 +175,15 @@ For near infrared, 0.25 × 0.6 + 0.75 × 0.2 = 0.30. Red stays at 0.20, so the m
 
 </details>
 
+**Explore** [Spectral mixer](https://dmoliveira.github.io/geography-atlas/#/lab/sensing) · Compare Canopy with Water. Mix equal areas by averaging each band first. The near-infrared and red results are 31.5% and 14.5%. Double both to fit the whole-number controls. What happens to the index?
+
+<details>
+<summary>Check your observation</summary>
+
+At 63% and 29% the ratio is 34 ÷ 92, about 0.370. Multiplying both inputs by two preserves the ratio. Averaging the original indices gives zero, which would answer a different question.
+
+</details>
+
 **Quick check** Half a pixel has near infrared 0.6 and red 0.2. The rest has 0.2 in both bands. Which index follows from mixing the bands first?
 
 - A. About 0.333
@@ -167,6 +212,15 @@ Clouds, cloud shadows and snow can obscure or mimic a surface signal. Quality fl
 <summary>Compare your approach</summary>
 
 The medians are 0.4, 0.6 and missing. The valid-count layer contains 2, 1 and 0. Retain dates if timing matters. A single cloud-free reading provides less temporal evidence.
+
+</details>
+
+**Explore** [Spectral mixer](https://dmoliveira.github.io/geography-atlas/#/lab/sensing) · Compare the Soil preset with two bands set to zero. Download both CSVs. A pipeline replaces every missing value with 0. What distinction would disappear from the exported index column?
+
+<details>
+<summary>Check your observation</summary>
+
+Soil has a valid NDVI of 0. The zero-signal export carries NA. Replacing NA would make an unobserved or unusable ratio look like a measured balance between two positive signals.
 
 </details>
 
@@ -201,6 +255,15 @@ The stricter rule gives 30 hits, 0 false alarms, 30 misses and 40 correct dry cl
 
 </details>
 
+**Explore** [Spectral mixer](https://dmoliveira.github.io/geography-atlas/#/lab/sensing) · Open Test a canopy rule. Predict which of the six samples will change class if the cutoff rises from 0.15 to 0.40. Follow those samples through the table. Which kind of error disappears, and which one takes its place?
+
+<details>
+<summary>Check your observation</summary>
+
+Quarter canopy stops being a false alarm. Half canopy becomes a miss. The stricter rule increases precision from two thirds to one, while recall falls from one to one half. The missing sample never enters the denominator.
+
+</details>
+
 **Quick check** A classifier flags 30 ponds. Field checks confirm 24 and reveal 16 more ponds the classifier missed. What is recall?
 
 - A. 60%
@@ -229,6 +292,15 @@ A difference image can reflect real change, seasonal cycles, shifts in illuminat
 <summary>Compare your approach</summary>
 
 Changed area is 54,000 square metres, or 5.4 hectares. The observed proportion is 7.5% of valid comparisons. Coverage is 80% of the full grid. The missing fifth could have different behaviour.
+
+</details>
+
+**Explore** [River delta](https://dmoliveira.github.io/geography-atlas/#/trip/delta) · Use the sand bar as a change target. Plan a second image and decide how to code a cloud covering half of the original bar. What could be reported immediately and what must wait?
+
+<details>
+<summary>Check your observation</summary>
+
+Compare only clear, aligned cells at similar water levels. Report the valid area alongside the observed change. The cloudy part needs another observation before you can describe change across the entire bar.
 
 </details>
 

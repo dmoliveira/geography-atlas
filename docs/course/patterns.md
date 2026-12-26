@@ -15,6 +15,15 @@ The area-weighted mean is 0.9 × 20 + 0.1 × 60 = 24%. The unweighted result is 
 
 </details>
 
+**Explore** [Beneath the Andes](https://dmoliveira.github.io/geography-atlas/#/case/andes) · Set the minimum magnitude to 6.0. Compare the western and eastern sample sizes with those at 5.0. If you could check just two additional records for depth quality, where might they be most informative?
+
+<details>
+<summary>Check your observation</summary>
+
+At 6.0 only two western records remain, compared with ten in the east. Both western depths determine that median. Auditing those two checks a fragile result, though it cannot make the sample representative of all earthquakes.
+
+</details>
+
 **Quick check** Wetland covers 10% of a site. You sample five points in wetland and five in grass. What weight should the wetland mean receive in a site-wide area average?
 
 - A. 0.50
@@ -43,6 +52,15 @@ Spatial weights encode which pairs of observations can influence a calculation. 
 <summary>Compare your approach</summary>
 
 Cell 1 touches 2 and 3 along edges. Row one is [0,1,1,0], becoming [0,0.5,0.5,0]. Rows two and three link to 1 and 4. Row four links to 2 and 3.
+
+</details>
+
+**Explore** [Patterns & neighbours](https://dmoliveira.github.io/geography-atlas/#/lab/patterns) · Start with Split. Count neighbours for the upper-left corner and for row 3, column 3 under Rook and Queen. Predict whether changing the rule adds the same number of neighbours everywhere.
+
+<details>
+<summary>Check your observation</summary>
+
+The corner goes from two to three. The interior cell goes from four to eight. The index uses binary links in both directions, so highly connected cells contribute more pairs.
 
 </details>
 
@@ -77,6 +95,15 @@ The result is 0.2 × (8 + 10 + 12) + 0.4 × 14 = 11.6. Extra weight on the large
 
 </details>
 
+**Explore** [Patterns & neighbours](https://dmoliveira.github.io/geography-atlas/#/lab/patterns) · With Split and Rook, take the mean of the four neighbours of row 3, column 3. Flip the eastern neighbour at row 3, column 4. Compute the local mean again before inspecting the overall mean.
+
+<details>
+<summary>Check your observation</summary>
+
+Three high and one low neighbour give a local mean of 0.75. Flipping the eastern cell makes it 1. The grid mean rises by just 1/36, from 0.5 to about 0.528.
+
+</details>
+
 **Quick check** A cell has two neighbours with values 4 and 12. Their respective weights are 0.75 and 0.25. What is the spatial lag?
 
 - A. 8
@@ -105,6 +132,15 @@ Nearby values that resemble one another show positive spatial autocorrelation. A
 <summary>Compare your approach</summary>
 
 All six directed products are −1, so I = (4 ÷ 6) × (−6 ÷ 4) = −1. The mean, spread and links are unchanged. The lab’s checkerboard also gives −1 with Rook. Diagonals link equals, bringing I to about −0.091 with Queen. To test for unusually high I under random labelling, keep the links fixed, shuffle the values repeatedly and count results at least as high as the observation.
+
+</details>
+
+**Explore** [Patterns & neighbours](https://dmoliveira.github.io/geography-atlas/#/lab/patterns) · Set Rook. Compare Split with Scattered. Reconstruct the second index using the displayed sum of neighbour products, weight count and sum of squares. Which term changed sign?
+
+<details>
+<summary>Check your observation</summary>
+
+Both inputs have mean 0.5 and squared deviations summing to 9. The product sum goes from 24 to −8. The index changes from 0.8 to (36 ÷ 120) × (−8 ÷ 9), about −0.267.
 
 </details>
 
@@ -139,6 +175,15 @@ The weights match at the midpoint, so both estimates give 20 mm. Simple distance
 
 </details>
 
+**Explore** [Terrain studio](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) · Use row 11, column 13. Open Check the first step. Treat the source as unknown and estimate it from just the east and west neighbours, 50 m away. Compare your estimate to the source.
+
+<details>
+<summary>Check your observation</summary>
+
+The east and west heights are 325 and 383 m. Equal distances give equal weights, so the estimate is 354 m. It exceeds the observed 353 m by one metre. This is one check at one location.
+
+</details>
+
 **Quick check** A station 1 km away reports 10 mm and one 3 km away reports 30 mm. What happens if the inverse-distance power increases from one to two?
 
 - A. The estimate moves towards 10 mm
@@ -167,6 +212,15 @@ Aggregating the same observations into different regions can change patterns and
 <summary>Compare your approach</summary>
 
 Every mean is 5. Each paired region still contains a six-unit contrast. Show the fine grid alongside the aggregate if the detail is appropriate to share.
+
+</details>
+
+**Explore** [Beneath the Andes](https://dmoliveira.github.io/geography-atlas/#/case/andes) · Show medians at magnitude 5.0. Move the west–centre boundary from 70° W to 69.75° W. Track both medians and explain how they can change when the dots have stayed still.
+
+<details>
+<summary>Check your observation</summary>
+
+Four events change groups. The western median rises from 28.56 to about 34 km and the central median rises from 108.34 to 108.93 km. The comparison depends on which observations each boundary gathers together.
 
 </details>
 
@@ -201,6 +255,15 @@ Suppose year 6 in valley C is the target. Train on years 1–5 outside C. Keep a
 
 </details>
 
+**Explore** [Patterns & neighbours](https://dmoliveira.github.io/geography-atlas/#/lab/patterns) · Use Split as a map of high and low outcomes. Imagine holding out only column 6, then holding out columns 4 to 6. Which values does the training set contain in each case?
+
+<details>
+<summary>Check your observation</summary>
+
+The first split leaves examples of both outcomes in training and tests next to a low column. The second leaves only highs for training. A spatial holdout can expose a lack of coverage. Check class balance before interpreting the score.
+
+</details>
+
 **Quick check** Which test best estimates performance next year in a valley with no prior observations available to the model?
 
 - A. Randomly split hourly readings across all valleys and years
@@ -229,6 +292,15 @@ A residual is an observed value minus a prediction under the convention used her
 <summary>Compare your approach</summary>
 
 Both sets have a mean absolute error of 2. The first root mean squared error is √(64 ÷ 4) = 4. The second is 2. The square gives the large miss more influence.
+
+</details>
+
+**Explore** [Patterns & neighbours](https://dmoliveira.github.io/geography-atlas/#/lab/patterns) · Start at Constant. Turn four adjacent cells high in one corner to mark large errors. Compare that map with four isolated high cells, one in each corner. Keep Rook selected. Which score sees the rearrangement?
+
+<details>
+<summary>Check your observation</summary>
+
+Both have a large-error fraction of 4/36. The adjacent block contributes high–high pairs, while the four corners do not. Moran’s I falls from 0.575 to −0.025 even though the error count stays fixed.
 
 </details>
 

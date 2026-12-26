@@ -15,6 +15,15 @@ The mean is 65 mm and the median is 55 mm. A wet month pulls the mean up. The sh
 
 </details>
 
+**Explore** [Compare two climates](https://dmoliveira.github.io/geography-atlas/#/case/seasons) · For January, subtract London’s mean from São Paulo’s. Write two captions for the difference, one that the dataset supports and one that would need daily weather records.
+
+<details>
+<summary>Check your observation</summary>
+
+The January means differ by 18.19 °C over the study period. A claim that every January day in São Paulo was warmer than every January day in London needs daily observations.
+
+</details>
+
 **Quick check** A coastal station normally averages 18°C in July and records 19°C this July. An inland station normally averages 12°C and records 15°C. Which has the larger positive anomaly?
 
 - A. Inland, at +3°C
@@ -43,6 +52,15 @@ Earth’s axis tilts about 23.4° from the perpendicular to its orbital plane. A
 <summary>Compare your approach</summary>
 
 On day 172 the readings are 14.84 h in the north and 9.16 h in the south. Check that they sum to 24 h. On day 81 both give 12 h. At 70° on day 172, the northern Sun stays above the horizon for all 24 hours. The southern Sun stays below it. The model ignores refraction and terrain.
+
+</details>
+
+**Explore** [Seasons & sunlight](https://dmoliveira.github.io/geography-atlas/#/lab/climate) · At latitude 0°, compare 22 March and 21 June. Predict whether a constant day length also means a constant height of the midday Sun.
+
+<details>
+<summary>Check your observation</summary>
+
+Both days have 12 hours of daylight in the model. The noon Sun moves from 90° to about 66.6°. The length of exposure and the angle of incoming sunlight can change independently.
 
 </details>
 
@@ -77,6 +95,15 @@ Absorption falls from 680 to 280 W per square metre, a drop of 400. Measure long
 
 </details>
 
+**Explore** [Seasons & sunlight](https://dmoliveira.github.io/geography-atlas/#/lab/climate) · Set latitude to 60° N. Compare the noon Sun in June and December using the date buttons. Which season would spread the same beam over more level ground? Name a missing heat flux.
+
+<details>
+<summary>Check your observation</summary>
+
+The noon angle falls from about 53.4° to 6.6°. The low December beam spreads over more ground. A surface budget would also need reflected light, infrared exchange and heat carried by air or evaporating water.
+
+</details>
+
 **Quick check** A roof receives 500 W per square metre. Its albedo rises from 0.2 to 0.5. How much less sunlight does it absorb per square metre?
 
 - A. 250 W
@@ -105,6 +132,15 @@ Differences in pressure accelerate air from higher towards lower pressure. Face 
 <summary>Compare your approach</summary>
 
 For eastward motion draw south at 45° N and north at 45° S. Reversing the motion reverses those directions. The effect depends on both latitude and velocity.
+
+</details>
+
+**Explore** [World atlas](https://dmoliveira.github.io/geography-atlas/#/atlas) · Find the North Atlantic on the globe by starting at the Atlantic Ocean entry. Sketch air moving north from the equator and a second parcel moving south into the South Atlantic. Mark the sideways deflection of each.
+
+<details>
+<summary>Check your observation</summary>
+
+Looking along the direction of travel, the northern parcel bends right and the southern one bends left. Here both deflections point east. Actual winds also depend on pressure differences and friction.
 
 </details>
 
@@ -139,6 +175,15 @@ Multiply 0.06 m by 2,000,000 square metres to get 120,000 cubic metres. The revi
 
 </details>
 
+**Explore** [When does the tank run dry?](https://dmoliveira.github.io/geography-atlas/#/case/water) · Use the default Mumbai roof and tank. Switch from Seasonal to Even while keeping annual rainfall fixed. Predict whether water can spill during a year that also has shortages.
+
+<details>
+<summary>Check your observation</summary>
+
+With seasonal rain, about 57% of demand is supplied and some water spills. Spreading that same annual total evenly supplies every month in this model. A full tank in one month cannot store unlimited water for later.
+
+</details>
+
 **Quick check** During one month a basin receives 25 mm of rain, loses 35 mm to the air and sends 20 mm downriver. With no other flows, what happens to storage?
 
 - A. It falls by 30 mm
@@ -167,6 +212,15 @@ Moist air forced up a mountain expands as pressure falls and generally cools. If
 <summary>Compare your approach</summary>
 
 Subtract 12°C to get 10°C. Mark the windward slope and likely cloud zone. The actual lapse rate varies with moisture, temperature and whether the parcel has reached saturation.
+
+</details>
+
+**Explore** [World atlas](https://dmoliveira.github.io/geography-atlas/#/atlas) · Select Patagonia. Sketch a west wind from the Pacific across the southern Andes. Predict which side is likely to be drier, then list a pair of measurements that could test the idea.
+
+<details>
+<summary>Check your observation</summary>
+
+For moist winds from the west the eastern side is downwind. Compare precipitation records at similar elevations on opposite sides, over the same months, and check that the winds really came from the west.
 
 </details>
 
@@ -201,6 +255,15 @@ Use rows for common timestamps and columns for wind, nearshore and offshore surf
 
 </details>
 
+**Explore** [Compare two climates](https://dmoliveira.github.io/geography-atlas/#/case/seasons) · Compare Nuuk and Reykjavík in January and July. Their latitudes are nearly equal. Which month shows the larger temperature difference? Suggest one observation that could help explain it.
+
+<details>
+<summary>Check your observation</summary>
+
+The January gap is 7.81 °C and the July gap is 4.87 °C. Compare nearby sea temperatures or ice cover alongside wind direction. Similar latitude alone fails to isolate a current’s effect.
+
+</details>
+
 **Quick check** Which observation best supports local upwelling as the cause of sudden cooling near shore?
 
 - A. Cold deep water rises by the shore as surface water moves offshore
@@ -229,6 +292,15 @@ Paving, shade, vegetation, building geometry and stored heat all affect urban te
 <summary>Compare your approach</summary>
 
 Use comparable shielded sensors at equal heights and simultaneous times. Repeat on several days, record cloud and wind, and compare overnight cooling as stored heat is released. Report a distribution of differences.
+
+</details>
+
+**Explore** [Compare two climates](https://dmoliveira.github.io/geography-atlas/#/case/seasons) · Find the July mean for Tokyo. Use it to write a regional caption. Then design a second caption about a shaded street that would require more detailed measurements.
+
+<details>
+<summary>Check your observation</summary>
+
+The sampled grid cell averages 25.39 °C in July. It blends many surfaces and hours. To quantify street shade, compare simultaneous readings at the same height on shaded and exposed streets.
 
 </details>
 

@@ -15,6 +15,15 @@ Use connected lines with lengths in metres, station points with pump availabilit
 
 </details>
 
+**Explore** [Terrain studio](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) · Open Plan, then download the grid. Describe the source marker, the blue trace and the heights as three separate datasets. Which has a value even between the points on the line?
+
+<details>
+<summary>Check your observation</summary>
+
+The source is a point. Ordered flow steps can form a line. Height is a field sampled on the grid. Estimating height between samples requires an interpolation rule, even where a line crosses them.
+
+</details>
+
 **Quick check** Which layer could directly represent how bright the ground is between street lamps?
 
 - A. A grid of measured or estimated light levels
@@ -43,6 +52,15 @@ Points mark locations, lines represent paths and polygons enclose areas. Topolog
 <summary>Compare your approach</summary>
 
 An overpass permits travel along each level with no transition unless a ramp exists. A junction may allow turns between all approaches. Use level tags, shared node IDs and turn restrictions to decide.
+
+</details>
+
+**Explore** [World atlas](https://dmoliveira.github.io/geography-atlas/#/atlas) · In Borders, choose Brazil as the starting area and Ecuador as the destination. Count shared-edge steps and name an intermediate area. What would happen if you joined every pair of nearby outlines?
+
+<details>
+<summary>Check your observation</summary>
+
+The shortest chain has two steps, for example via Peru or Colombia. A proximity rule could introduce connections across water or gaps. A shared-edge rule still depends on the boundaries represented in this map.
 
 </details>
 
@@ -77,6 +95,15 @@ There are 200 × 200 cells and six bytes per cell, giving 240,000 bytes. Triplin
 
 </details>
 
+**Explore** [Buffer & overlay](https://dmoliveira.github.io/geography-atlas/#/lab/gis) · Set Overlap and 250 m. Record the area with 100 m, 50 m and 20 m cells. Open Check the area estimate. Does every smaller step move closer to the geometric answer?
+
+<details>
+<summary>Check your observation</summary>
+
+The estimates are 0, 2 and 1.92 ha, against about 2.044 ha. The 50 m result is closest here. Moving the sample centres changes which of them fall inside the narrow lens.
+
+</details>
+
 **Quick check** A 600 m by 400 m raster uses 20 m square cells. You resample to 10 m cells over the same extent. How many output cells are there?
 
 - A. 1,200
@@ -105,6 +132,15 @@ A coordinate reference system (CRS) tells software how coordinate numbers relate
 <summary>Compare your approach</summary>
 
 Inspect coordinates, units, axis order, datum and metadata before any transformation. Work on copies. Transform from known source definitions to a common frame and compare several surveyed landmarks across the area.
+
+</details>
+
+**Explore** [The living globe](https://dmoliveira.github.io/geography-atlas/#/lab/maps) · Download the globe CSV with B in London. Compare the first two coordinate columns with the order of the sliders. What part of the file would you inspect before loading the points into a projected map?
+
+<details>
+<summary>Check your observation</summary>
+
+The CSV puts longitude before latitude, both in degrees. London is near −0.13°, 51.51°. Check the coordinate reference information with the provider before projecting. A unit label alone does not specify a datum.
 
 </details>
 
@@ -139,6 +175,15 @@ At 200 m the circles touch at sample 4, (500, 300). One point qualifies, yet it 
 
 </details>
 
+**Explore** [Buffer & overlay](https://dmoliveira.github.io/geography-atlas/#/lab/gis) · With Overlap selected, increase radius from 245 to 250 m. Identify the newly included point and calculate its distance from each sensor using the CSV coordinates.
+
+<details>
+<summary>Check your observation</summary>
+
+Sample 5 lies at (500, 150). Each offset has components of 200 m and 150 m in magnitude. Its distance is exactly 250 m to both centres and this lab includes the boundary.
+
+</details>
+
 **Quick check** Two 200 m circular buffers have centres 400 m apart. Boundaries count. Which statement holds?
 
 - A. One shared point and zero shared area
@@ -167,6 +212,15 @@ Overlay can cut geometry into new pieces. A spatial join associates records acco
 <summary>Compare your approach</summary>
 
 Strict interior membership produces three matches. Including the shared boundary in both zones produces five. To count each site exactly once, handle the disputed site explicitly and audit the four unique identifiers.
+
+</details>
+
+**Explore** [Buffer & overlay](https://dmoliveira.github.io/geography-atlas/#/lab/gis) · At 250 m, record how many distinct samples appear in Union and in Overlap. If you stored one row for every sensor–sample match, how many rows would there be?
+
+<details>
+<summary>Check your observation</summary>
+
+Six samples appear in at least one circle, including two in both. Those two each contribute an extra row. The join has eight rows but six distinct sample IDs.
 
 </details>
 
@@ -201,6 +255,15 @@ Use nearest neighbour for land-cover codes. Bilinear interpolation is often suit
 
 </details>
 
+**Explore** [Buffer & overlay](https://dmoliveira.github.io/geography-atlas/#/lab/gis) · Set a radius of 260 m and choose Overlap. Compare 100 m and 20 m results. Suppose you simply copied each coarse cell to 25 smaller cells. Would you reproduce the fine estimate?
+
+<details>
+<summary>Check your observation</summary>
+
+Copying labels preserves the original 4 ha. Testing the new centres gives 2.88 ha. Replicating a categorical grid and sampling the original geometry again answer different questions.
+
+</details>
+
 **Quick check** Your source raster uses 1 for forest and 3 for water. Which resampling rule is guaranteed to copy an existing code at every valid sample?
 
 - A. Use bilinear interpolation
@@ -229,6 +292,15 @@ GeoJSON represents geographic objects in text. A Feature combines geometry with 
 <summary>Compare your approach</summary>
 
 A complete record is {"type":"Feature","id":7,"geometry":{"type":"Point","coordinates":[145,-36]},"properties":{}}. The object under geometry is the Point on its own. Plot it in southeastern Australia. Reversing the pair would give a latitude of 145°, outside the valid range.
+
+</details>
+
+**Explore** [Compare two climates](https://dmoliveira.github.io/geography-atlas/#/case/seasons) · Download All locations as GeoJSON. Locate London and identify the geometry, feature ID and one measured property. How could you detect a swap of the two coordinates even if both numbers are legal?
+
+<details>
+<summary>Check your observation</summary>
+
+The london feature is a Point with coordinates [−0.13, 51.51] and a monthly temperature array. Swapping the values still passes a range test. Compare against a known city extent or plot a reference point.
 
 </details>
 

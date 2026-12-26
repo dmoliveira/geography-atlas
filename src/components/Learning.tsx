@@ -265,19 +265,87 @@ export function Quiz({ lesson: l, review = false }: { lesson: Lesson; review?: b
     </section>
   )
 }
+function Activity({ activity }: Pick<Lesson, 'activity'>) {
+  const [open, setOpen] = useState(false)
+  const { route, title, prompt, observation } = activity
+  const lab = route.startsWith('lab/') ? findPath(route.slice(4)) : undefined
+  const kind =
+    route === 'atlas'
+      ? 'World atlas'
+      : route.startsWith('trip/')
+        ? 'Field trip'
+        : route === 'case/andes'
+          ? 'Regional study · USGS'
+          : 'Climate study · NASA'
+  return (
+    <section className="mini-lab panel" aria-label="Explore the lesson">
+      {lab ? (
+        <div className="between">
+          <span className="kicker flex">
+            <FlaskConical size={17} />
+            {lab.type} lab
+          </span>
+          <a href={'#/' + route} className="textlink">
+            Full lab
+            <ArrowUpRight size={15} />
+          </a>
+        </div>
+      ) : (
+        <span className="kicker flex">
+          <MapPinned size={17} />
+          {route === 'atlas' ? 'Locate a place' : kind}
+        </span>
+      )}
+      <h2>{title}</h2>
+      <p>{prompt}</p>
+      {lab ? (
+        <>
+          <button className="textlink" aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? 'Close experiment' : 'Run experiment here'}
+            <ChevronRight size={17} />
+          </button>
+          {open && (
+            <Suspense fallback={<p>Preparing lab…</p>}>
+              <Experiment id={lab.id} />
+            </Suspense>
+          )}
+        </>
+      ) : (
+        <a className="textlink" href={'#/' + route}>
+          {route === 'case/andes' ? 'Explore earthquake depths' : 'Open ' + title}
+          <ArrowUpRight size={16} />
+        </a>
+      )}
+      <details>
+        <summary>Check your observation</summary>
+        <p>{observation}</p>
+      </details>
+    </section>
+  )
+}
+
 export function LessonPage({ lesson: l }: { lesson: Lesson }) {
   const { book, update } = useJournal()
   const p = findPath(l.path)!,
     key = 'lesson/' + l.id
   const previous = lessons[lessons.indexOf(l) - 1],
     next = lessons[lessons.indexOf(l) + 1]
-  const [open, setOpen] = useState(false)
   const done = book.done.includes(key)
   const skill = skillFor(l.id)
   useEffect(() => {
     if (book.last !== key) update((s) => ({ ...s, last: key }))
   }, [key])
-  const speech = [l.title, l.concept, 'Worked example.', l.example, 'Try it.', l.task].join(' ')
+  const speech = [
+    l.title,
+    l.concept,
+    'Worked example.',
+    l.example,
+    'Try it.',
+    l.task,
+    'Explore.',
+    l.activity.title + '.',
+    l.activity.prompt,
+  ].join(' ')
   return (
     <div className="wrap sub-page">
       <Crumbs
@@ -330,47 +398,7 @@ export function LessonPage({ lesson: l }: { lesson: Lesson }) {
               </a>
             )}
           </section>
-          {l.id === 'land-01' ? (
-            <section className="mini-lab panel">
-              <span className="kicker flex">
-                <MapPinned size={17} />
-                Regional study · USGS
-              </span>
-              <h2>Beneath the Andes</h2>
-              <p>
-                Test your sketch against 185 earthquakes. Compare the same event on the map and in a
-                depth section. Can you find one that breaks the pattern?
-              </p>
-              <ButtonLink href="#/case/andes">Explore earthquake depths</ButtonLink>
-            </section>
-          ) : (
-            <section className="mini-lab panel">
-              <div className="between">
-                <span className="kicker flex">
-                  <FlaskConical size={17} />
-                  {p.type} lab
-                </span>
-                <a href={'#/lab/' + p.id} className="textlink">
-                  Full lab
-                  <ArrowUpRight size={15} />
-                </a>
-              </div>
-              <h2>{p.lab}</h2>
-              <p>{p.question}</p>
-              <button className="textlink" aria-expanded={open} onClick={() => setOpen(!open)}>
-                {open ? 'Close experiment' : 'Run experiment here'}
-                <ChevronRight size={17} />
-              </button>
-              {open && (
-                <>
-                  <p>{p.investigation}</p>
-                  <Suspense fallback={<p>Preparing lab…</p>}>
-                    <Experiment id={p.id} />
-                  </Suspense>
-                </>
-              )}
-            </section>
-          )}
+          <Activity activity={l.activity} />
           <Note id={key} prompt="Write a prediction, calculation or observation…" />
           <Quiz lesson={l} />
           <div className="between foot-actions">

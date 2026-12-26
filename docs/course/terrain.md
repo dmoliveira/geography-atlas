@@ -15,6 +15,15 @@ Ground flow usually starts from a terrain model with appropriate treatment of st
 
 </details>
 
+**Explore** [Terrain studio](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) · Download the grid. Count sample points and intervals along one side. Multiply each count by the 50 m spacing. Which result measures the distance from first centre to last?
+
+<details>
+<summary>Check your observation</summary>
+
+The row has 29 samples but only 28 gaps. The centres span 1,400 m. Treating every centre as the middle of a full 50 m cell extends the footprint by half a cell at each end.
+
+</details>
+
 **Quick check** Two aligned height models taken on the same day use one vertical datum. The roof is 127 m in a surface model and bare ground is 112 m. What does the difference estimate?
 
 - A. A 15 m change in terrain over time
@@ -43,6 +52,15 @@ Estimate an eastward derivative by subtracting the western height from the easte
 <summary>Compare your approach</summary>
 
 The northward component is 8 ÷ 20 = 0.4. The magnitude is 0.5, giving 50% or about 26.6°. Doubling the horizontal spacing halves both components and the magnitude. The angle changes nonlinearly.
+
+</details>
+
+**Explore** [Terrain studio](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) · At row 11, column 13, compare the eastern and southeastern moves under Check the first step. Predict the steepest descent using only the drops. Then divide each by its horizontal run.
+
+<details>
+<summary>Check your observation</summary>
+
+The southeast drop is 38 m and the east drop is 28 m. The diagonal is about 70.71 m long. Its grade is about 53.7%, below the eastward 56%. The largest drop loses after accounting for distance.
 
 </details>
 
@@ -77,6 +95,15 @@ Bright and dark sides change. The source stays at 353 m, the trace drops 183 m o
 
 </details>
 
+**Explore** [Terrain studio](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) · In Relief, rotate the camera through half a turn. Does the steepest compass direction at row 11, column 13 change? Check the table, then return to Plan and locate north.
+
+<details>
+<summary>Check your observation</summary>
+
+The first move remains east. The camera changes the screen direction and light changes shading. Grid directions and the measured height differences stay the same. In Plan, north is up.
+
+</details>
+
 **Quick check** Height increases only as you move north. Which aspect matches the course convention?
 
 - A. 0° north
@@ -105,6 +132,15 @@ A single-flow D8 model sends water from each cell to one of its eight neighbours
 <summary>Compare your approach</summary>
 
 The diagonal gradient becomes 9 ÷ 14.14 ≈ 0.636, beating 0.60. With no lower neighbour the centre is a local sink under this rule. Investigate whether it represents a real depression or an artefact.
+
+</details>
+
+**Explore** [Terrain studio](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) · Set row 5, column 28. Inspect all eight drops. Why does the trace stop even though two neighbours have equal height? What additional rule would be needed to traverse a flat?
+
+<details>
+<summary>Check your observation</summary>
+
+No neighbour lies below 172 m. Strict descent stops in zero steps. To cross equal-height cells, find a lower outlet and direct the flat towards it without letting cells point back at one another.
 
 </details>
 
@@ -139,6 +175,15 @@ B now has two, C four and E six. Six times 400 is 2,400 square metres or 0.24 he
 
 </details>
 
+**Explore** [Terrain studio](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) · In Plan, show contributing cells. On row 11, move the source from column 13 to 14 to 15. Predict how many cells reach each point, including the point itself. Convert the final count to hectares.
+
+<details>
+<summary>Check your observation</summary>
+
+The counts increase from 1 to 2 to 3. Three 50 m squares cover 7,500 m², or 0.75 ha. The blue path shows where water goes next. The contributing cells show where it came from.
+
+</details>
+
 **Quick check** A and B both drain into C. C and D drain into E. Each 20 m square cell contributes itself once. What area accumulates at E?
 
 - A. 2,000 m²
@@ -167,6 +212,15 @@ A depression is a locally low region. Some are real lakes or quarries. Others re
 <summary>Compare your approach</summary>
 
 Only the 96 m cell has positive depth, giving 200 cubic metres. Check connectivity, below-water elevations, bank geometry and vertical datum. A flat water surface in a terrain image may hide the true floor.
+
+</details>
+
+**Explore** [Terrain studio](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) · At row 5, column 28, compare a hypothetical water level of 173 m to the source and its eight neighbours. How much water would a calculation confined to the flat 50 m source cell report, and what would it miss?
+
+<details>
+<summary>Check your observation</summary>
+
+One metre over 2,500 m² gives 2,500 m³. Two equal-height neighbours are also below the proposed level. A full model must check their connections, the grid edge and any spill route before claiming stored volume.
 
 </details>
 
@@ -201,6 +255,15 @@ Raising the target by x raises the line at the ridge by 0.4x. Set 0.4x = 3 to ge
 
 </details>
 
+**Explore** [Terrain studio](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) · Open the row profile for row 11. Compare a line joining the two end samples with a second line raised 234 m at both ends. Identify the controlling column. What if both ends rose by only 233 m?
+
+<details>
+<summary>Check your observation</summary>
+
+Column 10 reaches 420 m. The unraised line there sits at about 186.96 m, a gap of about 233.04 m. Adding 234 m clears it by about 0.96 m. Adding 233 m leaves it just blocked in this idealised profile.
+
+</details>
+
 **Quick check** A ridge lies one quarter of the horizontal distance from an observer to a target. The target alone rises by 8 m. How far does the straight sight line rise at the ridge?
 
 - A. 6 m
@@ -229,6 +292,15 @@ A friction raster assigns cost per unit distance to each cell. Connect neighbour
 <summary>Compare your approach</summary>
 
 The direct cost is eight minutes and the detour costs six. A 2 km detour would tie. One conservative grid rule forbids diagonal movement when either adjacent orthogonal cell is blocked. Document the choice.
+
+</details>
+
+**Explore** [Terrain studio](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) · Compare the east and southeast moves from row 11, column 13. Assign friction 2 to the east move and 1 to the southeast move. Compute cost as length times friction. Does the cheapest move match the water trace?
+
+<details>
+<summary>Check your observation</summary>
+
+East costs 50 × 2 = 100 units. Southeast costs about 70.71 × 1 = 70.71. The blue downhill trace still selects east. Comparing two local costs is only a first step towards finding the cheapest complete path.
 
 </details>
 

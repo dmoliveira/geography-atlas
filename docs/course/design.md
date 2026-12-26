@@ -15,6 +15,15 @@ Compare two locations with current provision. Shorter average trips could confli
 
 </details>
 
+**Explore** [Site selector](https://dmoliveira.github.io/geography-atlas/#/lab/design) · Before moving a slider, write a rule for keeping the current site. Compare it with the result at zero access weight. Which costs of moving might the score omit?
+
+<details>
+<summary>Check your observation</summary>
+
+With affordability alone the current site leads at 0.85. A baseline can include relocation costs, disruption and a minimum improvement needed to justify moving. Specify those conditions before seeing the ranking.
+
+</details>
+
 **Quick check** A proposal lists the average walking time for two new locker sites. What else is needed to judge whether either improves on the existing campus service?
 
 - A. The construction cost per locker for the two new sites
@@ -43,6 +52,15 @@ A constraint determines which options are eligible. A preference changes the ran
 <summary>Compare your approach</summary>
 
 Order rows and columns as yes, no, unknown. The yes row reads eligible, excluded, pending. The no row has three exclusions. The unknown row reads pending, excluded, pending. Across all nine cases, one passes, five fail and three need investigation. Keep the individual reasons for later review.
+
+</details>
+
+**Explore** [Site selector](https://dmoliveira.github.io/geography-atlas/#/lab/design) · Select 80% access weight and exclude Hall A. Read the dashed line and the eligible scores. Now restore Hall A and set access to 0%. Do those two decisions have the same effect?
+
+<details>
+<summary>Check your observation</summary>
+
+At 80%, excluding A leaves Hall B first at 0.64. At 0% the current site wins and A remains eligible. A hard exclusion removes a choice even if a later weighting would favour it.
 
 </details>
 
@@ -77,6 +95,15 @@ The fixed reference scores are 1, 0.5, 0 and 0. If the only times were 5, 15 and
 
 </details>
 
+**Explore** [Site selector](https://dmoliveira.github.io/geography-atlas/#/lab/design) · Read the affordability column. Suppose these preferences are 1 minus the fraction of a fixed 100,000-unit budget spent. Reconstruct the three costs. Why does the highest score correspond to the lowest cost?
+
+<details>
+<summary>Check your observation</summary>
+
+Under this invented rule Hall A costs 70,000, Hall B 20,000 and the current site 15,000. A higher score means more of the budget remains. Other normalisations would imply other costs.
+
+</details>
+
 **Quick check** A trip-time score is (25 − minutes) ÷ 20, clipped to the interval 0 to 1. What score does a three-minute trip receive?
 
 - A. 1.00
@@ -105,6 +132,15 @@ A weighted sum multiplies each standardised preference by its weight and adds th
 <summary>Compare your approach</summary>
 
 A becomes 0.78, B becomes 0.64 and the current site falls to 0.49. Someone collecting equipment several times a day might favour the higher access weight. A team maintaining the service on a tight budget might prefer the lower one. Ask both groups before assuming their priorities.
+
+</details>
+
+**Explore** [Site selector](https://dmoliveira.github.io/geography-atlas/#/lab/design) · Set access to 60% and leave every site eligible. Calculate the gap between Hall B and Hall A. Solve for the increase in A’s access score that would erase that gap with affordability unchanged.
+
+<details>
+<summary>Check your observation</summary>
+
+B scores 0.68 and A scores 0.66. At a weight of 0.6 the required increase is 0.02 ÷ 0.6, about 0.0333. A would need an access score of about 0.9333 to tie.
 
 </details>
 
@@ -139,6 +175,15 @@ This is a new scenario to solve on paper. The lab keeps its original input score
 
 </details>
 
+**Explore** [Site selector](https://dmoliveira.github.io/geography-atlas/#/lab/design) · Inspect the lower crossing of the lines for Hall B and the current site. Try 19.5%, 20% and 20.5% access weight. How would a report using only 0%, 60% and 100% hide this decision?
+
+<details>
+<summary>Check your observation</summary>
+
+The current site leads below 20%, the pair tie at 0.76 at 20% and Hall B leads just above it. A coarse set of scenarios reveals a change of winner but gives poor evidence about where it occurs.
+
+</details>
+
 **Quick check** At 10% access weight, Hall A scores 0.36, Hall B scores 0.78 and the current site scores 0.805. All are eligible. What wins?
 
 - A. The current site at 0.805
@@ -167,6 +212,15 @@ Infrastructure performance changes when a link fails or demand shifts. Compare a
 <summary>Compare your approach</summary>
 
 Solve 12 + 28p = 16 + 5p to get p = 4 ÷ 23, about 0.174. With the stated worst-case constraint only B qualifies. The probability was hypothetical and must be supported before practical use.
+
+</details>
+
+**Explore** [Route planner](https://dmoliveira.github.io/geography-atlas/#/lab/routing) · Use B as the origin and compare destinations D and E. Record times with both crossings open and with the north crossing closed. Which destination minimises the worst time across these two scenarios?
+
+<details>
+<summary>Check your observation</summary>
+
+D takes 4 or 13 minutes while E takes 7 or 10. D is quicker normally. E has the smaller worst time, 10 minutes. The choice depends on whether those scenarios and that definition of resilience are appropriate.
 
 </details>
 
@@ -201,6 +255,15 @@ The first option wins on mean gain at 1.4 minutes but loses on the minimum at �
 
 </details>
 
+**Explore** [A city in numbers](https://dmoliveira.github.io/geography-atlas/#/lab/people) · A team can serve 50 previously unserved households in one district. Compare Harbour with Lake. What share of each district’s households would gain service? Write one reason to consult residents before choosing.
+
+<details>
+<summary>Check your observation</summary>
+
+The gain is 50 ÷ 1,250 = 4 percentage points in Harbour, versus 50 ÷ 320 = 15.625 points in Lake. The same number benefits. Existing barriers, service quality and unmet needs may differ between the districts.
+
+</details>
+
 **Quick check** Eighty users save 3 minutes each and twenty lose 5 each. A rule forbids any user losing time. What follows?
 
 - A. The proposal passes because total savings are positive
@@ -229,6 +292,15 @@ A decision map should make the evidence traceable. Label place, units, dates, sc
 <summary>Compare your approach</summary>
 
 A strong brief connects the map to a concrete choice. Include the baseline, source or synthetic label, model version, weights, exclusions and a counter-scenario. Revise the caption if the peer cannot reconstruct the ranking.
+
+</details>
+
+**Explore** [Site selector](https://dmoliveira.github.io/geography-atlas/#/lab/design) · Set 62.5% access with all sites eligible. Export the scores and copy the experiment link. Reopen it in another tab. Can the reader reproduce the outcome from the CSV without knowing your preferred site?
+
+<details>
+<summary>Check your observation</summary>
+
+Hall A and Hall B tie at 0.675. The current site scores 0.56875 before rounding. Report both winners, identify the weights and exclusions, and explain what evidence would justify a tie-break.
 
 </details>
 

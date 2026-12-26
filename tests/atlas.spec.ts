@@ -46,12 +46,18 @@ test('all 96 lesson routes open with their own exercise, correct answer and no b
       const detail = await page.evaluate(() => ({
         question: document.querySelector('.quiz h2')?.textContent,
         exercise: document.querySelector('.task p')?.textContent,
+        activity: document.querySelector('.mini-lab > p')?.textContent,
+        observation: document.querySelector('.mini-lab details p')?.textContent,
+        destination: document.querySelector('.mini-lab a')?.getAttribute('href'),
         links: [...document.querySelectorAll<HTMLAnchorElement>('a[href^="#/"]')].map((a) =>
           a.hash.slice(2),
         ),
       }))
       expect(detail.question).toBe(l.question)
       expect(detail.exercise).toBe(l.task)
+      expect(detail.activity).toBe(l.activity.prompt)
+      expect(detail.observation).toBe(l.activity.observation)
+      expect(detail.destination).toBe('#/' + l.activity.route)
       detail.links.forEach((k) => found.add(k))
       // Exercise both mistakes and the answer on all 96 routes. Native click
       // through the DOM keeps this exhaustive pass independent of scroll timings.

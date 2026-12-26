@@ -15,6 +15,15 @@ A usable sketch distinguishes the boundary from the path, routes the walker thro
 
 </details>
 
+**Explore** [River city](https://dmoliveira.github.io/geography-atlas/#/trip/city) · Find the rail corridor and the river crossing. Mark one place where a visitor might mistake two nearby lines for a route between them. What symbol would make the connection clear?
+
+<details>
+<summary>Check your observation</summary>
+
+A road can pass over tracks without joining them. A bridge symbol, a crossing point and a key tell a walker which connections actually exist. A photograph or illustration alone leaves that uncertain.
+
+</details>
+
 **Quick check** Two maps use the same blue line. Which part tells you whether each line is a stream or a cycle route?
 
 - A. The scale bar on each map
@@ -43,6 +52,15 @@ Stretch a string around the equator. Latitude measures angular position north or
 <summary>Compare your approach</summary>
 
 Start at (−12, −77) near Lima. Adding 24 to latitude places you at (12, −77), across the equator. West stays negative on both sides of that line.
+
+</details>
+
+**Explore** [The living globe](https://dmoliveira.github.io/geography-atlas/#/lab/maps) · Use Jump to a place to put A in Quito and B in Nairobi. Before reading their coordinates, predict which side of the equator and which side of the prime meridian each lies on.
+
+<details>
+<summary>Check your observation</summary>
+
+Both are just south of the equator. Quito lies west at 78.47° W and Nairobi east at 36.82° E. Their latitude signs match, while their longitude signs differ.
 
 </details>
 
@@ -77,6 +95,15 @@ Rotate clockwise from the right edge. East points down the page, south points le
 
 </details>
 
+**Explore** [Traverse survey](https://dmoliveira.github.io/geography-atlas/#/lab/survey) · Follow the first three legs clockwise from north. Which way must the fourth leg go to get home? Try setting its bearing to 90°, then 270°. Keep its length at 99 m.
+
+<details>
+<summary>Check your observation</summary>
+
+The first three legs leave you 100 m east of the start. Walking a further 99 m east leaves a 199 m gap. Walking west leaves only 1 m.
+
+</details>
+
 **Quick check** On a local plan a path leaves a gate at 245° from grid north. What is its return bearing?
 
 - A. 65°
@@ -105,6 +132,15 @@ A scale of 1 in 25,000, often printed as 1∶25,000, means one unit on a printed
 <summary>Compare your approach</summary>
 
 The sum is 6 cm, so 300,000 cm or 3 km. At twice the printed size the same ground route spans 12 cm, giving 1 in 25,000. A scale bar enlarged with the map still works.
+
+</details>
+
+**Explore** [Traverse survey](https://dmoliveira.github.io/geography-atlas/#/lab/survey) · Change the fourth distance from 99 to 100 m to close a square. Sketch the loop at 1 in 2,000. Then reduce every length on the page by half. How would you relabel its scale?
+
+<details>
+<summary>Check your observation</summary>
+
+Each 100 m side needs 5 cm at the first scale. A half-size copy gives 2.5 cm per side, or 1 in 4,000. The ground perimeter stays 400 m.
 
 </details>
 
@@ -139,6 +175,15 @@ The first averages 20%, the second 10%. Draw the same number of elevation steps 
 
 </details>
 
+**Explore** [Terrain studio](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) · Select Plan. Find the 300 m line and follow it towards the 400 m summit contour. Switch between 50 m and 25 m intervals. Do extra lines mean the slope is steeper?
+
+<details>
+<summary>Check your observation</summary>
+
+The same 100 m rise takes two 50 m intervals or four 25 m intervals. Close spacing indicates steeper ground only when you compare the same interval and map scale.
+
+</details>
+
 **Quick check** A trail climbs steadily from the 140 m contour to the 200 m contour over 300 horizontal metres. What is the mean grade?
 
 - A. 46.7%
@@ -167,6 +212,15 @@ Peel an orange and try to flatten the skin. A map projection faces a similar pro
 <summary>Compare your approach</summary>
 
 Use Equal Earth. Africa occupies far more area than Greenland. The enlarged appearance of Greenland on Mercator reflects how far north it sits. For actual fractions use authoritative area measurements.
+
+</details>
+
+**Explore** [The living globe](https://dmoliveira.github.io/geography-atlas/#/lab/maps) · Choose New York for A and London for B. Switch between Equal Earth and Mercator. Compare the bend of the arc and the distance readout. Which part of the experiment has changed?
+
+<details>
+<summary>Check your observation</summary>
+
+The spherical route stays about 5,570 km long. Projecting the same points changes the shape on the page, so a ruler laid along the screen would need a projection-specific scale.
 
 </details>
 
@@ -201,6 +255,15 @@ The gap across 180° is 2°, or about eight minutes. The international date line
 
 </details>
 
+**Explore** [World atlas](https://dmoliveira.github.io/geography-atlas/#/atlas) · Find Fiji under Oceania. Locate its reference point relative to 180°. Sketch a short eastward trip from that point through the seam of a world map. Which sign changes first?
+
+<details>
+<summary>Check your observation</summary>
+
+Fiji’s atlas point is at 178.45° E. After another 1.55° east you reach 180°. Longitude switches to west beyond it. Latitude can stay south for the entire trip. A civil date also depends on time-zone rules.
+
+</details>
+
 **Quick check** It is noon by mean solar time at 12° W. What is the mean solar time at 3° E at that instant?
 
 - A. 11 am
@@ -229,6 +292,15 @@ On a sphere the shortest surface path between two non-opposite points follows th
 <summary>Compare your approach</summary>
 
 The equator is a great circle, so both methods give 1,111.9 km. Along 60° N, halve the unrounded equatorial length to get 556.0 km. The lab gives 555.4 km because the shortest arc bends slightly poleward. The difference before rounding is about 530 m. A precise survey would also account for the ellipsoid.
+
+</details>
+
+**Explore** [The living globe](https://dmoliveira.github.io/geography-atlas/#/lab/maps) · Place A at Reykjavík and B at Nuuk. Use a flat map to inspect the middle of the arc. Estimate its length by multiplying 30° by 111 km and then by the cosine of 64°.
+
+<details>
+<summary>Check your observation</summary>
+
+The parallel estimate is about 1,460 km. The lab reports about 1,430 km. The cities differ slightly in latitude, the longitude gap is just under 30°, and the shortest arc bows north.
 
 </details>
 

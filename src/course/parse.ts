@@ -7,6 +7,7 @@ export interface Lesson {
   example: string
   task: string
   solution: string
+  activity: { route: string; title: string; prompt: string; observation: string }
   question: string
   choices: string[]
   answer: number
@@ -28,6 +29,10 @@ export function parseBook(path: string, source: string): Lesson[] {
       compare,
       solution,
       close,
+      explore,
+      observe,
+      observation,
+      finishObservation,
       question,
       answers,
       explain,
@@ -44,13 +49,21 @@ export function parseBook(path: string, source: string): Lesson[] {
         ? value.slice(prefix.length).trim()
         : fail(prefix)
     if (
-      fields.length !== 13 ||
+      fields.length !== 17 ||
       compare !== '<details>\n<summary>Compare your approach</summary>' ||
       close !== '</details>' ||
+      observe !== '<details>\n<summary>Check your observation</summary>' ||
+      finishObservation !== '</details>' ||
       explain !== '<details>\n<summary>Answer and reasoning</summary>' ||
       end !== '</details>'
     )
       fail('section layout')
+    // Extract an internal route so the chapter links also work on a fork or offline.
+    const link = take(explore, '**Explore** ').match(
+      /^\[([^\]\n]+)\]\(https:\/\/dmoliveira\.github\.io\/geography-atlas\/#\/(atlas|(?:trip|lab|case)\/[a-z-]+)\) · (.+)$/,
+    )
+    if (!link || !observation?.trim()) return fail('activity')
+    const [, title, route, prompt] = link
     const choices = answers.split('\n').map((line, i) => take(line, '- ' + 'ABC'[i] + '. '))
     if (choices.length !== 3 || new Set(choices).size !== 3) fail('option list')
     const answer = 'ABC'.indexOf(reasoning[2])
@@ -73,6 +86,7 @@ export function parseBook(path: string, source: string): Lesson[] {
       example: take(example, '**Worked example** '),
       task: take(task, '**Try it** '),
       solution,
+      activity: { route, title, prompt, observation },
       question: take(question, '**Quick check** '),
       choices,
       answer,

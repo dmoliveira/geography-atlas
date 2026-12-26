@@ -15,6 +15,15 @@ Both average ten residents per square kilometre. The maximum is ten in the even 
 
 </details>
 
+**Explore** [A city in numbers](https://dmoliveira.github.io/geography-atlas/#/lab/people) · Read the denominators for Junction and Lake. Their tiles have the same size. What can you say about household numbers, and what would you need to calculate density?
+
+<details>
+<summary>Check your observation</summary>
+
+Junction has 1,600 households and Lake has 320, a ratio of five to one. The tiles are schematic. Density needs actual land areas, and counting people also needs household sizes.
+
+</details>
+
 **Quick check** A town has 12,000 residents on 4 km². Its boundary expands to cover 8 km² without adding residents. What is the new density?
 
 - A. 3,000 people per km²
@@ -43,6 +52,15 @@ Population change combines natural change, meaning births minus deaths, with net
 <summary>Compare your approach</summary>
 
 Departures are 10 and 550 respectively. The second town receives ten times as many arrivals despite identical net change. Ask about the needs and circumstances of those arriving before planning a service.
+
+</details>
+
+**Explore** [A city in numbers](https://dmoliveira.github.io/geography-atlas/#/lab/people) · Use Pines as a starting snapshot of 400 households. Invent two years that both end at 400. In one year 12 households arrive and in the other 120 arrive. Assume migration is the only change.
+
+<details>
+<summary>Check your observation</summary>
+
+Departures must match arrivals in each year. Gross movements are 24 and 240 households. The same end-of-year count can hide a tenfold difference in the number of moves.
 
 </details>
 
@@ -77,6 +95,15 @@ A home inside the school boundary and near a library may fall well beyond downto
 
 </details>
 
+**Explore** [Buffer & overlay](https://dmoliveira.github.io/geography-atlas/#/lab/gis) · Imagine the two circles are library service areas. Set their radii to 250 m. Compare Union with Overlap. Where would a resident have a choice of two libraries under this rule?
+
+<details>
+<summary>Check your observation</summary>
+
+Samples 4 and 5 fall in both closed circles. A service area answers a distance question. A resident’s neighbourhood identity or the administrative district could follow quite different boundaries.
+
+</details>
+
 **Quick check** Which boundary would best describe the labour market of a port whose workers live in several municipalities?
 
 - A. The port authority’s property boundary
@@ -105,6 +132,15 @@ Cities concentrate jobs, services and infrastructure. Accessibility can raise th
 <summary>Compare your approach</summary>
 
 Compare dated permits and repeated business or land-use surveys near the stop and in a similar area without a new stop. If the rail authority chose an area already zoned for growth, the earlier zoning decision could help explain both the station location and later construction. Check trends before the station opened.
+
+</details>
+
+**Explore** [River city](https://dmoliveira.github.io/geography-atlas/#/trip/city) · Select Old town and Rail corridor. Sketch one block where commercial activity might change after a new stop. What would help distinguish a change of use from a change in building cover?
+
+<details>
+<summary>Check your observation</summary>
+
+A roof can stay the same while a home becomes a shop. Compare dated occupancy or business records with imagery and inspect a similar block away from the new stop.
 
 </details>
 
@@ -139,6 +175,15 @@ The direct walk is about 14.7 minutes. Including the signal gives about 19.7 min
 
 </details>
 
+**Explore** [Route planner](https://dmoliveira.github.io/geography-atlas/#/lab/routing) · Choose B as the start and D as the destination. Record the fastest time with both bridges open, then with the north bridge closed. What changed even though neither endpoint moved?
+
+<details>
+<summary>Check your observation</summary>
+
+The trip grows from 4 to 13 minutes via C and E. Losing one connection adds nine minutes. A straight-line buffer around D would miss that loss of access.
+
+</details>
+
 **Quick check** A 900 m walk takes 12 minutes before waits. A crossing adds 4 minutes. Is the destination within a 15-minute walking catchment on this only route?
 
 - A. No, the trip takes 16 minutes
@@ -167,6 +212,15 @@ A product links extraction, processing, assembly, distribution and use across pl
 <summary>Compare your approach</summary>
 
 A route using a different port or an independent rail corridor could help. Check transfer capacity, delay or cost. Two shipping companies using the same terminal still share a failure point.
+
+</details>
+
+**Explore** [World atlas](https://dmoliveira.github.io/geography-atlas/#/atlas) · Locate Rotterdam and the Isthmus of Panama. Draw each as a node between a supplier and a customer. For each one, describe an interruption and one possible substitute link.
+
+<details>
+<summary>Check your observation</summary>
+
+Rotterdam connects river, sea and land transport. Panama connects ocean routes. Rerouting through a second port or around a continent may preserve a connection while changing cost, time and capacity.
 
 </details>
 
@@ -201,6 +255,15 @@ Use counts to estimate kits and proportions to compare coverage. In a district o
 
 </details>
 
+**Explore** [A city in numbers](https://dmoliveira.github.io/geography-atlas/#/lab/people) · Choose Count and a threshold of 100 households. Write down the marked districts. Switch to Rate and a 15% threshold. Which districts appear on both lists?
+
+<details>
+<summary>Check your observation</summary>
+
+Junction and Harbour meet the count threshold. Pines and Lake meet the rate threshold. The lists are disjoint, so a funding rule based on one list alone would overlook the other pair.
+
+</details>
+
 **Quick check** North has 40 unserved households out of 200. South has 120 out of 1,200. Which district has the larger unserved share?
 
 - A. South, at 10%
@@ -229,6 +292,15 @@ Publishing the precise coordinates of homes, movement traces or small groups can
 <summary>Compare your approach</summary>
 
 A possible caption reads “In the spring survey we did not visit West. In East we received no replies. In South we withheld a small count to protect respondents. None of these marks means zero.” Give each status a distinct legend entry. Reserve zero for a measured count of zero.
+
+</details>
+
+**Explore** [A city in numbers](https://dmoliveira.github.io/geography-atlas/#/lab/people) · Look at the “of” numbers on the tiles. Imagine a publisher hides the unserved count for Lake but leaves the 25% rate and total households visible. Can a reader recover the hidden count?
+
+<details>
+<summary>Check your observation</summary>
+
+Yes. Multiplying 320 by 0.25 recovers 80. A disclosure review must check combinations of published values, including totals, percentages and downloads. These districts are fictional.
 
 </details>
 

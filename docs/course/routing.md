@@ -15,6 +15,15 @@ Only the C list changes, becoming [A]. The journeys A to C and C to B take two l
 
 </details>
 
+**Explore** [World atlas](https://dmoliveira.github.io/geography-atlas/#/atlas) · In Borders, find the fewest steps from Brazil to Ecuador. Write the graph rule used to make each link. Predict whether this answer would also give a truck driver the quickest journey.
+
+<details>
+<summary>Check your observation</summary>
+
+The graph uses a mapped shared edge. Two steps suffice, for example via Peru. Travel times would require roads, crossings and delays. A shared border by itself guarantees none of those.
+
+</details>
+
 **Quick check** A road runs both ways between A and B. A one-way lane goes from B to C. There are no other links. Which list gives the permitted next stops from B?
 
 - A. A and C
@@ -43,6 +52,15 @@ A weight converts a segment into the quantity being minimised. For a constant sp
 <summary>Compare your approach</summary>
 
 The first takes ten minutes moving plus two waiting. The second takes ten minutes moving plus half a minute waiting. The longer route wins by 1.5 minutes under these assumptions.
+
+</details>
+
+**Explore** [Route planner](https://dmoliveira.github.io/geography-atlas/#/lab/routing) · Compare a direct trip from C to E with a detour through B and D. Which route wins if every edge costs one hop? Which wins with the displayed times?
+
+<details>
+<summary>Check your observation</summary>
+
+The direct crossing wins in hops. It costs 9 minutes, while C–B–D–E costs 1 + 4 + 3 = 8 minutes. The edge weights determine what “shortest” means.
 
 </details>
 
@@ -77,6 +95,15 @@ Settle A, C, B, D, E, F. From D, F first receives 7 + 6 = 13. E improves from 11
 
 </details>
 
+**Explore** [Route planner](https://dmoliveira.github.io/geography-atlas/#/lab/routing) · Set A as start and B as destination. Use Trace search. After the first step B is already reachable. Predict what would go wrong if the search stopped the first time it discovered B.
+
+<details>
+<summary>Check your observation</summary>
+
+A first labels B at 5. Settling C at 2 improves B to 3 via the one-minute link. Stopping at discovery would have returned a result two minutes too long.
+
+</details>
+
 **Quick check** In the lab, Dijkstra’s search from A first gives F a 13-minute label. E remains unsettled at 10 minutes and E–F takes 2. What should happen?
 
 - A. Settle F immediately at 13
@@ -105,6 +132,15 @@ A binary min-heap can find the smallest tentative distance without scanning ever
 <summary>Compare your approach</summary>
 
 The dense matrix has 50,000² = 2.5 billion cells, or 10 billion bytes. Edge records occupy 150,000 × 8 = 1.2 million bytes. A packed layout with 50,001 four-byte row offsets adds 200,004 bytes before other overhead. The sparse structure wins because most possible links do not exist.
+
+</details>
+
+**Explore** [Route planner](https://dmoliveira.github.io/geography-atlas/#/lab/routing) · Count the open roads and the entries needed to store both directions in adjacency lists. Follow A to F. When the tentative time for B falls, what happens to an old queue entry for B?
+
+<details>
+<summary>Check your observation</summary>
+
+Eight undirected edges need sixteen directed entries. A queue that pushes an improved time will contain the old cost 5 as well as 3. Discard the stale cost on removal. The visual trace shows settled vertices, independent of queue implementation.
 
 </details>
 
@@ -139,6 +175,15 @@ Q has priority 11, ahead of P at 12. But 5 exceeds 2 + 2, so the estimate at P f
 
 </details>
 
+**Explore** [Route planner](https://dmoliveira.github.io/geography-atlas/#/lab/routing) · Choose F as destination. Try h(v) = 2 minutes for every vertex except F, where h(F) = 0. Test the consistency inequality along E–F and then try replacing 2 with 3.
+
+<details>
+<summary>Check your observation</summary>
+
+For E–F, 2 ≤ 2 + 0 holds exactly. Links away from F connect equal estimates or start at zero. Raising the bound to 3 overestimates the two-minute trip from E. The lab’s exact times let you check a heuristic separately.
+
+</details>
+
 **Quick check** An edge u → v costs 4 minutes and h(v) = 3 minutes. What is the largest h(u) that passes the consistency test on this edge?
 
 - A. 7 minutes
@@ -167,6 +212,15 @@ An isochrone connects places with the same minimum travel time from a source. A 
 <summary>Compare your approach</summary>
 
 A and B are reachable. Three minutes remain at B, permitting 3 ÷ 7 of the edge from that end under uniform speed. Check for alternative entries before generalising to a more complex edge.
+
+</details>
+
+**Explore** [Route planner](https://dmoliveira.github.io/geography-atlas/#/lab/routing) · Set A to F with both bridges open. Let the search finish. Circle all nodes reachable within 8 minutes, then estimate the fraction of D–E reachable along that edge from D.
+
+<details>
+<summary>Check your observation</summary>
+
+A, C, B and D are within budget at 0, 2, 3 and 7 minutes. One minute remains at D on the three-minute edge. At constant speed the reachable segment is one third of its length.
 
 </details>
 
@@ -201,6 +255,15 @@ Only the edge leading to the fourth vertex is a bridge. Removing a triangle edge
 
 </details>
 
+**Explore** [Route planner](https://dmoliveira.github.io/geography-atlas/#/lab/routing) · Record the extra minutes caused by closing the northern crossing for A to F and B to D. Next close both crossings. How would a comparison of average delays conceal a failure?
+
+<details>
+<summary>Check your observation</summary>
+
+A to F grows by 1 minute and B to D by 9. With both closed neither trip is possible. Excluding unreachable pairs would hide lost service, while entering zero delay would be misleading. Count those pairs separately.
+
+</details>
+
 **Quick check** A physical bridge closes. Every pair of vertices is still connected, but one trip takes 15 minutes longer. Was its edge a graph bridge in this undirected network?
 
 - A. Yes, its removal increased the shortest travel time
@@ -229,6 +292,15 @@ A facility planner must choose between, for example, reducing everyone’s total
 <summary>Compare your approach</summary>
 
 With equal groups, X costs 100 and Y 60 person-minutes. For n users at A, X costs 180 − 16n. It falls below 60 when n exceeds 7.5, so eight users suffice.
+
+</details>
+
+**Explore** [Route planner](https://dmoliveira.github.io/geography-atlas/#/lab/routing) · Compare a clinic at B with one at E for one visitor from A and one from F. Compute each total and worst time. Then add a second visitor from F. Does the preferred clinic change?
+
+<details>
+<summary>Check your observation</summary>
+
+At B the times are 3 and 9, and at E they are 10 and 2. Both total 12, with B better on the worst trip. Extra demand from F makes the totals 21 and 14. E now wins on total time.
 
 </details>
 

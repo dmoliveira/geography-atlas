@@ -379,6 +379,12 @@ details[open] summary {
   background: #e9f3ec;
   border-color: #d9e8dd;
 }
+.mini-lab h2 {
+  margin-top: 9px;
+}
+.mini-lab > p {
+  margin-bottom: 12px;
+}
 .mini-lab .workbench,
 .mini-lab > p {
   margin-top: 16px;

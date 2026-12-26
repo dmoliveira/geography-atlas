@@ -66,7 +66,7 @@ const entries: Item[] = [
     id: 'lesson/' + l.id,
     title: l.title,
     label: findPath(l.path)!.title,
-    detail: l.concept + ' ' + l.example + ' ' + l.question,
+    detail: [l.concept, l.example, l.task, l.activity.prompt, l.question].join(' '),
   })),
   ...paths.flatMap((p) => [
     {

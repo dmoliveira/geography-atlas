@@ -230,7 +230,7 @@ export const paths = [
       'Test whether a vegetation index can distinguish several synthetic surface types and explain a failure case.',
     steps: [
       'Record the four presets. Make a fifth sample with 25% canopy by averaging the bands of Half canopy and Soil. Add a missing sample with both bands zero.',
-      'Treat at least 50% canopy as the reference positive class. Predict positive for NDVI at or above 0.15, then 0.40. For each rule count hits, false alarms and misses. Keep the missing sample separate.',
+      'Treat at least 50% canopy as the reference positive class. Predict positive for NDVI at or above 0.15, then 0.40. Count hits, false alarms and misses, keeping the missing sample separate. Verify your counts in Test a canopy rule.',
       'Plan independent verification. Specify dates, weather, sampling strategy and a minimum mapping unit.',
     ],
     deliverable: 'A labelled spectral plot, threshold comparison and validation proposal.',
@@ -328,7 +328,7 @@ export const paths = [
     type: '3D',
     question: 'Which way would water leave this ridge?',
     investigation:
-      'Trace a flow line from two nearby cells and check the first step against the slope table. Change vertical exaggeration in Relief. In Plan compare the 25 m and 50 m contours, then turn the light. What stays fixed?',
+      'Trace a flow line from two nearby cells and check the first step against the slope table. Change vertical exaggeration in Relief. In Plan compare the 25 m and 50 m contours, then turn the light. Inspect contributing cells and the profile across a row. What stays fixed?',
     observation:
       'Illumination and exaggeration change the drawing. D8 compares the original height drop per unit horizontal step, so the flow path stays fixed unless the starting point or underlying surface changes.',
     project: 'Trace a divide in code',
