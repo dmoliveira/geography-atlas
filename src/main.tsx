@@ -181,7 +181,7 @@ function Footer() {
   )
 }
 function RouteView({ here }: { here: string }) {
-  const [type, id, extra] = here.split('/')
+  const [type, id, extra] = here.split('?')[0].split('/')
   const p = findPath(id),
     lesson = getLesson(id),
     trip = tripFor(id)

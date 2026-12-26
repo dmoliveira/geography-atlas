@@ -1,4 +1,6 @@
-import { useState, useRef, useMemo } from 'react'
+import { useRef, useMemo } from 'react'
+import { useSetting } from './Settings'
+import { oneOf, range } from './parameters'
 import { clamp, flow, heights as z, width as n, spacing, rad, type XY } from './models'
 import { Choice, Metric, Slider, Stats, Workbench } from './Controls'
 import { CSV } from '../components/Notebook'
@@ -18,12 +20,12 @@ const palette = [
   '#f3f6ec',
 ]
 export function Terrain() {
-  const [az, setAz] = useState(32),
-    [el, setEl] = useState(32),
-    [factor, setFactor] = useState(1.7),
-    [light, setLight] = useState(310)
-  const [view, setView] = useState<'Relief' | 'Plan'>('Relief')
-  const [cell, setCell] = useState(10 * n + 12)
+  const [az, setAz] = useSetting('rotation', 32, range(0, 360)),
+    [el, setEl] = useSetting('elevation', 32, range(18, 42)),
+    [factor, setFactor] = useSetting('scale', 1.7, range(0.5, 2.1, 0.1)),
+    [light, setLight] = useSetting('light', 310, range(0, 360))
+  const [view, setView] = useSetting<'Relief' | 'Plan'>('view', 'Relief', oneOf(['Relief', 'Plan']))
+  const [cell, setCell] = useSetting('cell', 10 * n + 12, range(0, n * n - 1))
   const drag = useRef<{ x: number; y: number; az: number; el: number; move: boolean } | null>(null)
   const trace = flow(z, n, cell)
   const flat = view === 'Plan'

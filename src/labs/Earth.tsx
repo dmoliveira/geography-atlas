@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { useSetting } from './Settings'
+import { oneOf, range } from './parameters'
 import { daylight, districts, sediment, ndvi } from './models'
 import { CSV } from '../components/Notebook'
 import { Metric, Stats, Slider, Workbench, Choice, fmt, ink, leaf, blue } from './Controls'
 export function Delta() {
-  const [input, setInput] = useState(12),
-    [trapped, setTrapped] = useState(15),
-    [loss, setLoss] = useState(9)
+  const [input, setInput] = useSetting('supply', 12, range(1, 25)),
+    [trapped, setTrapped] = useSetting('trapped', 15, range(0, 100, 0.5)),
+    [loss, setLoss] = useSetting('export', 9, range(0, 25))
   const delta = sediment(input, trapped, loss)
   const data = [
     ['Upstream', input, leaf],
@@ -118,8 +119,8 @@ const date = (day: number) =>
     month: 'short',
   })
 export function Seasons() {
-  const [lat, setLat] = useState(40),
-    [day, setDay] = useState(172)
+  const [lat, setLat] = useSetting('latitude', 40, range(-89, 89)),
+    [day, setDay] = useSetting('day', 172, range(1, 365))
   const { declination, hours, noon } = daylight(lat, day)
   const days = Array.from({ length: 365 }, (_, i) => daylight(lat, i + 1))
   const points = days.map((d, i) => 50 + i * 1.43 + ',' + (339 - d.hours * 9)).join(' ')
@@ -229,8 +230,12 @@ export function Seasons() {
   )
 }
 export function Population() {
-  const [mode, setMode] = useState<'Count' | 'Rate'>('Count'),
-    [threshold, setThreshold] = useState(100)
+  const [mode, setMode] = useSetting<'Count' | 'Rate'>('stat', 'Count', oneOf(['Count', 'Rate'])),
+    [threshold, setThreshold] = useSetting(
+      'threshold',
+      mode === 'Count' ? 100 : 15,
+      range(0, mode === 'Count' ? 150 : 25),
+    )
   const count = mode === 'Count'
   const cells = districts.map(([name, n, k]) => ({
     name,
@@ -333,8 +338,8 @@ const presets: Record<string, [number, number]> = {
   'Half canopy': [40, 20],
 }
 export function Spectrum() {
-  const [nir, setNir] = useState(60),
-    [red, setRed] = useState(20)
+  const [nir, setNir] = useSetting('nir', 60, range(0, 100)),
+    [red, setRed] = useSetting('red', 20, range(0, 100))
   const index = ndvi(nir, red)
   return (
     <Workbench

@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useSetting } from './Settings'
+import { oneOf, range } from './parameters'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { CSV } from '../components/Notebook'
 import { nodes, edges, route, rankSites, alternatives } from './models'
@@ -11,14 +12,18 @@ const bridges = {
 }
 type Access = keyof typeof bridges
 export function Routing() {
-  const [from, setFrom] = useState('A'),
-    [to, setTo] = useState('F')
-  const [access, setAccess] = useState<Access>('Both open')
-  const [step, setStep] = useState<number | null>(null)
+  const [from, setFrom] = useSetting('from', 'A', oneOf(Object.keys(nodes))),
+    [to, setTo] = useSetting('to', 'F', oneOf(Object.keys(nodes)))
+  const [access, setAccess] = useSetting<Access>(
+    'bridges',
+    'Both open',
+    oneOf(Object.keys(bridges)),
+  )
   const closed = bridges[access] as string[]
   const network = edges.filter(([a, b]) => !closed.includes(a + b))
   const { frames, path } = route(from, to, network)
   const last = frames.length - 1
+  const [step, setStep] = useSetting<number | null>('step', null, range(0, last))
   const t = step ?? last,
     frame = frames[t],
     finished = t === last
@@ -226,8 +231,12 @@ export function Routing() {
 }
 
 export function Design() {
-  const [weight, setWeight] = useState(60)
-  const [excluded, setExcluded] = useState('None')
+  const [weight, setWeight] = useSetting('weight', 60, range(0, 100, 0.5))
+  const [excluded, setExcluded] = useSetting(
+    'exclude',
+    'None',
+    oneOf(['None', ...alternatives.map((s) => s[0])]),
+  )
   const sites = rankSites(weight, excluded),
     winning = sites.filter((s) => s.wins)
   const lines = [leaf, blue, '#994b22']

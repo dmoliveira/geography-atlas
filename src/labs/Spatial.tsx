@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useSetting } from './Settings'
+import { oneOf, range, traverseLegs, binaryGrid } from './parameters'
 import { CSV } from '../components/Notebook'
 import {
   patterns,
@@ -15,13 +16,17 @@ import {
 import { Choice, Stats, Metric, Slider, Workbench, fmt, ink, leaf, blue } from './Controls'
 
 export function Traverse() {
-  const [legs, setLegs] = useState<XY[]>([
-    [0, 100],
-    [90, 100],
-    [180, 100],
-    [270, 99],
-  ])
-  const [which, setWhich] = useState('Leg 4')
+  const [legs, setLegs] = useSetting<XY[]>(
+    'legs',
+    [
+      [0, 100],
+      [90, 100],
+      [180, 100],
+      [270, 99],
+    ],
+    traverseLegs,
+  )
+  const [which, setWhich] = useSetting('leg', 'Leg 4', oneOf(['Leg 1', 'Leg 2', 'Leg 3', 'Leg 4']))
   const index = Number(which.at(-1)) - 1
   const { points, length, gap } = traverse(legs)
   function change(k: number, v: number) {
@@ -165,9 +170,13 @@ export function Traverse() {
 }
 
 export function Overlay() {
-  const [radius, setRadius] = useState(260),
-    [mode, setMode] = useState<'Union' | 'Overlap'>('Union')
-  const [size, setSize] = useState('50 m'),
+  const [radius, setRadius] = useSetting('radius', 260, range(0, 450, 5)),
+    [mode, setMode] = useSetting<'Union' | 'Overlap'>(
+      'coverage',
+      'Union',
+      oneOf(['Union', 'Overlap']),
+    )
+  const [size, setSize] = useSetting('cell', '50 m', oneOf(['20 m', '50 m', '100 m'])),
     cell = parseInt(size)
   const both = mode === 'Overlap'
   const { area, points } = gridCoverage(radius, cell, both)
@@ -276,9 +285,9 @@ export function Overlay() {
   )
 }
 export function Moran() {
-  const [key, setKey] = useState('Split'),
-    [cells, setCells] = useState(patterns.Split)
-  const [rule, setRule] = useState<'Rook' | 'Queen'>('Rook')
+  const [cells, setCells] = useSetting('cells', patterns.Split, binaryGrid)
+  const key = Object.keys(patterns).find((k) => patterns[k].every((v, i) => cells[i] === v))
+  const [rule, setRule] = useSetting<'Rook' | 'Queen'>('rule', 'Rook', oneOf(['Rook', 'Queen']))
   const { mean, index, w, products, ss } = moran(cells, rule === 'Queen')
   return (
     <Workbench
@@ -292,7 +301,6 @@ export function Moran() {
                 className="tag"
                 aria-pressed={k === key}
                 onClick={() => {
-                  setKey(k)
                   setCells(patterns[k])
                 }}
               >
@@ -338,7 +346,6 @@ export function Moran() {
             }
             aria-pressed={!!v}
             onClick={() => {
-              setKey('Edited')
               setCells(cells.map((x, j) => (i === j ? 1 - x : x)))
             }}
           >
@@ -350,9 +357,9 @@ export function Moran() {
   )
 }
 export function IndexLab() {
-  const [x, X] = useState(300),
-    [y, Y] = useState(180),
-    [radius, R] = useState(105)
+  const [x, X] = useSetting('x', 300, range(0, 600)),
+    [y, Y] = useSetting('y', 180, range(0, 360)),
+    [radius, R] = useSetting('radius', 105, range(0, 175))
   const rows = spatialFilter([x, y], radius),
     candidates = rows.filter((p) => p.inBox).length,
     hits = rows.filter((p) => p.hit).length

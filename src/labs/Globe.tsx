@@ -1,4 +1,6 @@
-import { useState, useMemo, useRef, type PointerEvent } from 'react'
+import { useMemo, useRef, type PointerEvent } from 'react'
+import { useSetting } from './Settings'
+import { oneOf, range, position } from './parameters'
 import {
   geoContains,
   geoDistance,
@@ -218,13 +220,13 @@ export function WorldMap({
 }
 const roundPoint = (xy: XY): XY => [+xy[0].toFixed(2), +xy[1].toFixed(2)]
 export function Globe() {
-  const [view, setView] = useState<View>('Globe')
-  const [center, setCenter] = useState<XY>([10, 25])
-  const [a, A] = useState<XY>([0, 0]),
-    [b, B] = useState<XY>(places.London)
-  const [target, setTarget] = useState<'A' | 'B'>('B')
+  const [view, setView] = useSetting<View>('view', 'Globe', oneOf(projections))
+  const [center, setCenter] = useSetting<XY>('center', [10, 25], position(0))
+  const [a, A] = useSetting<XY>('a', [0, 0], position(0.01)),
+    [b, B] = useSetting<XY>('b', places.London, position(0.01))
+  const [target, setTarget] = useSetting<'A' | 'B'>('active', 'B', oneOf(['A', 'B']))
   const point = target === 'A' ? a : b
-  const [zoom, setZoom] = useState(1)
+  const [zoom, setZoom] = useSetting('zoom', 1, range(1, 3, 0.1))
   const pick = (xy: XY, recenter = false) => {
     const next = roundPoint(xy)
     ;(target === 'A' ? A : B)(next)

@@ -1,4 +1,28 @@
 /* Shared reader, tools and project layouts */
+.setup-link {
+  display: flex;
+  align-items: center;
+  gap: 8px 17px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+.setup-link small {
+  font-size: 13px;
+}
+.setup-link input {
+  max-width: 100%;
+  max-inline-size: min(100%, 480px);
+  min-width: 0;
+  flex: 1 1 220px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+}
+@media print {
+  .setup-link {
+    display: none;
+  }
+}
 .sub-page {
   padding-block: 28px 88px;
 }

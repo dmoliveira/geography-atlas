@@ -4,6 +4,7 @@ import { Delta, Population, Seasons, Spectrum } from './Earth'
 import { Traverse, Overlay, Moran, IndexLab } from './Spatial'
 import { Routing, Design } from './Engineering'
 import { Terrain } from './Terrain'
+import { Settings } from './Settings'
 const Globe = lazy(() => import('./Globe').then((m) => ({ default: m.Globe })))
 const labs = {
   maps: Globe,
@@ -29,7 +30,9 @@ export default function Lab({ id }: { id: PathId }) {
         </div>
       }
     >
-      <Component />
+      <Settings id={id}>
+        <Component />
+      </Settings>
     </Suspense>
   )
 }

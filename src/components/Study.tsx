@@ -712,7 +712,7 @@ export function Community() {
             [
               FolderOpen,
               'Show your work',
-              'Post a project map, your method and one limitation. Invite someone to reproduce a number.',
+              'Use Copy experiment link under a lab, add your method and one limitation, then invite someone to reproduce a number.',
               'Show and tell',
               'show-and-tell',
             ],

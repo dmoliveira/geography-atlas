@@ -457,7 +457,13 @@ export function LabPage({ path: p }: { path: Path }) {
         kicker={p.type + ' lab · ' + p.title}
         actions={
           <div className="actions">
-            <button className="btn line" onClick={() => restart(run + 1)}>
+            <button
+              className="btn line"
+              onClick={() => {
+                if (location.hash.includes('?')) location.hash = '/lab/' + p.id
+                else restart(run + 1)
+              }}
+            >
               <RotateCcw size={16} />
               Reset lab
             </button>
@@ -494,7 +500,6 @@ export function LabPage({ path: p }: { path: Path }) {
           <Note id={key} />
           <div className="actions">
             <Complete id={key} label="Lab" />
-            <CopyLink />
           </div>
         </div>
         <aside className="stack">

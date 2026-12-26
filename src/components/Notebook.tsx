@@ -191,8 +191,15 @@ export function CSV({ name, rows }: { name: string; rows: (number | string)[][] 
       onClick={() =>
         download(
           'terralab-' + name + '.csv',
-          rows.map((row) => row.map((cell) => JSON.stringify(cell)).join(',')).join('\r\n') +
-            '\r\n',
+          rows
+            .map((row) =>
+              row
+                .map((cell) =>
+                  typeof cell === 'string' ? '"' + cell.replaceAll('"', '""') + '"' : String(cell),
+                )
+                .join(','),
+            )
+            .join('\r\n') + '\r\n',
           'text/csv;charset=utf-8',
         )
       }
@@ -205,21 +212,23 @@ export function CopyLink({
   link = location.href,
   label = 'Copy link',
 }: {
-  link?: string
+  link?: string | (() => string)
   label?: string
 }) {
   const { notify } = useJournal()
-  const [manual, show] = useState(false)
+  const [manual, show] = useState('')
   return (
     <>
       <button
         className="textlink"
         onClick={async () => {
+          const url = typeof link === 'string' ? link : link()
           try {
-            await navigator.clipboard.writeText(link)
+            await navigator.clipboard.writeText(url)
+            show('')
             notify('Link copied')
           } catch {
-            show(true)
+            show(url)
           }
         }}
       >
@@ -231,7 +240,7 @@ export function CopyLink({
           readOnly
           aria-label="Link to copy"
           onFocus={(e) => e.currentTarget.select()}
-          value={link}
+          value={manual}
         />
       )}
     </>
