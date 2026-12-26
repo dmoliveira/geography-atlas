@@ -93,8 +93,8 @@ export const paths = [
       ],
       ['NOAA · Weather and climate', 'https://oceanservice.noaa.gov/facts/weather_climate.html'],
       [
-        'USGS · Hydrologic cycle',
-        'https://www.usgs.gov/centers/new-york-water-science-center/science/hydrologic-cycle',
+        'NOAA · The water cycle',
+        'https://www.noaa.gov/education/resource-collections/freshwater/water-cycle',
       ],
     ],
   },

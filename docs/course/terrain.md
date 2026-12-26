@@ -34,7 +34,7 @@ Estimate an eastward derivative by subtracting the western height from the easte
 
 **Worked example** With 10 m spacing, east and west heights of 108 and 102 m give a derivative of 6 ÷ 20 = 0.3. North and south are equal. The grade is 30% and the slope angle about 16.7°. These quantities are often confused.
 
-**Try it** Now let north be 114 m and south 106 m. Compute the second derivative component, gradient magnitude and slope angle. Explain the effect of doubling only the assumed grid spacing.
+**Try it** Now let north be 114 m and south 106 m. Compute the northward component of the gradient, gradient magnitude and slope angle. Explain the effect of doubling only the assumed grid spacing.
 
 <details>
 <summary>Compare your approach</summary>
