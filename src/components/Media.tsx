@@ -18,7 +18,18 @@ export function Movie({ id, play = false }: { id: FilmId; play?: boolean }) {
         poster={artwork(id === 'intro' ? 'alpine' : id)}
         aria-label={title}
       >
-        <source src={'./media/' + id + '.mp4'} type="video/mp4" />
+        <source
+          src={'./media/' + id + '.mp4'}
+          type={
+            id === 'alpine'
+              ? 'video/mp4; codecs="avc1.64001f, mp4a.40.2"'
+              : 'video/mp4; codecs="avc1.64001f"'
+          }
+        />
+        <source
+          src={'./media/' + id + '.webm'}
+          type={id === 'alpine' ? 'video/webm; codecs="vp9, opus"' : 'video/webm; codecs="vp9"'}
+        />
         <track kind="captions" label="English" srcLang="en" src={'./media/' + id + '.vtt'} />
       </video>
       <div className="between movie-info">

@@ -1,4 +1,4 @@
-// Run after installing Chromium for Playwright. ffmpeg must provide libx264.
+// Run after installing Chromium for Playwright. ffmpeg needs libx264, libvpx-vp9 and libopus.
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { writeFileSync } from 'node:fs'
@@ -67,6 +67,24 @@ try {
         '-t',
         String(length),
         prefix + '.mp4',
+        ...(id === 'alpine' ? ['-c:a', 'libopus', '-b:a', '96k'] : ['-an']),
+        '-c:v',
+        'libvpx-vp9',
+        '-row-mt',
+        '1',
+        '-threads',
+        '4',
+        '-speed',
+        '4',
+        '-b:v',
+        '0',
+        '-crf',
+        '30',
+        '-pix_fmt',
+        'yuv420p',
+        '-t',
+        String(length),
+        prefix + '.webm',
       ],
       { stdio: ['pipe', 'ignore', 'inherit'] },
     )

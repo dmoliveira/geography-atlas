@@ -1,6 +1,6 @@
 # Field library
 
-Four short original MP4 films use vector diagrams rendered from [JavaScript](../scripts/draw-film.js) at 1280 × 720, 24 frames per second. [Shot text and timings](../src/course/films.ts) supply the on-screen explanations and text transcripts. The introduction, delta and city films are silent. The glacial film includes field sound. Browser speech is optional for reading lesson text and film transcripts. A working English speech voice is required.
+Four short original films in MP4 and WebM use vector diagrams rendered from [JavaScript](../scripts/draw-film.js) at 1280 × 720, 24 frames per second. [Shot text and timings](../src/course/films.ts) supply the on-screen explanations and text transcripts. The introduction, delta and city films are silent. The glacial film includes field sound. Browser speech is optional for reading lesson text and film transcripts. A working English speech voice is required.
 
 | Film | Question | Files |
 | --- | --- | --- |
@@ -21,4 +21,4 @@ All three recordings are credited to **H. Lentfer / National Park Service** at [
 
 ## Render locally
 
-From the repository root after installing dependencies and Chromium, run `node scripts/render-films.mjs` with FFmpeg on your PATH. The optional positional arguments are film IDs such as `city` and `alpine`. The command overwrites only the selected MP4 and WebVTT pairs. It uses the bundled MP3 as input for the alpine film. [Art prompts and credits](art-direction.md) describe the stills.
+From the repository root after installing dependencies and Chromium, run `node scripts/render-films.mjs` with FFmpeg on your PATH. The optional positional arguments are film IDs such as `city` and `alpine`. The command overwrites the selected MP4, WebM and WebVTT files. FFmpeg needs libx264, libvpx-vp9 and libopus. It uses the bundled MP3 as input for the alpine film. [Art prompts and credits](art-direction.md) describe the stills.
