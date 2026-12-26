@@ -66,6 +66,10 @@ test('optional download supports a fresh offline page, media seeking, notes and 
       await expect(tab.locator('.problem-banner')).toContainText('Balancing two priorities')
       await tab.goto('./#/lab/routing?bridges=North+closed')
       await expect(tab.locator('.stats')).toContainText('13 min')
+      await tab.goto('./#/case/andes?medians=1')
+      await expect(tab.getByRole('table', { name: 'Depth by longitude strip' })).toContainText(
+        '189.33 km',
+      )
       await tab.goto('./#/case/windows')
       await expect(tab.locator('.city-results')).toContainText('Dec–Feb')
       await tab.goto('./#/trip/alpine')

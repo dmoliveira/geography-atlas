@@ -32,6 +32,13 @@ balances are TerraLab calculations. No NASA endorsement is implied.
 https://power.larc.nasa.gov/docs/services/api/temporal/climatology/
 https://github.com/dmoliveira/geography-atlas/tree/main/data
 
+Central Andes · Earthquakes, 2015–2024 UTC
+U.S. Geological Survey, ANSS Comprehensive Earthquake Catalog (ComCat),
+retrieved 2026/12/26. Source codes for event locations and magnitudes are
+retained in the sample. Charts and summaries are TerraLab calculations.
+https://earthquake.usgs.gov/data/comcat/
+https://github.com/dmoliveira/geography-atlas/blob/main/data/andes.md
+
 English read-aloud uses the browser's speech service. Its availability and
 handling of text depend on your device and selected voice.
 No private notes or progress are included in speech.

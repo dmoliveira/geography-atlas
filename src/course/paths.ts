@@ -60,6 +60,10 @@ export const paths = [
         'National Park Service · Glacial valleys and waterfalls',
         'https://www.nps.gov/glac/learn/nature/glacial-geology.htm',
       ],
+      [
+        'USGS · The sinking Nazca Plate',
+        'https://earthquake.usgs.gov/earthquakes/eventpage/us7000n05d/executive',
+      ],
       ['NSIDC · Glacial troughs', 'https://nsidc.org/learn/cryosphere-glossary/glacial-trough'],
       ['USGS · This Dynamic Earth', 'https://pubs.usgs.gov/gip/dynamic/tectonic.html'],
       [

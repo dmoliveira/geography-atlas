@@ -40,10 +40,16 @@ import { CopyLink, courseKeys, download, resume, Save, useJournal } from './Note
 import { Bar, ButtonLink, Crumbs, Intro, Modal, PublicLink, Status } from './Shared'
 import { Quiz } from './Learning'
 import { Offline } from './Offline'
-import { cases } from '../cases/catalogue'
+import { andes, cases } from '../cases/catalogue'
 
 type Item = { id: string; title: string; label: string; detail: string }
 const entries: Item[] = [
+  {
+    id: 'case/andes',
+    title: andes.title,
+    label: 'Regional study',
+    detail: andes.question + ' ' + andes.topics,
+  },
   ...cases.map((c) => ({
     id: 'case/' + c.id,
     title: c.title,
@@ -694,6 +700,16 @@ export function Progress() {
               Open climate study
             </ButtonLink>
           </div>
+          <div className="panel">
+            <span className="kicker">Regional study</span>
+            <h2 className="minor">{andes.title}</h2>
+            <p>
+              {book.done.includes('case/andes')
+                ? 'Study complete. Revisit your earthquake profile.'
+                : 'Compare surface locations with depths in 185 earthquake records.'}
+            </p>
+            <ButtonLink href="#/case/andes">Open Andes study</ButtonLink>
+          </div>
           <Transfers />
           <Offline />
           <ButtonLink kind="line" href="#/saved">
@@ -747,6 +763,13 @@ export function Plan() {
                     />
                   </a>
                 ))}
+              {i === 0 && (
+                <a href="#/case/andes">
+                  <small>Regional study · USGS data</small>
+                  <b>{andes.title}</b>
+                  <Status done={book.done.includes('case/andes')} n="★" />
+                </a>
+              )}
               <a href={'#/case/' + cases[i].id}>
                 <small>Year-end study · NASA data</small>
                 <b>{cases[i].title}</b>

@@ -18,7 +18,8 @@ import { LabPage, Labs, LessonPage, PathPage, ProjectPage } from './components/L
 import { Community, Plan, Progress, Review, Saved, SearchDialog } from './components/Study'
 import { FieldTrip, Trips } from './components/Media'
 import { skillFor, skillIds } from './practice/skills'
-import { findCase } from './cases/catalogue'
+import { andes, findCase } from './cases/catalogue'
+const AndesStudy = lazy(() => import('./cases/AndesStudy'))
 const ClimateStudy = lazy(() => import('./cases/ClimateStudy'))
 const Practice = lazy(() => import('./practice/Practice'))
 const Atlas = lazy(() => import('./components/Atlas'))
@@ -205,6 +206,7 @@ function RouteView({ here }: { here: string }) {
         break
       }
       case 'case': {
+        if (id === andes.id) return <AndesStudy />
         const investigation = findCase(id)
         if (investigation) return <ClimateStudy study={investigation} />
         break
@@ -267,7 +269,9 @@ function App() {
         : here.startsWith('practice')
           ? 'Calculation practice'
           : here.startsWith('case/')
-            ? (findCase(here.split('?')[0].slice(5))?.title ?? 'Climate study')
+            ? here.split('?')[0] === 'case/andes'
+              ? andes.title
+              : (findCase(here.split('?')[0].slice(5))?.title ?? 'Climate study')
             : (main.querySelector('h1')?.textContent ?? 'Geography')
     document.title = here ? name + ' · TerraLab' : 'TerraLab · Interactive geography'
     if (here) main.focus({ preventScroll: true })

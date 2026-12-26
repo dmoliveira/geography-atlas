@@ -89,6 +89,13 @@ function Contents({ path: p, selected }: { path: Path; selected?: string }) {
         Calculation practice
         <ArrowRight size={16} />
       </a>
+      {p.id === 'land' && (
+        <a href="#/case/andes" className="side-link">
+          <MapPinned size={18} />
+          Beneath the Andes
+          <ArrowRight size={16} />
+        </a>
+      )}
       {p.id === 'climate' && (
         <a href="#/case/seasons" className="side-link">
           <FlaskConical size={18} />
@@ -323,32 +330,47 @@ export function LessonPage({ lesson: l }: { lesson: Lesson }) {
               </a>
             )}
           </section>
-          <section className="mini-lab panel">
-            <div className="between">
+          {l.id === 'land-01' ? (
+            <section className="mini-lab panel">
               <span className="kicker flex">
-                <FlaskConical size={17} />
-                {p.type} lab
+                <MapPinned size={17} />
+                Regional study · USGS
               </span>
-              <a href={'#/lab/' + p.id} className="textlink">
-                Full lab
-                <ArrowUpRight size={15} />
-              </a>
-            </div>
-            <h2>{p.lab}</h2>
-            <p>{p.question}</p>
-            <button className="textlink" aria-expanded={open} onClick={() => setOpen(!open)}>
-              {open ? 'Close experiment' : 'Run experiment here'}
-              <ChevronRight size={17} />
-            </button>
-            {open && (
-              <>
-                <p>{p.investigation}</p>
-                <Suspense fallback={<p>Preparing lab…</p>}>
-                  <Experiment id={p.id} />
-                </Suspense>
-              </>
-            )}
-          </section>
+              <h2>Beneath the Andes</h2>
+              <p>
+                Test your sketch against 185 earthquakes. Compare the same event on the map and in a
+                depth section. Can you find one that breaks the pattern?
+              </p>
+              <ButtonLink href="#/case/andes">Explore earthquake depths</ButtonLink>
+            </section>
+          ) : (
+            <section className="mini-lab panel">
+              <div className="between">
+                <span className="kicker flex">
+                  <FlaskConical size={17} />
+                  {p.type} lab
+                </span>
+                <a href={'#/lab/' + p.id} className="textlink">
+                  Full lab
+                  <ArrowUpRight size={15} />
+                </a>
+              </div>
+              <h2>{p.lab}</h2>
+              <p>{p.question}</p>
+              <button className="textlink" aria-expanded={open} onClick={() => setOpen(!open)}>
+                {open ? 'Close experiment' : 'Run experiment here'}
+                <ChevronRight size={17} />
+              </button>
+              {open && (
+                <>
+                  <p>{p.investigation}</p>
+                  <Suspense fallback={<p>Preparing lab…</p>}>
+                    <Experiment id={p.id} />
+                  </Suspense>
+                </>
+              )}
+            </section>
+          )}
           <Note id={key} prompt="Write a prediction, calculation or observation…" />
           <Quiz lesson={l} />
           <div className="between foot-actions">
@@ -407,8 +429,9 @@ export function Labs() {
     <div className="wrap sub-page">
       <Crumbs links={[['Labs', '']]} />
       <Intro title="Interactive labs" kicker="The geography toolkit">
-        Change one variable, watch what moves and download the numbers for your own analysis. Try a{' '}
-        <a href="#/case/seasons">climate study across 24 cities</a> using NASA data.
+        Change one variable, watch what moves and download the numbers for your own analysis.
+        Explore <a href="#/case/andes">185 earthquakes beneath the Andes</a> or compare{' '}
+        <a href="#/case/seasons">climate across 24 cities</a>.
       </Intro>
       <div className="grid-cards">
         {paths.map((p) => (

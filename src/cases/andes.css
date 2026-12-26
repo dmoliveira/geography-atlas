@@ -1,0 +1,262 @@
+.andes-board.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(335px, 1fr);
+  padding: 0;
+  overflow: hidden;
+}
+.andes-board figure {
+  background: #f4f7f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--line);
+  min-width: 0;
+}
+.andes-figure {
+  width: 100%;
+  max-height: 860px;
+  display: block;
+  color: var(--ink);
+  font: 500 17px var(--sans);
+  fill: currentColor;
+  cursor: crosshair;
+}
+.andes-titles {
+  font-size: 21px;
+  font-weight: 750;
+}
+.andes-locations {
+  font: italic 600 19px var(--serif);
+  fill: #243d33;
+  paint-order: stroke;
+  stroke: #fffef3;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.andes-board figcaption {
+  font-size: 14px;
+  background: white;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  padding: 16px 24px;
+}
+.andes-key,
+.andes-key span,
+.andes-tools,
+.andes-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.andes-key {
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-bottom: 7px;
+  color: var(--ink);
+  font-weight: 650;
+}
+.andes-key i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #b24526;
+}
+.andes-key span:nth-child(2) i {
+  background: #065a55;
+  border-radius: 0;
+  transform: rotate(45deg);
+  width: 10px;
+  height: 10px;
+}
+.andes-key span:nth-child(3) i {
+  background: var(--gold);
+  border: 2px solid var(--ink);
+  width: 14px;
+  height: 14px;
+}
+.andes-key span:nth-child(4) i {
+  background: #45244f;
+  border-radius: 0;
+  width: 18px;
+  height: 3px;
+}
+.andes-controls {
+  padding: clamp(18px, 2.1vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  font-size: 15px;
+  min-width: 0;
+}
+.andes-controls .choice {
+  margin-top: 9px;
+}
+.andes-controls .choice button {
+  font-variant-numeric: tabular-nums;
+  padding: 8px 4px;
+}
+.andes-event {
+  background: #edf4eb;
+  border-radius: 13px;
+  padding: 12px 18px 18px;
+}
+.andes-event select {
+  width: 100%;
+  margin-top: 7px;
+  font-size: 15px;
+  min-width: 0;
+  background: white;
+  border: 1px solid #b2c9bc;
+  border-radius: 9px;
+  padding: 9px 8px;
+  color: var(--ink);
+}
+.andes-event .icon {
+  width: 35px;
+  height: 35px;
+}
+.andes-event .flex {
+  gap: 2px;
+}
+.andes-depth {
+  font: 600 clamp(30px, 3vw, 43px)/1.22 var(--serif);
+  margin: 14px 0 5px;
+  color: var(--deep);
+  font-variant-numeric: tabular-nums;
+}
+.andes-depth span {
+  font: 600 17px var(--sans);
+}
+.andes-event p + p {
+  margin-top: 1px;
+}
+.andes-event .textlink {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.andes-event .tags {
+  margin-top: 14px;
+  gap: 6px;
+}
+.andes-event .tag {
+  font-size: 13px;
+  padding: 7px 11px;
+}
+.andes-toggle {
+  margin: 16px 0;
+  cursor: pointer;
+  font-weight: 650;
+}
+.andes-toggle input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--green);
+  margin: 0;
+}
+.andes-controls table {
+  width: 100%;
+  font-size: 14px;
+  border-collapse: collapse;
+}
+.andes-controls td,
+.andes-controls th {
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  padding: 6px 2px;
+}
+.andes-controls th:first-child {
+  text-align: left;
+}
+.andes-controls th small {
+  display: block;
+  font-weight: 450;
+}
+.andes-controls [role='status'] {
+  margin-top: 10px;
+  color: #803516;
+}
+.andes-tools {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--line);
+  padding: 17px 24px;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+.andes-tools .textlink + .textlink {
+  margin-top: 0;
+}
+.andes-tools input {
+  min-width: 0;
+  max-width: 100%;
+  font-size: 14px;
+}
+.andes-task {
+  border-top: 1px solid var(--line);
+  margin-top: 23px;
+  padding-top: 21px;
+}
+.andes-task .minor {
+  margin: 5px 0 8px;
+}
+.andes-task a {
+  margin-top: 12px;
+}
+@media (max-width: 900px) {
+  .andes-board.panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .andes-board figure {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .andes-figure {
+    max-width: 640px;
+    margin: auto;
+  }
+}
+@media (max-width: 540px) {
+  .andes-board.panel {
+    margin-inline: -10px;
+  }
+  .andes-figure {
+    font-size: 19px;
+  }
+  .andes-titles {
+    font-size: 23px;
+  }
+  .andes-board figcaption,
+  .andes-tools {
+    padding: 14px 16px;
+  }
+  .andes-key {
+    font-size: 13px;
+  }
+  .andes-controls {
+    padding: 16px;
+  }
+  .andes-controls .between {
+    flex-wrap: wrap;
+  }
+  .andes-event {
+    padding-inline: 12px;
+  }
+  .andes-event .kicker {
+    font-size: 10px;
+  }
+}
+@media print {
+  .andes-board.panel {
+    display: block;
+    overflow: visible;
+  }
+  .andes-figure {
+    max-height: 72vh;
+  }
+  .andes-tools,
+  .andes-controls button {
+    display: none;
+  }
+}

@@ -1,3 +1,11 @@
+export const andes = {
+  id: 'andes',
+  title: 'Beneath the Andes',
+  question: 'How does earthquake depth change as you travel east from the Pacific coast?',
+  topics:
+    'USGS earthquakes subduction tectonic plates median Chile Atacama Bolivia Argentina depth hypocentre epicentre',
+} as const
+
 export const cases = [
   {
     id: 'seasons',
