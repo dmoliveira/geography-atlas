@@ -1,0 +1,24 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share a result someone else can check. Describe each map for readers who cannot see it. Use invented or public locations, credit your data and remove personal information.
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you discover?
+      description: A project question, a map or table and one conclusion.
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: How can someone repeat your work?
+      description: Link the lesson, list your inputs and include sources, units and assumptions.
+    validations:
+      required: true
+  - type: textarea
+    id: review
+    attributes:
+      label: What could change your conclusion?
+      description: Name a limitation or invite feedback on one choice.

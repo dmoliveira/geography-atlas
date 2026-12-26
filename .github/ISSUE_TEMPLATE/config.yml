@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a geography question
+    url: https://github.com/dmoliveira/geography-atlas/discussions/categories/q-a
+    about: Discuss a concept, compare methods or get help with an exercise.
+  - name: Share a finished project
+    url: https://github.com/dmoliveira/geography-atlas/discussions/categories/show-and-tell
+    about: Invite classmates and other learners to review your results.
