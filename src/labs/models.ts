@@ -224,24 +224,62 @@ export function neighbours(grid: number[], cols: number, cell: number) {
     }
   return result
 }
+function downstream(grid: number[], cols: number, cell: number) {
+  let next = cell,
+    steepest = 0
+  for (const { next: candidate, gradient } of neighbours(grid, cols, cell)) {
+    if (gradient > steepest) {
+      steepest = gradient
+      next = candidate
+    }
+  }
+  return next
+}
 export function flow(grid: number[], cols: number, start: number) {
   const result = [start]
   let cell = start
   while (true) {
-    let next = cell,
-      steepest = 0
-    for (const { next: candidate, gradient } of neighbours(grid, cols, cell)) {
-      if (gradient > steepest) {
-        steepest = gradient
-        next = candidate
-      }
-    }
+    const next = downstream(grid, cols, cell)
     if (next === cell) break
     result.push(next)
     cell = next
   }
   return result
 }
+// Reverse the D8 links once. Each query then visits only the selected
+// catchment. A sink contributes to itself without creating a self-loop.
+export function drainage(grid: number[], cols: number) {
+  const inflow = grid.map(() => [] as number[])
+  for (let i = 0; i < grid.length; i++) {
+    const next = downstream(grid, cols, i)
+    if (next !== i) inflow[next].push(i)
+  }
+  return function contributors(outlet: number) {
+    const upstream = new Set([outlet])
+    for (const i of upstream) for (const above of inflow[i]) upstream.add(above)
+    return upstream
+  }
+}
+
+// Test line of sight along a single row of equally spaced centres. Lifting
+// both endpoints equally shifts every clearance by that same amount.
+export function sightline(elevations: number[], lift: number) {
+  if (
+    elevations.length < 3 ||
+    !elevations.every(Number.isFinite) ||
+    !Number.isFinite(lift) ||
+    lift < 0
+  )
+    throw new RangeError('Expected at least three finite heights and a non-negative lift')
+  const last = elevations.length - 1
+  const points = elevations.map((ground, i) => {
+    const line = elevations[0] + lift + ((elevations[last] - elevations[0]) * i) / last
+    return { column: i + 1, ground, line, clearance: line - ground }
+  })
+  const limit = points.slice(1, -1).reduce((a, b) => (b.clearance < a.clearance ? b : a))
+  return { points, limit }
+}
+
 export const stations: XY[] = Array.from({ length: 126 }, (_, i) => [
   (127 * i + 53 * i * i + 21) % 601,
   (197 * i + 19 * i * i + 31) % 361,

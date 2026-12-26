@@ -81,6 +81,24 @@
   display: block;
   font: 550 16px var(--sans);
 }
+.terrain-catchment label {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.terrain-catchment input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: var(--green);
+}
+.terrain-catchment p {
+  padding: 8px 0 3px;
+  color: var(--deep);
+}
 @media (max-width: 530px) {
   .analysis-content .tag {
     padding-inline: 9px;

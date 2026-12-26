@@ -1,4 +1,5 @@
 import { useRef, useMemo } from 'react'
+import { RowProfile } from './RowProfile'
 import { useSetting } from './Settings'
 import { oneOf, range } from './parameters'
 import {
@@ -6,6 +7,7 @@ import {
   contourSegments,
   neighbours,
   flow,
+  drainage,
   heights as z,
   width as n,
   spacing,
@@ -15,6 +17,7 @@ import {
 import { Choice, Metric, Slider, Stats, Workbench, fmt } from './Controls'
 import { CSV } from '../components/Notebook'
 
+const upstream = drainage(z, n)
 const palette = [
   '#47785f',
   '#518e66',
@@ -154,6 +157,10 @@ export function Terrain() {
   )
   const [cell, setCell] = useSetting('cell', 10 * n + 12, range(0, n * n - 1))
   const drag = useRef<{ x: number; y: number; az: number; el: number; move: boolean } | null>(null)
+  const [catchment, setCatchment] = useSetting('upstream', 'off', oneOf(['on', 'off']))
+  const sources = useMemo(() => upstream(cell), [cell])
+  const row = Math.floor(cell / n) + 1
+  const moveRow = (next: number) => setCell((cell % n) + (next - 1) * n)
   const trace = flow(z, n, cell)
   const flat = view === 'Plan'
   const { points, faces } = useMemo(() => {
@@ -201,7 +208,7 @@ export function Terrain() {
     return { points: pts.map((pt) => pt.p as XY), faces: faces.sort((a, b) => a.depth - b.depth) }
   }, [az, el, flat, factor, light])
   const end = trace.at(-1)!
-  return (
+  const surface = (
     <Workbench
       caption={
         <>
@@ -210,6 +217,9 @@ export function Terrain() {
           {flat && interval !== 'Off' && <>Contours every {interval}, bold every 100 m. </>}
           Tap to move the white source. The blue overlay follows the steepest downhill neighbour
           until a sink or edge. Ties use row order.
+          {flat &&
+            catchment === 'on' &&
+            ' Gold cells flow into the selected point, including the point itself.'}
         </>
       }
       controls={
@@ -261,28 +271,49 @@ export function Terrain() {
             value={(cell % n) + 1}
             onChange={(i) => setCell(cell - (cell % n) + i - 1)}
           />
-          <Slider
-            title="Source row"
-            min={1}
-            max={n}
-            value={Math.floor(cell / n) + 1}
-            onChange={(j) => setCell((cell % n) + (j - 1) * n)}
-          />
+          <Slider title="Source row" min={1} max={n} value={row} onChange={moveRow} />
           <Stats>
             <Metric name="Source" value={z[cell] + ' m'} />
             <Metric name="Drop" value={z[cell] - z[end] + ' m'} />
             <Metric name="Steps" value={trace.length - 1} />
           </Stats>
+          {flat && (
+            <div className="terrain-catchment">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={catchment === 'on'}
+                  onChange={(e) => setCatchment(e.target.checked ? 'on' : 'off')}
+                />
+                Show contributing cells
+              </label>
+              {catchment === 'on' && (
+                <>
+                  <p aria-live="polite">
+                    <strong>
+                      {sources.size} {sources.size === 1 ? 'cell' : 'cells'} ·{' '}
+                      {fmt((sources.size * spacing ** 2) / 10000, 2)} ha
+                    </strong>
+                  </p>
+                  <small>
+                    Include the source. Count each sample as a full {spacing} m square. The grid
+                    stops at its edges, even if water could come from beyond them.
+                  </small>
+                </>
+              )}
+            </div>
+          )}
           <FirstStep cell={cell} next={trace[1]} />
           <CSV
             name="terrain"
             rows={[
-              ['row', 'column', 'height_m', 'flow_step_zero_based'],
+              ['row', 'column', 'height_m', 'flow_step_zero_based', 'contributes_to_source'],
               ...z.map((h, i) => [
                 Math.floor(i / n) + 1,
                 (i % n) + 1,
                 h,
                 trace.includes(i) ? trace.indexOf(i) : '',
+                Number(sources.has(i)),
               ]),
             ]}
           />
@@ -339,6 +370,25 @@ export function Terrain() {
             opacity=".25"
           />
         ))}
+        {flat && catchment === 'on' && (
+          <g
+            className="contributing-cells"
+            stroke="#663a0b"
+            strokeWidth="1.4"
+            fill="#ffd45f"
+            fillOpacity="0.9"
+          >
+            {[...sources].map((i) => (
+              <rect
+                key={i}
+                x={points[i][0] - 6.8}
+                y={points[i][1] - 6.8}
+                width="13.6"
+                height="13.6"
+              />
+            ))}
+          </g>
+        )}
         {flat && interval !== 'Off' && <Contours interval={parseInt(interval)} />}
         {[
           ['#103f57', 7],
@@ -390,5 +440,11 @@ export function Terrain() {
         </g>
       </svg>
     </Workbench>
+  )
+  return (
+    <>
+      {surface}
+      <RowProfile row={row} onRow={moveRow} />
+    </>
   )
 }
