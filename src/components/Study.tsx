@@ -39,6 +39,7 @@ import { blank, completion, decode, STORAGE_KEY, type RecordBook } from '../prog
 import { CopyLink, courseKeys, download, resume, Save, useJournal } from './Notebook'
 import { Bar, ButtonLink, Crumbs, Intro, Modal, PublicLink, Status } from './Shared'
 import { Quiz } from './Learning'
+import { Offline } from './Offline'
 
 type Item = { id: string; title: string; label: string; detail: string }
 const entries: Item[] = [
@@ -103,7 +104,7 @@ const entries: Item[] = [
     id: 'progress',
     title: 'My progress',
     label: 'Notebook',
-    detail: 'Notes export import backup review',
+    detail: 'Notes export import backup review offline download',
   },
   {
     id: 'review',
@@ -650,6 +651,7 @@ export function Progress() {
             </ButtonLink>
           </div>
           <Transfers />
+          <Offline />
           <ButtonLink kind="line" href="#/saved">
             Bookmarks ({book.saved.length})
           </ButtonLink>
