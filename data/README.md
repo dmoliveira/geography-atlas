@@ -1,5 +1,7 @@
 # Climate across cities
 
+Also in this folder · [Beneath the Andes](andes.md) examines 185 USGS earthquake records using a map, a depth section and a boundary experiment.
+
 This workbook follows the same 24 places through three investigations. Take one each year or work through all three with a partner. Record your prediction first. After each run, change one assumption and write down the new claim you can defend.
 
 The interactive versions cover [comparing seasons](https://dmoliveira.github.io/geography-atlas/#/case/seasons), [finding the wettest window](https://dmoliveira.github.io/geography-atlas/#/case/windows) and [modelling roof runoff](https://dmoliveira.github.io/geography-atlas/#/case/water). The code and the data here also work without the site.

@@ -26,6 +26,11 @@ try {
       await page.evaluate(() => document.fonts.ready)
       await plot.screenshot({ path: 'docs/images/' + name + '.jpg', type: 'jpeg', quality: 93 })
     }
+    await page.goto(server.resolvedUrls.local[0] + '#/case/andes?medians=1')
+    const chart = page.locator('.andes-board')
+    await chart.waitFor()
+    await page.evaluate(() => document.fonts.ready)
+    await chart.screenshot({ path: 'docs/images/andes.jpg', type: 'jpeg', quality: 92 })
   } finally {
     await browser.close()
   }

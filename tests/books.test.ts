@@ -1,6 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, globSync, readdirSync, readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { skillIds } from '../src/practice/skills'
 import { paths } from '../src/course/paths'
 import { trips } from '../src/course/trips'
 import { cases, andes } from '../src/cases/catalogue'
@@ -47,6 +49,39 @@ test('chapters have distinct titles, eight stable lesson numbers and complete an
   assert.equal(titles.size, 96)
   assert.equal(activities.size, 192)
 })
+test('chapter, workbook and guide links point to existing project files or course pages', () => {
+  const routes = new Set([
+    '',
+    'plan',
+    'glossary',
+    'practice',
+    'atlas',
+    'labs',
+    'trips',
+    'progress',
+    'saved',
+    'community',
+    'review',
+    ...paths.flatMap((p) => ['lab/', 'path/', 'project/'].map((prefix) => prefix + p.id)),
+    ...paths.flatMap((p) => parseBook(p.id, read(p.id + '.md')).map((l) => 'lesson/' + l.id)),
+    ...trips.map((trip) => 'trip/' + trip.id),
+    ...[...cases, andes].map((study) => 'case/' + study.id),
+    ...skillIds.map((id) => 'practice/' + id),
+  ])
+  const site = 'https://dmoliveira.github.io/geography-atlas/#/'
+  for (const file of globSync(['*.md', 'docs/**/*.md', 'data/*.md', 'examples/*.md'])) {
+    const markdown = readFileSync(file, 'utf8')
+    for (const [, href] of markdown.matchAll(/\]\(([^)\s]+)\)/g)) {
+      if (href.startsWith(site)) {
+        assert(routes.has(href.slice(site.length).split('?')[0]), file + ' links to ' + href)
+      } else if (!/^(?:\w+:|#)/.test(href)) {
+        const target = resolve(dirname(file), decodeURIComponent(href.split('#')[0]))
+        assert(existsSync(target), file + ' links to missing ' + href)
+      }
+    }
+  }
+})
+
 test('refuse malformed answers and unstable numbers', () => {
   const book = read('maps.md')
   for (const broken of [

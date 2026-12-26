@@ -27,6 +27,8 @@ TerraLab is a free geography course for beginners, computer science students and
 | If you want to… | Try this first | Then make something |
 | --- | --- | --- |
 | Learn to read a map | [Read the legend](https://dmoliveira.github.io/geography-atlas/#/lesson/maps-01), then [locate places on a globe](https://dmoliveira.github.io/geography-atlas/#/atlas) | [A campus map for a new student](https://dmoliveira.github.io/geography-atlas/#/project/maps) |
+| Learn the vocabulary | [Look up a term](https://dmoliveira.github.io/geography-atlas/#/glossary) and read its example | Practise five definitions from one path, then explain the one you found hardest |
+| Interpret real observations | [Follow an earthquake beneath the Andes](https://dmoliveira.github.io/geography-atlas/#/case/andes) | [A depth profile and boundary experiment](data/andes.md) |
 | Understand an algorithm | [Trace Dijkstra’s search](https://dmoliveira.github.io/geography-atlas/#/lab/routing) and close the northern crossing | [A comparison of delays and lost connections](https://dmoliveira.github.io/geography-atlas/#/project/routing) |
 | Explore an engineering problem | [Rotate the terrain](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) and follow water down a ridge | [A drainage model with an explicit rule for ties](https://dmoliveira.github.io/geography-atlas/#/project/terrain) |
 | Work with geographic data | [Inspect a spatial query](https://dmoliveira.github.io/geography-atlas/#/lab/databases) and count false positives | [A repeatable query and test suite](https://dmoliveira.github.io/geography-atlas/#/project/databases) |
@@ -42,7 +44,7 @@ The quickest open route takes 12 minutes along A → C → B → D → E → F. 
 
 ## 🎓 A course in 12 paths
 
-Each nine-week path has **eight lessons, one interactive lab and a project**. In weeks 1–8, work through one example, attempt the exercise, compare your reasoning and answer the quick check. Revisit the lab as your predictions change. Use week 9 to make and revise a project. Four paths a year give you 108 study weeks. You can jump to any topic at any time.
+Each nine-week path has **eight lessons, one interactive lab and a project**. In weeks 1–8, work through one example, attempt the exercise and test a prediction. Each of the **96 lessons** has its own investigation. The quick check explains the option you chose and lets you try again. Use week 9 to make and revise a project. Four paths a year give you 108 study weeks. You can jump to any topic at any time.
 
 | Year | Path | Interactive lab | Week 9 project |
 | --- | --- | --- | --- |
@@ -59,7 +61,26 @@ Each nine-week path has **eight lessons, one interactive lab and a project**. In
 | 3 · Advanced | [Spatial databases](https://dmoliveira.github.io/geography-atlas/#/path/databases) | [Spatial index explorer](https://dmoliveira.github.io/geography-atlas/#/lab/databases) | [Prove a spatial query](https://dmoliveira.github.io/geography-atlas/#/project/databases) |
 | 3 · Advanced | [Engineering decisions](https://dmoliveira.github.io/geography-atlas/#/path/design) | [Site selector](https://dmoliveira.github.io/geography-atlas/#/lab/design) | [The campus design review](https://dmoliveira.github.io/geography-atlas/#/project/design) |
 
-Prefer reading on GitHub? Open the [12 Markdown chapters](docs/course/). Each includes the worked examples, questions and fold-out solutions. Teaching a class? The [teaching guide](docs/teaching.md) includes a 50-minute lesson, a nine-week sequence and a project rubric.
+Prefer reading on GitHub? Browse the [12 chapters](docs/course/) and [96-term glossary](docs/glossary.md). The [teaching guide](docs/teaching.md) includes two lesson plans, a nine-week sequence and a project rubric. The [content review](docs/content-review.md) has one reproducible check for each path.
+
+## 🏔️ Beneath the Andes
+
+[Follow 185 earthquakes on a map and in a depth section](https://dmoliveira.github.io/geography-atlas/#/case/andes). Start with the largest event. Find a shallow exception far inland, then raise the minimum magnitude. How much of the apparent pattern survives?
+
+<details>
+<summary>See the linked map and depth section</summary>
+
+[![Map of earthquakes from the Pacific coast to the central Andes, with the same events plotted by depth and three strip medians](docs/images/andes.jpg)](https://dmoliveira.github.io/geography-atlas/#/case/andes?medians=1)
+
+</details>
+
+The [USGS workbook](data/andes.md) includes the 2015–2024 snapshot, the original query, an explanation of the uncertainty and JavaScript calculations. Move the west–centre boundary to [69.75° W](https://dmoliveira.github.io/geography-atlas/#/case/andes?medians=1&boundary=-69.75). Compare the four events that change groups.
+
+## 🔬 Three experiments to reproduce
+
+- [Test a canopy rule](https://dmoliveira.github.io/geography-atlas/#/lab/sensing?classifier=open). Compare precision and recall at two cutoffs. Find the sample with no usable signal.
+- [Inspect a catchment](https://dmoliveira.github.io/geography-atlas/#/lab/terrain?view=Plan&upstream=on&cell=829). Follow water back through the contributing cells, then [raise a line above a ridge](https://dmoliveira.github.io/geography-atlas/#/lab/terrain?profile=open&lift=233).
+- [Audit a spatial query](examples/spatial-search.sql). Run five searches in SQLite and check the matches against the [interactive index explorer](https://dmoliveira.github.io/geography-atlas/#/lab/databases).
 
 ## 🌦️ One dataset, three years
 
@@ -73,11 +94,11 @@ The [standalone JavaScript workbook](data/) includes the data, sources, assumpti
 
 ## 🔖 Make it your own
 
-- **Find a topic.** Press `/` or `Ctrl/⌘ K` to search. Use bookmarks to keep lessons, paths, experiments, projects, trips and studies together.
+- **Find a topic.** Press `/` or `Ctrl/⌘ K` to search. Choose **Glossary** inside a lesson to look up a word and return to your place. Use bookmarks to keep lessons, paths, experiments, projects, trips and studies together.
 - **Practise a calculation.** Choose from [24 skills](https://dmoliveira.github.io/geography-atlas/#/practice), request fresh values or share the same question with a classmate. Reveal the worked answer for help, or solve it to advance your practice record. Download the exact [JavaScript calculation](examples/) and try a different input in Node.js.
 - **Compare experiments.** Choose **Copy experiment link** below any lab to share its settings. Try [the same route with the north bridge closed](https://dmoliveira.github.io/geography-atlas/#/lab/routing?bridges=North+closed&from=A&to=F). Globe links include the two coordinates you selected. Private notes and progress are excluded.
 - **Keep a notebook.** Record predictions and save notes as Markdown. Export lab data as CSV to check in a spreadsheet or a program.
-- **Review over time.** A correct quick check completes the lesson. [My progress](https://dmoliveira.github.io/geography-atlas/#/progress) tracks labs and projects separately and schedules questions for later recall. Try a five-question mixed session between reviews.
+- **Review over time.** A correct quick check completes the lesson. Glossary practice has its own round score and leaves your study dates unchanged. [My progress](https://dmoliveira.github.io/geography-atlas/#/progress) tracks labs and projects separately and schedules questions for later recall. Try a five-question mixed session between reviews.
 - **Study offline.** Choose **Save offline** in [My progress](https://dmoliveira.github.io/geography-atlas/#/progress) in a regular browser window. The optional download is about 16 MB, including the atlas and films. Reopen the same site in that browser. Refresh the copy online for updates. Browser storage can be cleared or evicted, so keep a separate backup of your work. Discussions, external references and some voices need a connection.
 - **Take your work with you.** Progress is stored in this browser on this site. No account is needed. There is no automatic cloud sync. Download a private JSON backup before clearing site data or changing browsers. Importing a backup replaces the current record after confirmation.
 

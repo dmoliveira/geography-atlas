@@ -15,6 +15,27 @@ Use a single lab for an afternoon, pick one nine-week path for a short course, o
 
 With a projector, freeze the screen before each reveal. With paper, draw the network and use coins to mark settled nodes. With a keyboard, move through controls with Tab and adjust a selected range with the arrow keys. Every film includes a text transcript.
 
+## A regional investigation in 45 minutes
+
+Open [Beneath the Andes](https://dmoliveira.github.io/geography-atlas/#/case/andes) in pairs. One learner predicts a pattern while the other operates the controls. Switch roles when you change the sample. Use the [worksheet and data notes](../data/andes.md) to reproduce the results outside the app.
+
+| Minutes | Investigation | Evidence to keep |
+| --- | --- | --- |
+| 0–5 | Sketch the Pacific, the coast and the mountain belt from west to east. Draw a possible path for the descending oceanic plate. | An initial prediction with a direction and a depth axis |
+| 5–12 | Select the July 2024 earthquake in both plots. Ask which coordinate disappeared in the lower view. | Longitude still runs across the page. Depth replaces latitude. |
+| 12–20 | Select **Shallow east**. Explain why one exception matters even if the medians follow the original prediction. | A comparison of depths near 127 km and 8 km, and a claim narrow enough to allow both |
+| 20–30 | Turn on **Show median depths**. Move the cutoff from 5 to 6 to 7. Compare counts before comparing medians. | The western sample shrinks from 30 to 2 to 0. An empty group has no median. |
+| 30–40 | Reset. Move the west–centre boundary from 70° W to 69.75° W. Compare both exports by event ID. | Four assignments change. The western median rises by about 5.46 km. The eastern median stays fixed. |
+| 40–45 | Ask for one sentence about the pattern, one about a counterexample and one about a limitation. | A claim about the selected records, with no forecast of future risk |
+
+**For a first geography class**, use the event selector and the strip counts. Ask students to point to north, east and down before comparing numbers. **For computing students**, test records on each boundary and verify that every ID appears once. **For engineering students**, ask which additional observations and uncertainty estimates would be necessary before any site decision.
+
+## Vocabulary and paper activities
+
+Open **Glossary** within any lesson. The current term comes first, followed by the rest of the path. A search looks across the course. Press Escape to return to the lesson. For a warm-up, choose a path in the [full glossary](https://dmoliveira.github.io/geography-atlas/#/glossary) and start a round. Only the first response to each term contributes to the round score. Let a partner explain a correction in their own words.
+
+For a paper activity, open **Print lesson**. The print view includes the investigation, its online address and room to write a prediction if the notes are empty. Expand **Compare your approach** or **Check your observation** before printing a version with worked answers. Use a fresh browser profile for a handout. Existing field notes and quiz feedback can appear on a personal printout.
+
 ## A nine-week path
 
 | Week | Main activity | Evidence to keep |
