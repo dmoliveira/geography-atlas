@@ -35,7 +35,7 @@ function Header({ here }: { here: string }) {
     { percent } = completion(book, courseKeys)
   const [search, toggleSearch] = useState(false),
     [mobile, setMobile] = useState(false)
-  const [kind] = here.split('/')
+  const [kind] = here.split('?')[0].split('/')
   const active = ['path', 'lesson', 'project', 'plan'].includes(kind)
     ? ''
     : kind === 'lab'
@@ -243,7 +243,9 @@ function App() {
   useLayoutEffect(() => {
     const main = document.getElementById('main')!
     const name =
-      here === 'atlas' ? 'World atlas' : (main.querySelector('h1')?.textContent ?? 'Geography')
+      here.split('?')[0] === 'atlas'
+        ? 'World atlas'
+        : (main.querySelector('h1')?.textContent ?? 'Geography')
     document.title = here ? name + ' · TerraLab' : 'TerraLab · Interactive geography'
     if (here) main.focus({ preventScroll: true })
     const id = history.state?.visitId ?? ++visitId

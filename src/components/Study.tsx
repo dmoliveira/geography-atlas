@@ -33,6 +33,7 @@ import {
   type Lesson,
 } from '../course'
 import { trips } from '../course/trips'
+import { landmarks } from '../course/places'
 import { blank, completion, decode, STORAGE_KEY, type RecordBook } from '../progress'
 import { CopyLink, courseKeys, download, resume, Save, useJournal } from './Notebook'
 import { Bar, ButtonLink, Crumbs, Intro, Modal, PublicLink, Status } from './Shared'
@@ -151,19 +152,53 @@ function Links({
 }
 export function SearchDialog({ close }: { close: () => void }) {
   const [q, set] = useState('')
+  const [areas, setAreas] = useState<Item[]>([])
+  useEffect(() => {
+    let active = true
+    import('../labs/borders')
+      .then(({ sortedBorders }) => {
+        if (active)
+          setAreas(
+            sortedBorders.map((c) => ({
+              id: 'atlas?' + new URLSearchParams({ area: c.name }),
+              title: c.name,
+              label: 'Borders',
+              detail: 'country territory neighbours',
+            })),
+          )
+      })
+      .catch(() => {
+        /* Course search remains useful if the atlas has not loaded. */
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+  const places = landmarks.map(([, , title, label, detail]) => ({
+    id: 'atlas?' + new URLSearchParams({ place: title }),
+    title,
+    label: 'Atlas · ' + label,
+    detail,
+  }))
   const ref = useRef<HTMLInputElement>(null)
   useEffect(() => {
     ref.current?.focus()
   }, [])
   const terms = normal(q).split(' ').filter(Boolean)
   const matches = terms.length
-    ? entries
+    ? [...entries, ...places, ...areas]
         .map((item) => ({
           item,
           score: terms.reduce(
             (n, term) =>
               n +
-              (normal(item.title).includes(term) ? 3 : normal(item.label).includes(term) ? 2 : 0),
+              (normal(item.title) === normal(q)
+                ? 6
+                : normal(item.title).includes(term)
+                  ? 3
+                  : normal(item.label).includes(term)
+                    ? 2
+                    : 0),
             0,
           ),
         }))

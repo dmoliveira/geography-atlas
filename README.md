@@ -67,6 +67,8 @@ Prefer reading on GitHub? Open the [12 Markdown chapters](docs/course/). Each in
 
 ## 🎧 Learn by seeing and listening
 
+Find [Brazil’s neighbours](https://dmoliveira.github.io/geography-atlas/#/atlas?area=Brazil) among 177 generalised country and territory outlines. Use breadth-first search to count [the fewest border steps to Ecuador](https://dmoliveira.github.io/geography-atlas/#/atlas?area=Brazil&to=Ecuador). The atlas also includes a quiz on 44 places and regions.
+
 Explore three illustrated landscapes, rotate a 3D globe, switch projections, compare 2D layers and inspect a relief mesh. Four short [films with text transcripts](docs/media.md) use diagrams animated in JavaScript. Three recordings by H. Lentfer of the National Park Service bring the sounds of Glacier Bay into the course. The alpine film includes field sound. The introduction, delta and city films are silent. **Listen** reads lessons and transcripts using an English speech voice where the browser supports it.
 
 The [landscape artwork](docs/art-direction.md) depicts imagined places. The globe uses generalised Natural Earth boundaries. The models are designed for learning. Real navigation, surveying and design decisions require appropriate data and professional checks.

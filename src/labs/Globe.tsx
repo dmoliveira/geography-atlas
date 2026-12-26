@@ -11,16 +11,12 @@ import {
   geoPath,
   type GeoPermissibleObjects,
 } from 'd3-geo'
-import { feature } from 'topojson-client'
-import type { Topology, GeometryCollection } from 'topojson-specification'
-import data from 'world-atlas/countries-110m.json'
+import { countries } from './borders'
 import { Crosshair, RotateCcw } from 'lucide-react'
 import { arc, clamp, wrap, type XY } from './models'
 import { Choice, Metric, Slider, Stats, fmt, Workbench } from './Controls'
 import { CSV } from '../components/Notebook'
 import { useId } from 'react'
-const topo = data as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>
-const countries = feature(topo, topo.objects.countries).features
 const sea = { type: 'Sphere' } as const,
   grid = geoGraticule10()
 const projections = ['Globe', 'Equal Earth', 'Mercator'] as const
@@ -59,6 +55,7 @@ export function WorldMap({
   pick,
   markers,
   highlight,
+  accents = [],
   zoom = 1,
 }: {
   view: View
@@ -67,6 +64,7 @@ export function WorldMap({
   pick: (xy: XY) => void
   markers: XY[]
   highlight?: string
+  accents?: string[]
   zoom?: number
 }) {
   const id = useId().replaceAll(':', '')
@@ -177,14 +175,21 @@ export function WorldMap({
               key={i}
               d={d}
               stroke="#467960"
-              fill={name === highlight ? '#ffd06e' : '#aad49e'}
+              fill={name === highlight ? '#ffd06e' : accents.includes(name) ? '#ee9473' : '#aad49e'}
               strokeWidth={0.7}
             >
               <title>{name}</title>
             </path>
           ),
       )}
-      <path d={graticule ?? ''} fill="none" stroke="#f5fff6" opacity=".32" strokeWidth=".65" />
+      <path
+        pointerEvents="none"
+        d={graticule ?? ''}
+        fill="none"
+        stroke="#f5fff6"
+        opacity=".32"
+        strokeWidth=".65"
+      />
       <path
         d={equator ?? ''}
         fill="none"
@@ -193,7 +198,7 @@ export function WorldMap({
         strokeDasharray="5 5"
         opacity=".68"
       />
-      {round && <path d={ocean ?? ''} fill={'url(#' + id + 'shadow)'} />}
+      {round && <path pointerEvents="none" d={ocean ?? ''} fill={'url(#' + id + 'shadow)'} />}
       {markers.length === 2 && (
         <path
           d={path({ type: 'LineString', coordinates: markers }) ?? ''}
@@ -205,7 +210,13 @@ export function WorldMap({
       )}
       {markers.map((m, i) => {
         const p = projection(m)
-        if (!p || (round && geoDistance(center, m) > Math.PI / 2)) return null
+        if (
+          !p ||
+          p.some((n) => !Number.isFinite(n)) ||
+          (round && geoDistance(center, m) > Math.PI / 2) ||
+          (view === 'Mercator' && (p[1] < 15 || p[1] > 399))
+        )
+          return null
         return (
           <g transform={'translate(' + p.join(' ') + ')'} key={i}>
             <circle r="12" fill={i ? '#064e48' : '#ac472a'} stroke="#fff" strokeWidth={2} />

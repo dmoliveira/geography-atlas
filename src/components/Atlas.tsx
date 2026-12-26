@@ -3,6 +3,8 @@ import { ArrowRight, ChevronLeft, ChevronRight, LocateFixed } from 'lucide-react
 import { landmarks } from '../course/places'
 import { getLesson } from '../course'
 import { WorldMap } from '../labs/Globe'
+import { Borders } from './Borders'
+import { CopyLink } from './Notebook'
 import { arc, type XY } from '../labs/models'
 import { Choice } from '../labs/Controls'
 import { ButtonLink, Crumbs, Intro, PublicLink } from './Shared'
@@ -20,9 +22,18 @@ function question(last = -1) {
   return { n, choices }
 }
 export default function Atlas() {
-  const [quiz, setQuiz] = useState(false)
+  const params = new URLSearchParams(location.hash.split('?')[1])
+  const [mode, setMode] = useState<'Explore' | 'Borders' | 'Quiz'>(
+    params.has('area') ? 'Borders' : 'Explore',
+  )
+  const quiz = mode === 'Quiz'
   const [region, setRegion] = useState('All regions')
-  const [choice, choose] = useState(0),
+  const [choice, choose] = useState(() =>
+      Math.max(
+        0,
+        landmarks.findIndex((t) => t[2] === params.get('place')),
+      ),
+    ),
     [view, setView] = useState<'Equal Earth' | 'Globe'>('Equal Earth')
   const [q, setQuestion] = useState(() => question()),
     [guess, setGuess] = useState(-1)
@@ -54,168 +65,186 @@ export default function Atlas() {
         actions={
           <Choice
             label="Atlas mode"
-            options={['Explore', 'Quiz'] as const}
-            active={quiz ? 'Quiz' : 'Explore'}
+            options={['Explore', 'Borders', 'Quiz'] as const}
+            active={mode}
             onChange={(m) => {
-              setQuiz(m === 'Quiz')
+              setMode(m)
               const next = landmarks[m === 'Quiz' ? q.n : choice]
               turn([next[0], next[1]])
             }}
           />
         }
       >
-        Discover {landmarks.length} places and regions. Locate a landscape, read the clues and test
-        your sense of place.
+        {mode === 'Borders'
+          ? 'Select a country or territory, explore its neighbours and count the fewest steps between two areas.'
+          : 'Discover ' +
+            landmarks.length +
+            ' places and regions. Locate a landscape, read the clues and test your sense of place.'}
       </Intro>
-      <div className="workbench atlas">
-        <div className="visual">
-          <div className="atlas-tools">
-            <Choice
-              label="Projection"
-              options={['Equal Earth', 'Globe'] as const}
-              active={view}
-              onChange={(v) => {
-                setView(v)
-                turn(point)
-              }}
-            />
-            <button
-              className="textlink"
-              onClick={() => {
-                setView('Globe')
-                turn(point)
-              }}
-            >
-              <LocateFixed size={16} />
-              Centre on A
-            </button>
-          </div>
-          <div className="plot">
-            <WorldMap
-              view={view}
-              center={center}
-              turn={turn}
-              pick={(xy) => {
-                if (!quiz) {
-                  const closest = landmarks.reduce(
-                    (a, p, i) =>
-                      arc(xy, [p[0], p[1]]) < arc(xy, [landmarks[a][0], landmarks[a][1]]) ? i : a,
-                    0,
-                  )
-                  setRegion('All regions')
-                  select(closest)
-                }
-              }}
-              markers={[point]}
-            />
-          </div>
-          <div className="caption">
-            {Math.abs(point[1]).toFixed(2)}°{point[1] < 0 ? 'S' : 'N'} ·{' '}
-            {Math.abs(point[0]).toFixed(2)}°{point[0] < 0 ? 'W' : 'E'} ·{' '}
-            {quiz
-              ? 'Which place is marked A?'
-              : view === 'Globe'
-                ? 'Drag to rotate. Select a point to find the nearest atlas entry.'
-                : 'Select any point to find the nearest atlas entry.'}
-          </div>
-        </div>
-        <div className="knobs">
-          {quiz ? (
-            <>
-              <span className="kicker">
-                Score · {history.filter(Boolean).length} / {history.length}
-              </span>
-              <h2 className="minor">What is marked A?</h2>
-              <div className="options">
-                {q.choices.map((i) => (
-                  <button
-                    key={i}
-                    disabled={guess !== -1}
-                    className={
-                      guess !== -1 ? (i === q.n ? 'right' : i === guess ? 'wrong' : '') : ''
-                    }
-                    onClick={() => {
-                      setGuess(i)
-                      setHistory((h) => [...h, i === q.n])
-                    }}
-                  >
-                    {landmarks[i][2]}
-                  </button>
-                ))}
-              </div>
-              {guess !== -1 && (
-                <div aria-live="polite">
-                  <strong>
-                    {correct ? 'Correct! ' : 'The answer is '}
-                    {name}
-                  </strong>
-                  <p>{description}</p>
-                  <button
-                    className="btn primary"
-                    onClick={() => {
-                      const next = question(q.n)
-                      setQuestion(next)
-                      turn([landmarks[next.n][0], landmarks[next.n][1]])
-                      setGuess(-1)
-                    }}
-                  >
-                    Next place
-                    <ArrowRight size={17} />
-                  </button>
-                </div>
-              )}
-            </>
-          ) : (
-            <>
-              <label className="vlabel">
-                Region
-                <select
-                  value={region}
-                  onChange={(e) => {
-                    setRegion(e.target.value)
-                    select(
-                      e.target.value === 'All regions'
-                        ? 0
-                        : landmarks.findIndex((t) => t[3] === e.target.value),
+      {mode === 'Borders' ? (
+        <Borders params={params} />
+      ) : (
+        <div className="workbench atlas">
+          <div className="visual">
+            <div className="atlas-tools">
+              <Choice
+                label="Projection"
+                options={['Equal Earth', 'Globe'] as const}
+                active={view}
+                onChange={(v) => {
+                  setView(v)
+                  turn(point)
+                }}
+              />
+              <button
+                className="textlink"
+                onClick={() => {
+                  setView('Globe')
+                  turn(point)
+                }}
+              >
+                <LocateFixed size={16} />
+                Centre on A
+              </button>
+            </div>
+            <div className="plot">
+              <WorldMap
+                view={view}
+                center={center}
+                turn={turn}
+                pick={(xy) => {
+                  if (!quiz) {
+                    const closest = landmarks.reduce(
+                      (a, p, i) =>
+                        arc(xy, [p[0], p[1]]) < arc(xy, [landmarks[a][0], landmarks[a][1]]) ? i : a,
+                      0,
                     )
-                  }}
-                >
-                  {regions.map((r) => (
-                    <option key={r}>{r}</option>
+                    setRegion('All regions')
+                    select(closest)
+                  }
+                }}
+                markers={[point]}
+              />
+            </div>
+            <div className="caption">
+              {Math.abs(point[1]).toFixed(2)}°{point[1] < 0 ? 'S' : 'N'} ·{' '}
+              {Math.abs(point[0]).toFixed(2)}°{point[0] < 0 ? 'W' : 'E'} ·{' '}
+              {quiz
+                ? 'Which place is marked A?'
+                : view === 'Globe'
+                  ? 'Drag to rotate. Select a point to find the nearest atlas entry.'
+                  : 'Select any point to find the nearest atlas entry.'}
+            </div>
+          </div>
+          <div className="knobs">
+            {quiz ? (
+              <>
+                <span className="kicker">
+                  Score · {history.filter(Boolean).length} / {history.length}
+                </span>
+                <h2 className="minor">What is marked A?</h2>
+                <div className="options">
+                  {q.choices.map((i) => (
+                    <button
+                      key={i}
+                      disabled={guess !== -1}
+                      className={
+                        guess !== -1 ? (i === q.n ? 'right' : i === guess ? 'wrong' : '') : ''
+                      }
+                      onClick={() => {
+                        setGuess(i)
+                        setHistory((h) => [...h, i === q.n])
+                      }}
+                    >
+                      {landmarks[i][2]}
+                    </button>
                   ))}
-                </select>
-              </label>
-              <label className="vlabel">
-                Atlas entry
-                <select value={choice} onChange={(e) => select(Number(e.target.value))}>
-                  {filtered.map(({ item, i }) => (
-                    <option key={i} value={i}>
-                      {item[2]}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <div className="between">
-                <span className="kicker">{area}</span>
-                <div className="flex">
-                  <button className="icon" aria-label="Previous place" onClick={() => step(-1)}>
-                    <ChevronLeft size={18} />
-                  </button>
-                  <button className="icon" aria-label="Next place" onClick={() => step(1)}>
-                    <ChevronRight size={18} />
-                  </button>
                 </div>
-              </div>
-              <h2 className="minor">{name}</h2>
-              <p>{description}</p>
-              <a href={'#/lesson/' + lesson} className="textlink">
-                {getLesson(lesson)?.title}
-                <ArrowRight size={16} />
-              </a>
-            </>
-          )}
+                {guess !== -1 && (
+                  <div aria-live="polite">
+                    <strong>
+                      {correct ? 'Correct! ' : 'The answer is '}
+                      {name}
+                    </strong>
+                    <p>{description}</p>
+                    <button
+                      className="btn primary"
+                      onClick={() => {
+                        const next = question(q.n)
+                        setQuestion(next)
+                        turn([landmarks[next.n][0], landmarks[next.n][1]])
+                        setGuess(-1)
+                      }}
+                    >
+                      Next place
+                      <ArrowRight size={17} />
+                    </button>
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                <label className="vlabel">
+                  Region
+                  <select
+                    value={region}
+                    onChange={(e) => {
+                      setRegion(e.target.value)
+                      select(
+                        e.target.value === 'All regions'
+                          ? 0
+                          : landmarks.findIndex((t) => t[3] === e.target.value),
+                      )
+                    }}
+                  >
+                    {regions.map((r) => (
+                      <option key={r}>{r}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="vlabel">
+                  Atlas entry
+                  <select value={choice} onChange={(e) => select(Number(e.target.value))}>
+                    {filtered.map(({ item, i }) => (
+                      <option key={i} value={i}>
+                        {item[2]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <div className="between">
+                  <span className="kicker">{area}</span>
+                  <div className="flex">
+                    <button className="icon" aria-label="Previous place" onClick={() => step(-1)}>
+                      <ChevronLeft size={18} />
+                    </button>
+                    <button className="icon" aria-label="Next place" onClick={() => step(1)}>
+                      <ChevronRight size={18} />
+                    </button>
+                  </div>
+                </div>
+                <h2 className="minor">{name}</h2>
+                <p>{description}</p>
+                <a href={'#/lesson/' + lesson} className="textlink">
+                  {getLesson(lesson)?.title}
+                  <ArrowRight size={16} />
+                </a>
+                <div className="setup-link" key={name}>
+                  <CopyLink
+                    label="Copy place link"
+                    link={
+                      location.origin +
+                      location.pathname +
+                      '#/atlas?' +
+                      new URLSearchParams({ place: name }).toString()
+                    }
+                  />
+                </div>
+              </>
+            )}
+          </div>
         </div>
-      </div>
+      )}
       <div className="bottom-nav between">
         <p className="fine">
           Approximate reference points and generalised boundaries from{' '}

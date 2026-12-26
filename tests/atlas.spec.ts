@@ -26,6 +26,7 @@ test('all 96 lesson routes open with their own exercise, correct answer and no b
     'progress',
     'labs',
     'atlas',
+    'atlas?area=Brazil',
     'community',
     'trips',
     ...trips.map((t) => 'trip/' + t.id),
@@ -152,6 +153,35 @@ test('world atlas filters regions, rotates and quizzes without revealing the nam
   await expect(page.locator('.knobs')).toContainText(/Score · [01] \/ 1/)
 })
 
+test('search reaches mapped places and the atlas counts borders, including disconnected areas', async ({
+  page,
+}) => {
+  await page.goto('./')
+  await button(page, 'Search').click()
+  const input = page.getByRole('searchbox')
+  await input.fill('Brazil')
+  await page.getByRole('dialog').getByRole('link', { name: 'Borders Brazil' }).click()
+  const start = page.getByRole('combobox', { name: 'Starting area' })
+  await expect(start).toHaveValue('Brazil')
+  await expect(start.locator('option')).toHaveCount(177)
+  await expect(page.locator('.neighbours button')).toHaveCount(10)
+  await expect(button(page, 'France')).toBeVisible()
+  const destination = page.getByRole('combobox', { name: 'Find the fewest border steps to' })
+  await destination.selectOption('Ecuador')
+  await expect(page.locator('.knobs')).toContainText('2 border steps')
+  await destination.selectOption('Japan')
+  await expect(page.locator('.knobs')).toContainText('No shared-border chain')
+  await button(page, 'Show all neighbours').click()
+  await button(page, 'Peru').click()
+  await expect(start).toHaveValue('Peru')
+  await button(page, 'Centre on area').click()
+  await expect(page.getByRole('slider', { name: 'Globe zoom' })).toBeVisible()
+  await button(page, 'Search').click()
+  await input.fill('Amazon Basin')
+  await input.press('Enter')
+  await expect(page.locator('.knobs h2')).toHaveText('Amazon Basin')
+})
+
 test('the films, transcripts, timed text and all recordings are playable', async ({ page }) => {
   test.setTimeout(80000)
   for (const id of ['intro', ...trips.map((t) => t.id)] as FilmId[]) {
@@ -232,7 +262,7 @@ test('representative routes meet automated WCAG checks and fit a narrow display'
   for (const url of routes) {
     await page.goto('./#/' + url)
     await page
-      .locator(url.startsWith('lab/') ? '.plot' : url === 'atlas' ? '.world' : 'h1')
+      .locator(url.startsWith('lab/') ? '.plot' : url.startsWith('atlas') ? '.world' : 'h1')
       .waitFor()
     await page.evaluate(() => document.fonts.ready)
     const result = await new AxeBuilder({ page })

@@ -1,0 +1,47 @@
+.border-tool .stats strong {
+  font-size: clamp(15px, 1.25vw, 19px);
+  white-space: normal;
+}
+.border-tool .knobs h2 {
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+.border-tool .knobs p {
+  margin-bottom: 12px;
+}
+.border-tool .setup-link {
+  margin-top: 0;
+}
+.neighbours {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.neighbours .tag {
+  min-height: 33px;
+  font-size: 13px;
+  padding: 7px 11px;
+  white-space: normal;
+  text-align: left;
+}
+.neighbours .tag:hover {
+  background: #f8ebe0;
+  border-color: #ae795d;
+}
+.border-info .actions {
+  gap: 15px 26px;
+}
+.border-tool .stats {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 8px;
+}
+.border-tool select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+@media (max-width: 380px) {
+  .border-tool .stats {
+    grid-template-columns: 1fr;
+  }
+}
