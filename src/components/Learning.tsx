@@ -89,6 +89,13 @@ function Contents({ path: p, selected }: { path: Path; selected?: string }) {
         Calculation practice
         <ArrowRight size={16} />
       </a>
+      {p.id === 'climate' && (
+        <a href="#/case/seasons" className="side-link">
+          <FlaskConical size={18} />
+          Compare city climates
+          <ArrowRight size={16} />
+        </a>
+      )}
       <a href={'#/project/' + p.id} className="side-link">
         <Flag size={18} />
         Week 9 project
@@ -394,7 +401,8 @@ export function Labs() {
     <div className="wrap sub-page">
       <Crumbs links={[['Labs', '']]} />
       <Intro title="Interactive labs" kicker="The geography toolkit">
-        Change one variable, watch what moves and download the numbers for your own analysis.
+        Change one variable, watch what moves and download the numbers for your own analysis. Try a{' '}
+        <a href="#/case/seasons">climate study across 24 cities</a> using NASA data.
       </Intro>
       <div className="grid-cards">
         {paths.map((p) => (
@@ -424,7 +432,7 @@ export function Labs() {
     </div>
   )
 }
-function Complete({
+export function Complete({
   id,
   label,
   disabled = false,

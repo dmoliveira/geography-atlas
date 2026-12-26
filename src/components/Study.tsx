@@ -40,9 +40,16 @@ import { CopyLink, courseKeys, download, resume, Save, useJournal } from './Note
 import { Bar, ButtonLink, Crumbs, Intro, Modal, PublicLink, Status } from './Shared'
 import { Quiz } from './Learning'
 import { Offline } from './Offline'
+import { cases } from '../cases/catalogue'
 
 type Item = { id: string; title: string; label: string; detail: string }
 const entries: Item[] = [
+  ...cases.map((c) => ({
+    id: 'case/' + c.id,
+    title: c.title,
+    label: 'Climate study · Year ' + c.year,
+    detail: c.question + ' ' + c.topics,
+  })),
   ...paths.map((p) => ({
     id: 'path/' + p.id,
     title: p.title,
@@ -267,9 +274,11 @@ export function Saved() {
   const { book } = useJournal()
   const saved = itemsFor([...book.saved].reverse())
   const [filter, set] = useState('All')
-  const opts = ['All', 'Paths', 'Lessons', 'Labs', 'Projects', 'Trips']
+  const opts = ['All', 'Paths', 'Lessons', 'Labs', 'Projects', 'Trips', 'Studies']
   const visible = saved.filter(
-    (item) => filter === 'All' || item.id.startsWith(filter.slice(0, -1).toLowerCase() + '/'),
+    (item) =>
+      filter === 'All' ||
+      item.id.startsWith((filter === 'Studies' ? 'case' : filter.slice(0, -1).toLowerCase()) + '/'),
   )
   return (
     <div className="wrap sub-page narrow">
@@ -281,7 +290,7 @@ export function Saved() {
         <div className="empty panel">
           <Bookmark />
           <h2>Start your collection</h2>
-          <p>Use the bookmark button on any path, lesson, lab, project or field trip.</p>
+          <p>Use the bookmark button on a path, lesson, lab, project, field trip or study.</p>
           <ButtonLink href="#/">Explore paths</ButtonLink>
         </div>
       ) : (
@@ -571,6 +580,9 @@ export function Progress() {
               <strong>{percent}%</strong>
             </div>
             <Bar value={percent} />
+            <a className="textlink" href="#/plan">
+              View the three-year plan <ArrowRight size={16} />
+            </a>
             <div className="progress-links">
               {paths.map((p) => {
                 const key = 'lesson/' + p.id + '-'
@@ -650,6 +662,20 @@ export function Progress() {
               Practise calculations
             </ButtonLink>
           </div>
+          <div className="panel">
+            <span className="kicker">Climate across cities</span>
+            <h2 className="minor">
+              {cases.filter((c) => book.done.includes('case/' + c.id)).length} of 3 studies complete
+            </h2>
+            <p>Return to the same 24 places each year with a new question.</p>
+            <ButtonLink
+              href={
+                '#/case/' + (cases.find((c) => !book.done.includes('case/' + c.id)) ?? cases[0]).id
+              }
+            >
+              Open climate study
+            </ButtonLink>
+          </div>
           <Transfers />
           <Offline />
           <ButtonLink kind="line" href="#/saved">
@@ -703,6 +729,11 @@ export function Plan() {
                     />
                   </a>
                 ))}
+              <a href={'#/case/' + cases[i].id}>
+                <small>Year-end study · NASA data</small>
+                <b>{cases[i].title}</b>
+                <Status done={book.done.includes('case/' + cases[i].id)} n="★" />
+              </a>
             </div>
           </section>
         ))}
@@ -718,7 +749,8 @@ export function Plan() {
           <p>
             <b>Session two · 30–60 minutes.</b> Change one lab setting. Export a run, sketch a graph
             or explain the result to a peer. Revisit questions in your review queue. Work on the
-            term project for an extra session if needed.
+            term project for an extra session if needed. The optional climate study can extend the
+            final project each year.
           </p>
           <p>
             At the end of each year, compare your four project briefs. Keep one unchanged as

@@ -174,7 +174,13 @@ export function Home() {
       {watch && <FilmModal onClose={() => setWatch(false)} />}
       <div className="wrap catalogue" id="paths">
         <header className="catalogue-head">
-          <h2>Learning paths</h2>
+          <div className="catalogue-title">
+            <h2>Learning paths</h2>
+            <a className="textlink" href="#/plan">
+              Study plan
+              <ArrowRight size={15} />
+            </a>
+          </div>
           <div className="layout-actions">
             <div className="filters" role="group" aria-label="Filter by level">
               {['All paths', ...levels].map((f) => (

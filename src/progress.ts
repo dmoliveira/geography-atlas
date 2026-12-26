@@ -25,7 +25,7 @@ export const blank = (): RecordBook => ({
 })
 const isMap = (obj: unknown): obj is Record<string, unknown> =>
   typeof obj === 'object' && !!obj && !Array.isArray(obj)
-const entry = /^(lesson\/[a-z]+-\d\d|(lab|path|project|trip)\/[a-z-]+)$/
+const entry = /^(lesson\/[a-z]+-\d\d|(lab|path|project|trip|case)\/[a-z-]+)$/
 export const validKey = (key: unknown): key is string =>
   typeof key === 'string' && key.length <= 80 && entry.test(key)
 function invalid(): never {

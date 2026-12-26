@@ -54,6 +54,7 @@ export function WorldMap({
   turn,
   pick,
   markers,
+  samples = [],
   highlight,
   accents = [],
   zoom = 1,
@@ -63,6 +64,7 @@ export function WorldMap({
   turn: (xy: XY) => void
   pick: (xy: XY) => void
   markers: XY[]
+  samples?: XY[]
   highlight?: string
   accents?: string[]
   zoom?: number
@@ -208,6 +210,21 @@ export function WorldMap({
           strokeLinecap="round"
         />
       )}
+      {samples.map((m, i) => {
+        const point = projection(m)
+        if (!point || (round && geoDistance(center, m) > Math.PI / 2)) return null
+        return (
+          <circle
+            key={i}
+            cx={point[0]}
+            cy={point[1]}
+            r={5.5}
+            fill="#fff9dd"
+            stroke="#16362c"
+            strokeWidth={2}
+          />
+        )
+      })}
       {markers.map((m, i) => {
         const p = projection(m)
         if (

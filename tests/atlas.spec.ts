@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { paths } from '../src/course/paths'
+import { cases } from '../src/cases/catalogue'
 import { skillIds } from '../src/practice/skills'
 import { parseBook } from '../src/course/parse'
 import { duration, type FilmId } from '../src/course/films'
@@ -29,6 +30,7 @@ test('all 96 lesson routes open with their own exercise, correct answer and no b
     'atlas',
     'practice',
     ...skillIds.map((id) => 'practice/' + id),
+    ...cases.map((c) => 'case/' + c.id),
     'community',
     'trips',
     ...trips.map((t) => 'trip/' + t.id),
@@ -256,6 +258,9 @@ test('representative routes meet automated WCAG checks and fit a narrow display'
     'atlas',
     'atlas?area=Brazil',
     'practice',
+    'case/seasons',
+    'case/windows',
+    'case/water',
     'community',
     'saved',
     'progress',

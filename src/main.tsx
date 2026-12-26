@@ -18,6 +18,8 @@ import { LabPage, Labs, LessonPage, PathPage, ProjectPage } from './components/L
 import { Community, Plan, Progress, Review, Saved, SearchDialog } from './components/Study'
 import { FieldTrip, Trips } from './components/Media'
 import { skillFor, skillIds } from './practice/skills'
+import { findCase } from './cases/catalogue'
+const ClimateStudy = lazy(() => import('./cases/ClimateStudy'))
 const Practice = lazy(() => import('./practice/Practice'))
 const Atlas = lazy(() => import('./components/Atlas'))
 const menu = [
@@ -41,7 +43,7 @@ function Header({ here }: { here: string }) {
   const [kind] = here.split('?')[0].split('/')
   const active = ['path', 'lesson', 'project', 'plan'].includes(kind)
     ? ''
-    : kind === 'lab'
+    : kind === 'lab' || kind === 'case'
       ? 'labs'
       : kind === 'trip'
         ? 'trips'
@@ -190,7 +192,7 @@ function RouteView({ here }: { here: string }) {
     trip = tripFor(id)
   if (
     extra === undefined &&
-    (!id || ['path', 'lab', 'trip', 'lesson', 'project', 'practice'].includes(type))
+    (!id || ['path', 'lab', 'trip', 'lesson', 'project', 'practice', 'case'].includes(type))
   )
     switch (type) {
       case '':
@@ -200,6 +202,11 @@ function RouteView({ here }: { here: string }) {
       case 'practice': {
         const skill = id ? skillFor(id) : skillIds[0]
         if (skill) return <Practice id={skill} />
+        break
+      }
+      case 'case': {
+        const investigation = findCase(id)
+        if (investigation) return <ClimateStudy study={investigation} />
         break
       }
       case 'atlas':
@@ -258,7 +265,9 @@ function App() {
         ? 'World atlas'
         : here.startsWith('practice')
           ? 'Calculation practice'
-          : (main.querySelector('h1')?.textContent ?? 'Geography')
+          : here.startsWith('case/')
+            ? (findCase(here.split('?')[0].slice(5))?.title ?? 'Climate study')
+            : (main.querySelector('h1')?.textContent ?? 'Geography')
     document.title = here ? name + ' · TerraLab' : 'TerraLab · Interactive geography'
     if (here) main.focus({ preventScroll: true })
     const id = history.state?.visitId ?? ++visitId
