@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "tsx --test tests/*.test.ts",
     "test:browser": "playwright test",
-    "check": "npm test && npm run build"
+    "check": "node scripts/credits.mjs --check && npm test && npm run build",
+    "verify": "npm run check && npm run test:browser -- --project=chromium"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "6.0.0",

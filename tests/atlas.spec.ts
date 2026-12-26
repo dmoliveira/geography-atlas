@@ -1,0 +1,253 @@
+import { test, expect, type Page } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+import { paths } from '../src/course/paths'
+import { parseBook } from '../src/course/parse'
+import { duration, type FilmId } from '../src/course/films'
+import { trips } from '../src/course/trips'
+import { landmarks } from '../src/course/places'
+import AxeBuilder from '@axe-core/playwright'
+
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+const checkHeading = (page: Page, name: string) =>
+  expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
+
+test('all 96 lesson routes open with their own exercise, correct answer and no broken internal destinations', async ({
+  page,
+}) => {
+  test.setTimeout(150000)
+  const failures: string[] = []
+  page.on('pageerror', (e) => failures.push(e.message))
+  const found = new Set<string>()
+  const valid = new Set([
+    '',
+    'plan',
+    'saved',
+    'review',
+    'progress',
+    'labs',
+    'atlas',
+    'community',
+    'trips',
+    ...trips.map((t) => 'trip/' + t.id),
+  ])
+  for (const p of paths) {
+    for (const type of ['lab', 'path', 'project']) valid.add(type + '/' + p.id)
+    const lessons = parseBook(p.id, await readFile('docs/course/' + p.id + '.md', 'utf8'))
+    for (const l of lessons) {
+      valid.add('lesson/' + l.id)
+      await page.goto('./#/lesson/' + l.id)
+      await checkHeading(page, l.title)
+      const detail = await page.evaluate(() => ({
+        question: document.querySelector('.quiz h2')?.textContent,
+        exercise: document.querySelector('.task p')?.textContent,
+        links: [...document.querySelectorAll<HTMLAnchorElement>('a[href^="#/"]')].map((a) =>
+          a.hash.slice(2),
+        ),
+      }))
+      expect(detail.question).toBe(l.question)
+      expect(detail.exercise).toBe(l.task)
+      detail.links.forEach((k) => found.add(k))
+      await page.locator('.options button').nth(l.answer).click()
+      await expect(page.locator('.feedback.yes')).toContainText(l.reasoning)
+    }
+  }
+  await page.goto('./#/progress')
+  await expect(page.locator('.record-grid')).toContainText('96/96')
+  expect([...found].filter((k) => !valid.has(k))).toEqual([])
+  expect(failures).toEqual([])
+})
+
+test('each lab changes its model, exports the data and resets', async ({ page }) => {
+  test.setTimeout(100000)
+  for (const p of paths) {
+    await page.goto('./#/lab/' + p.id)
+    await checkHeading(page, p.lab)
+    const plot = page.locator('.plot')
+    await expect(plot).toBeVisible()
+    const lab = page.locator('.workbench')
+    const values = page.locator('.stats')
+    await expect(values).toBeVisible()
+    const initial = await values.innerText()
+    const before = await lab.innerText()
+    if (p.id === 'patterns') await button(page, 'Constant').click()
+    else if (p.id === 'routing')
+      await page.getByLabel('River crossings').selectOption('North closed')
+    else {
+      const slider = page.getByRole('slider').first()
+      const left = await slider.getAttribute('min')
+      await slider.press((await slider.inputValue()) === left ? 'End' : 'Home')
+    }
+    await expect.poll(() => lab.innerText(), { message: p.id }).not.toEqual(before)
+    await expect(values).not.toContainText('NaN')
+    const d = page.waitForEvent('download')
+    await button(page, 'Download CSV').click()
+    const csv = await readFile(await (await d).path(), 'utf8')
+    expect(csv).not.toMatch(/NaN|Infinity|undefined/)
+    expect(csv.split(/\r?\n/).filter(Boolean).length).toBeGreaterThan(1)
+    await button(page, 'Reset lab').click()
+    await expect.poll(() => values.innerText()).toEqual(initial)
+    await button(page, 'Mark lab complete').click()
+    await expect(button(page, 'Lab complete · Undo')).toBeVisible()
+  }
+  await page.goto('./#/progress')
+  await expect(page.locator('.record-grid')).toContainText('12/12Labs')
+})
+
+test('change the viewpoint, measure a crossing, trace a route and close bridges', async ({
+  page,
+}) => {
+  await page.goto('./#/lab/maps')
+  const world = page.locator('.world')
+  await expect(world).toBeVisible()
+  const d = () =>
+    world.locator('path').evaluateAll((elements) =>
+      elements
+        .map((e) => e.getAttribute('d'))
+        .join('')
+        .slice(0, 25000),
+    )
+  const first = await d()
+  const box = (await world.boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width * 0.75, box.y + box.height * 0.42, { steps: 5 })
+  await page.mouse.up()
+  await expect.poll(d).not.toEqual(first)
+  await page.getByLabel('Jump to a place').selectOption('Quito')
+  await expect(page.locator('.stats')).toContainText('Ecuador')
+  const km = await page.locator('.stats strong').first().textContent()
+  for (const name of ['Mercator', 'Equal Earth']) {
+    await button(page, name).click()
+    await expect(world).toHaveAttribute('aria-label', new RegExp(name))
+    await expect(page.locator('.stats strong').first()).toHaveText(km!)
+  }
+  await page.goto('./#/lab/routing')
+  await expect(page.locator('.stats')).toContainText('12 min')
+  await button(page, 'Trace search').click()
+  await button(page, 'Next step').click()
+  await expect(page.locator('.caption')).toContainText('Settled · A')
+  await page.getByLabel('River crossings').selectOption('North closed')
+  await expect(page.locator('.stats')).toContainText('13 min')
+  await page.getByLabel('River crossings').selectOption('Both closed')
+  await expect(page.locator('.stats')).toContainText('No route')
+})
+
+test('world atlas filters regions, rotates and quizzes without revealing the name', async ({
+  page,
+}) => {
+  await page.goto('./#/atlas')
+  await expect(page.getByLabel('Atlas entry').locator('option')).toHaveCount(landmarks.length)
+  await page.getByRole('combobox', { name: 'Region' }).selectOption('South America')
+  await button(page, 'Next place').click()
+  await expect(page.locator('.knobs h2')).toHaveText('Andes')
+  await button(page, 'Centre on A').click()
+  await expect(page.locator('.world')).toHaveAttribute('aria-label', /Globe/)
+  await button(page, 'Quiz').click()
+  const answers = page.locator('.options button')
+  await expect(answers).toHaveCount(4)
+  await answers.first().click()
+  await expect(page.locator('.options .right')).toHaveCount(1)
+  await button(page, 'Next place').click()
+  await expect(page.locator('.options .right')).toHaveCount(0)
+  await expect(page.locator('.knobs')).toContainText(/Score · [01] \/ 1/)
+})
+
+test('the films, transcripts, timed text and all recordings are playable', async ({ page }) => {
+  test.setTimeout(80000)
+  for (const id of ['intro', ...trips.map((t) => t.id)] as FilmId[]) {
+    await page.goto(id === 'intro' ? './#/trips' : './#/trip/' + id)
+    const video = page.locator('video')
+    await expect(video.locator('source').first()).toHaveAttribute('src', './media/' + id + '.mp4')
+    await expect(video.locator('source').last()).toHaveAttribute('src', './media/' + id + '.webm')
+    await expect(page.locator('.transcript summary')).toBeVisible()
+    await page.locator('.transcript summary').click()
+    await expect(page.locator('.transcript p').first()).toBeVisible()
+    const sizes = await page.locator('video,audio').evaluateAll(async (list) => {
+      return Promise.all(
+        list.map(async (element) => {
+          const media = element as HTMLMediaElement
+          media.muted = true
+          if (media instanceof HTMLVideoElement) media.textTracks[0].mode = 'hidden'
+          await media.play()
+          media.pause()
+          return [media.duration, media instanceof HTMLVideoElement ? media.videoWidth : 0]
+        }),
+      )
+    })
+    const movie = sizes.find(([, width]) => width > 0)
+    expect(movie?.[0]).toBeCloseTo(duration(id), 0)
+    expect(movie?.[1]).toBe(1280)
+    if (id === 'intro') {
+      expect(sizes).toHaveLength(4)
+      const audio = sizes.filter(([, width]) => width === 0)
+      expect(audio).toHaveLength(3)
+      for (const [i, [length]] of audio.entries()) expect(length).toBeCloseTo([33, 33, 16][i], 0)
+    }
+    await expect
+      .poll(() => video.evaluate((node: HTMLVideoElement) => node.textTracks[0].cues?.length ?? 0))
+      .toBeGreaterThan(0)
+  }
+})
+
+test('the open-format film alternatives decode in Chromium', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Dedicated WebM fallback check.')
+  await page.goto('./#/trips')
+  await page.locator('video').waitFor()
+  for (const id of ['intro', ...trips.map((t) => t.id)] as FilmId[]) {
+    const info = await page.evaluate(async (id) => {
+      const video = document.createElement('video')
+      video.muted = true
+      video.src = './media/' + id + '.webm'
+      await video.play()
+      video.pause()
+      return [video.duration, video.videoWidth]
+    }, id)
+    expect(info[0]).toBeCloseTo(duration(id), 0)
+    expect(info[1]).toBe(1280)
+  }
+})
+
+test('representative routes meet automated WCAG checks and fit a narrow display', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'Run the automated accessibility scan once.')
+  test.setTimeout(130000)
+  const routes = [
+    '',
+    'path/maps',
+    'lesson/maps-01',
+    'project/maps',
+    'labs',
+    'trips',
+    'trip/alpine',
+    'atlas',
+    'community',
+    'saved',
+    'progress',
+    'plan',
+    'review',
+    ...paths.map((p) => 'lab/' + p.id),
+  ]
+  for (const url of routes) {
+    await page.goto('./#/' + url)
+    await page
+      .locator(url.startsWith('lab/') ? '.plot' : url === 'atlas' ? '.world' : 'h1')
+      .waitFor()
+    await page.evaluate(() => document.fonts.ready)
+    const result = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze()
+    expect
+      .soft(
+        result.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+        url,
+      )
+      .toEqual([])
+    await page.setViewportSize({ width: 320, height: 796 })
+    expect
+      .soft(await page.evaluate(() => document.documentElement.scrollWidth), url)
+      .toBeLessThanOrEqual(320)
+    await page.setViewportSize({ width: 1360, height: 920 })
+  }
+})
