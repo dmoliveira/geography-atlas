@@ -1,3 +1,5 @@
+import { CanopyRule } from './CanopyRule'
+import { samples } from './classification'
 import { useSetting } from './Settings'
 import { oneOf, range } from './parameters'
 import { daylight, districts, sediment, ndvi } from './models'
@@ -331,123 +333,121 @@ export function Population() {
     </Workbench>
   )
 }
-const presets: Record<string, [number, number]> = {
-  Canopy: [60, 20],
-  Soil: [20, 20],
-  Water: [3, 9],
-  'Half canopy': [40, 20],
-}
+const presets = samples.slice(0, 4)
 export function Spectrum() {
   const [nir, setNir] = useSetting('nir', 60, range(0, 100)),
     [red, setRed] = useSetting('red', 20, range(0, 100))
   const index = ndvi(nir, red)
   return (
-    <Workbench
-      caption="Simulated surface reflectance. Near infrared is outside human vision and is drawn in purple. The index scale is illustrative, not a universal land-cover key."
-      controls={
-        <>
-          <div className="tags">
-            {Object.entries(presets).map(([key, [n, r]]) => (
-              <button
-                className="tag"
-                key={key}
-                aria-pressed={n === nir && r === red}
-                onClick={() => {
-                  setNir(n)
-                  setRed(r)
-                }}
-              >
-                {key}
-              </button>
-            ))}
-          </div>
-          <Slider title="Near infrared" value={nir} onChange={setNir} unit="%" />
-          <Slider title="Red" value={red} onChange={setRed} unit="%" />
-          <Stats>
-            <Metric name="NDVI" value={index === null ? 'Undefined' : fmt(index, 3)} />
-            <Metric name="Difference / sum" value={nir - red + ' / ' + (nir + red)} />
-          </Stats>
-          <p>
-            {index === null
-              ? 'No reflected signal. Mask this cell.'
-              : index > 0
-                ? 'Near infrared exceeds red. Check for other causes before calling this vegetation.'
-                : index === 0
-                  ? 'Equal signals give a valid zero.'
-                  : 'Red exceeds near infrared. Water is one possible explanation.'}
-          </p>
-          <CSV
-            name="spectrum"
-            rows={[
-              ['near_infrared', 'red', 'ndvi'],
-              [nir / 100, red / 100, index ?? 'NA'],
-            ]}
-          />
-        </>
-      }
-    >
-      <svg
-        viewBox="0 0 600 410"
-        role="img"
-        aria-label={
-          'Red ' +
-          red +
-          ' percent. Near infrared ' +
-          nir +
-          ' percent. NDVI ' +
-          (index ?? 'undefined')
+    <>
+      <Workbench
+        caption="Simulated surface reflectance. Near infrared is outside human vision and is drawn in purple. The index scale is illustrative, not a universal land-cover key."
+        controls={
+          <>
+            <div className="tags">
+              {presets.map(({ name: key, nir: n, red: r }) => (
+                <button
+                  className="tag"
+                  key={key}
+                  aria-pressed={n === nir && r === red}
+                  onClick={() => {
+                    setNir(n)
+                    setRed(r)
+                  }}
+                >
+                  {key}
+                </button>
+              ))}
+            </div>
+            <Slider title="Near infrared" value={nir} onChange={setNir} unit="%" />
+            <Slider title="Red" value={red} onChange={setRed} unit="%" />
+            <Stats>
+              <Metric name="NDVI" value={index === null ? 'Undefined' : fmt(index, 3)} />
+              <Metric name="Difference / sum" value={nir - red + ' / ' + (nir + red)} />
+            </Stats>
+            <p>
+              {index === null
+                ? 'No reflected signal. Mask this cell.'
+                : index > 0
+                  ? 'Near infrared exceeds red. Check for other causes before calling this vegetation.'
+                  : index === 0
+                    ? 'Equal signals give a valid zero.'
+                    : 'Red exceeds near infrared. Water is one possible explanation.'}
+            </p>
+            <CSV
+              name="spectrum"
+              rows={[
+                ['near_infrared', 'red', 'ndvi'],
+                [nir / 100, red / 100, index ?? 'NA'],
+              ]}
+            />
+          </>
         }
       >
-        <defs>
-          <linearGradient id="bands">
-            <stop stopColor="#77523f" />
-            <stop offset=".5" stopColor="#edd9a9" />
-            <stop offset="1" stopColor="#277355" />
-          </linearGradient>
-        </defs>
-        {[0, 25, 50, 75, 100].map((q) => (
-          <g key={q} transform={'translate(0 ' + (250 - q * 2) + ')'}>
-            <path d="M74 0H550" stroke="#bdcfc6" />
-            <text x="60" y="5" textAnchor="end" fill={ink}>
-              {q}%
-            </text>
-          </g>
-        ))}
-        {[
-          [red, 143],
-          [nir, 361],
-        ].map(([value, x], i) => (
-          <g key={x}>
-            <rect
-              x={x}
-              y={250 - value * 2}
-              width={112}
-              height={value * 2}
-              rx="3"
-              fill={i ? '#69519d' : '#c2553d'}
+        <svg
+          viewBox="0 0 600 410"
+          role="img"
+          aria-label={
+            'Red ' +
+            red +
+            ' percent. Near infrared ' +
+            nir +
+            ' percent. NDVI ' +
+            (index ?? 'undefined')
+          }
+        >
+          <defs>
+            <linearGradient id="bands">
+              <stop stopColor="#77523f" />
+              <stop offset=".5" stopColor="#edd9a9" />
+              <stop offset="1" stopColor="#277355" />
+            </linearGradient>
+          </defs>
+          {[0, 25, 50, 75, 100].map((q) => (
+            <g key={q} transform={'translate(0 ' + (250 - q * 2) + ')'}>
+              <path d="M74 0H550" stroke="#bdcfc6" />
+              <text x="60" y="5" textAnchor="end" fill={ink}>
+                {q}%
+              </text>
+            </g>
+          ))}
+          {[
+            [red, 143],
+            [nir, 361],
+          ].map(([value, x], i) => (
+            <g key={x}>
+              <rect
+                x={x}
+                y={250 - value * 2}
+                width={112}
+                height={value * 2}
+                rx="3"
+                fill={i ? '#69519d' : '#c2553d'}
+              />
+              <text x={x + 56} textAnchor="middle" y={238 - value * 2} fontWeight="700" fill={ink}>
+                {value}%
+              </text>
+              <text x={x + 56} textAnchor="middle" y="277" fill={ink}>
+                {i ? 'Near infrared' : 'Red'}
+              </text>
+            </g>
+          ))}
+          <rect x="72" y="334" width="474" height="20" fill="url(#bands)" rx="5" />
+          {index !== null && (
+            <path
+              d="M-9 0 H9L0 12Z"
+              transform={'translate(' + (309 + 237 * index) + ' 318)'}
+              fill={ink}
             />
-            <text x={x + 56} textAnchor="middle" y={238 - value * 2} fontWeight="700" fill={ink}>
-              {value}%
+          )}
+          {[-1, 0, 1].map((v) => (
+            <text key={v} x={309 + 237 * v} y="380" textAnchor="middle" fill={ink}>
+              {v}
             </text>
-            <text x={x + 56} textAnchor="middle" y="277" fill={ink}>
-              {i ? 'Near infrared' : 'Red'}
-            </text>
-          </g>
-        ))}
-        <rect x="72" y="334" width="474" height="20" fill="url(#bands)" rx="5" />
-        {index !== null && (
-          <path
-            d="M-9 0 H9L0 12Z"
-            transform={'translate(' + (309 + 237 * index) + ' 318)'}
-            fill={ink}
-          />
-        )}
-        {[-1, 0, 1].map((v) => (
-          <text key={v} x={309 + 237 * v} y="380" textAnchor="middle" fill={ink}>
-            {v}
-          </text>
-        ))}
-      </svg>
-    </Workbench>
+          ))}
+        </svg>
+      </Workbench>
+      <CanopyRule current={index} />
+    </>
   )
 }

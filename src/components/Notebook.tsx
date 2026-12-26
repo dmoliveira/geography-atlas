@@ -184,7 +184,15 @@ export function download(name: string, value: string, type = 'text/plain') {
   a.remove()
   window.setTimeout(() => URL.revokeObjectURL(url), 3000)
 }
-export function CSV({ name, rows }: { name: string; rows: (number | string)[][] }) {
+export function CSV({
+  name,
+  rows,
+  label = 'Download CSV',
+}: {
+  name: string
+  rows: (number | string)[][]
+  label?: string
+}) {
   return (
     <button
       className="textlink"
@@ -204,7 +212,7 @@ export function CSV({ name, rows }: { name: string; rows: (number | string)[][] 
         )
       }
     >
-      <FileDown size={16} /> Download CSV
+      <FileDown size={16} /> {label}
     </button>
   )
 }
