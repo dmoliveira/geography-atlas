@@ -1,0 +1,102 @@
+[![TerraLab · Interactive geography. From maps to spatial algorithms. An illustrated glacier, valley wall and braided river.](docs/images/terralab.jpg)](https://dmoliveira.github.io/geography-atlas/)
+
+<div align="center">
+
+[![Open TerraLab](https://img.shields.io/badge/GitHub_Pages-Open_the_atlas-095c4a?style=flat-square&logo=githubpages&logoColor=white)](https://dmoliveira.github.io/geography-atlas/)
+[![Course checks and Pages](https://github.com/dmoliveira/geography-atlas/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/dmoliveira/geography-atlas/actions/workflows/pages.yml)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-346585?style=flat-square)](LICENSE)
+[![GitHub Discussions](https://img.shields.io/badge/community-Discussions-684a91?style=flat-square&logo=github)](https://github.com/dmoliveira/geography-atlas/discussions)
+[![Support on Stripe](https://img.shields.io/badge/♥_Support-Stripe-e8b657?style=flat-square)](https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00)
+
+**[Start lesson one](https://dmoliveira.github.io/geography-atlas/#/lesson/maps-01) · [See the three-year plan](https://dmoliveira.github.io/geography-atlas/#/plan) · [Open a lab](https://dmoliveira.github.io/geography-atlas/#/labs) · [Take a field trip](https://dmoliveira.github.io/geography-atlas/#/trips)**
+
+</div>
+
+# 🌍 TerraLab
+
+Why is a valley wider than its river? Which bridge matters most when a road closes? How can two maps of the same data tell different stories?
+
+TerraLab is a free geography course for beginners, computer science students and engineers. Start with a familiar walk from a bus stop to a library. Finish by evaluating a site, defending your assumptions and giving a classmate enough information to reproduce your result.
+
+## 🧭 Choose a starting point
+
+| If you want to… | Try this first | Then make something |
+| --- | --- | --- |
+| Learn to read a map | [Read the legend](https://dmoliveira.github.io/geography-atlas/#/lesson/maps-01), then [locate places on a globe](https://dmoliveira.github.io/geography-atlas/#/atlas) | [A campus map for a new student](https://dmoliveira.github.io/geography-atlas/#/project/maps) |
+| Understand an algorithm | [Trace Dijkstra’s search](https://dmoliveira.github.io/geography-atlas/#/lab/routing) and close the northern crossing | [A comparison of delays and lost connections](https://dmoliveira.github.io/geography-atlas/#/project/routing) |
+| Explore an engineering problem | [Rotate the terrain](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) and follow water down a ridge | [A drainage model with an explicit rule for ties](https://dmoliveira.github.io/geography-atlas/#/project/terrain) |
+| Work with geographic data | [Inspect a spatial query](https://dmoliveira.github.io/geography-atlas/#/lab/databases) and count false positives | [A repeatable query and test suite](https://dmoliveira.github.io/geography-atlas/#/project/databases) |
+
+**A two-minute experiment** · Open the [route planner](https://dmoliveira.github.io/geography-atlas/#/lab/routing). Keep A and F as the endpoints. Predict the fastest time with both bridges open. Click **Trace search** and advance one step at a time. Close the northern bridge, then both crossings. Which change can you describe in minutes?
+
+<details>
+<summary>Check the result</summary>
+
+The quickest open route takes 12 minutes along A → C → B → D → E → F. Closing the northern bridge leaves a 13-minute route along A → C → E → F. Closing both disconnects the banks. Reporting the last case as a zero-minute delay would hide the loss of access.
+
+</details>
+
+## 🎓 A course in 12 paths
+
+Each nine-week path has **eight lessons, one interactive lab and a project**. In weeks 1–8, work through one example, attempt the exercise, compare your reasoning and answer the quick check. Revisit the lab as your predictions change. Use week 9 to make and revise a project. Four paths a year give you 108 study weeks. You can jump to any topic at any time.
+
+| Year | Path | Interactive lab | Week 9 project |
+| --- | --- | --- | --- |
+| 1 · Core | [Maps & coordinates](https://dmoliveira.github.io/geography-atlas/#/path/maps) | [The living globe](https://dmoliveira.github.io/geography-atlas/#/lab/maps) | [A map for a new student](https://dmoliveira.github.io/geography-atlas/#/project/maps) |
+| 1 · Core | [Physical geography](https://dmoliveira.github.io/geography-atlas/#/path/land) | [A river in balance](https://dmoliveira.github.io/geography-atlas/#/lab/land) | [From ice to a delta](https://dmoliveira.github.io/geography-atlas/#/project/land) |
+| 1 · Core | [Weather & climate](https://dmoliveira.github.io/geography-atlas/#/path/climate) | [Seasons & sunlight](https://dmoliveira.github.io/geography-atlas/#/lab/climate) | [Shade through the seasons](https://dmoliveira.github.io/geography-atlas/#/project/climate) |
+| 1 · Core | [People & places](https://dmoliveira.github.io/geography-atlas/#/path/people) | [A city in numbers](https://dmoliveira.github.io/geography-atlas/#/lab/people) | [An atlas of unequal access](https://dmoliveira.github.io/geography-atlas/#/project/people) |
+| 2 · Applied | [Surveying & geodesy](https://dmoliveira.github.io/geography-atlas/#/path/survey) | [Traverse survey](https://dmoliveira.github.io/geography-atlas/#/lab/survey) | [Audit a control loop](https://dmoliveira.github.io/geography-atlas/#/project/survey) |
+| 2 · Applied | [GIS & spatial data](https://dmoliveira.github.io/geography-atlas/#/path/gis) | [Buffer & overlay](https://dmoliveira.github.io/geography-atlas/#/lab/gis) | [A coverage audit](https://dmoliveira.github.io/geography-atlas/#/project/gis) |
+| 2 · Applied | [Remote sensing](https://dmoliveira.github.io/geography-atlas/#/path/sensing) | [Spectral mixer](https://dmoliveira.github.io/geography-atlas/#/lab/sensing) | [A satellite evidence card](https://dmoliveira.github.io/geography-atlas/#/project/sensing) |
+| 2 · Applied | [Spatial statistics](https://dmoliveira.github.io/geography-atlas/#/path/patterns) | [Patterns & neighbours](https://dmoliveira.github.io/geography-atlas/#/lab/patterns) | [Test a cluster claim](https://dmoliveira.github.io/geography-atlas/#/project/patterns) |
+| 3 · Advanced | [Networks & routing](https://dmoliveira.github.io/geography-atlas/#/path/routing) | [Route planner](https://dmoliveira.github.io/geography-atlas/#/lab/routing) | [The missing crossing](https://dmoliveira.github.io/geography-atlas/#/project/routing) |
+| 3 · Advanced | [Terrain modelling](https://dmoliveira.github.io/geography-atlas/#/path/terrain) | [Terrain studio](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) | [Trace a divide in code](https://dmoliveira.github.io/geography-atlas/#/project/terrain) |
+| 3 · Advanced | [Spatial databases](https://dmoliveira.github.io/geography-atlas/#/path/databases) | [Spatial index explorer](https://dmoliveira.github.io/geography-atlas/#/lab/databases) | [Prove a spatial query](https://dmoliveira.github.io/geography-atlas/#/project/databases) |
+| 3 · Advanced | [Engineering decisions](https://dmoliveira.github.io/geography-atlas/#/path/design) | [Site selector](https://dmoliveira.github.io/geography-atlas/#/lab/design) | [The campus design review](https://dmoliveira.github.io/geography-atlas/#/project/design) |
+
+Prefer reading on GitHub? Open the [12 Markdown chapters](docs/course/). Each includes the worked examples, questions and fold-out solutions.
+
+## 🔖 Make it your own
+
+- **Find a topic.** Press `/` or `Ctrl/⌘ K` to search. Use bookmarks to keep lessons, paths, experiments, projects and trips together.
+- **Keep a notebook.** Record predictions and save notes as Markdown. Export lab data as CSV to check in a spreadsheet or a program.
+- **Review over time.** A correct quick check completes the lesson. [My progress](https://dmoliveira.github.io/geography-atlas/#/progress) tracks labs and projects separately and schedules questions for later recall. Try a five-question mixed session between reviews.
+- **Take your work with you.** Progress is stored in this browser on this site. No account is needed. There is no automatic cloud sync. Download a private JSON backup before clearing site data or changing browsers. Importing a backup replaces the current record after confirmation.
+
+## 🎧 Learn by seeing and listening
+
+Explore three illustrated landscapes, rotate a 3D globe, switch projections, compare 2D layers and inspect a relief mesh. Four short [films with text transcripts](docs/media.md) use diagrams animated in JavaScript. Three recordings by H. Lentfer of the National Park Service bring the sounds of Glacier Bay into the course. The alpine film includes field sound. The introduction, delta and city films are silent. **Listen** reads lessons and transcripts using an English speech voice where the browser supports it.
+
+The [landscape artwork](docs/art-direction.md) depicts imagined places. The globe uses generalised Natural Earth boundaries. The models are designed for learning. Real navigation, surveying and design decisions require appropriate data and professional checks.
+
+## 💬 Learn together
+
+[Ask a question](https://github.com/dmoliveira/geography-atlas/discussions/categories/q-a) · [Show a project](https://github.com/dmoliveira/geography-atlas/discussions/categories/show-and-tell) · [Suggest a new investigation](https://github.com/dmoliveira/geography-atlas/discussions/categories/ideas) · [Report a correction](https://github.com/dmoliveira/geography-atlas/issues/new/choose)
+
+Share the link, your input values, the result and one limitation. Keep student details, private coordinates and backup files out of public posts. Read the [contribution guide](CONTRIBUTING.md) before sending a change.
+
+## 🛠️ Run locally
+
+Use Node.js 24 with npm.
+
+```sh
+git clone https://github.com/dmoliveira/geography-atlas.git
+cd geography-atlas
+npm ci
+npm run dev
+```
+
+```sh
+npm run check
+npx playwright install chromium
+npm run test:browser -- --project=chromium
+```
+
+The React and TypeScript app builds with Vite. Pages serves only `dist/`. Hash links work under the repository subpath, and the maps, fonts, illustrations and media are served locally. See the [validation guide](docs/validation.md) for all three browser engines and the [workflow](.github/workflows/pages.yml) for deployment.
+
+## 💛 Support this project
+
+TerraLab is free to study, teach and adapt. If it helped you, share a project, contribute a correction or [donate via Stripe](https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00). Contributions help me keep developing open study material.
+
+Built by [Diego Marinho](https://github.com/dmoliveira) and contributors · [MIT licence](LICENSE) · [Credits and third-party notices](public/credits.txt)

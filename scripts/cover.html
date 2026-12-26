@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>TerraLab cover artwork</title>
+    <script type="module">
+      import '@fontsource-variable/dm-sans/standard.css'
+      import '@fontsource-variable/source-serif-4/standard.css'
+      import '@fontsource-variable/source-serif-4/standard-italic.css'
+      import '@fontsource/ibm-plex-mono/500.css'
+      document.documentElement.dataset.ready = 'true'
+    </script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #022622;
+        color: #fff;
+        font:
+          500 22px 'DM Sans Variable',
+          sans-serif;
+      }
+      main {
+        position: relative;
+        display: flex;
+        align-items: center;
+        height: 100vh;
+        padding-left: 5.2vw;
+        isolation: isolate;
+      }
+      .art {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        overflow: hidden;
+      }
+      .art img {
+        position: absolute;
+        right: 0;
+        top: 0;
+        height: 100%;
+        width: auto;
+      }
+      main:before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, #031f1fda 0%, #031f20c7 23%, #021d1f6a 42%, transparent 60%),
+          linear-gradient(0deg, #051f244d, transparent 65%);
+        z-index: -1;
+      }
+      h1 {
+        font:
+          565 162px/0.94 'Source Serif 4 Variable',
+          serif;
+        margin: 16px 0 19px -6px;
+        letter-spacing: -0.068em;
+      }
+      i {
+        font-weight: 510;
+        color: #ffda8e;
+      }
+      header,
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 21px;
+        color: #ffe2a3;
+        font:
+          500 21px 'IBM Plex Mono',
+          monospace;
+        letter-spacing: 0.155em;
+      }
+      header img {
+        width: 61px;
+        height: 61px;
+      }
+      p {
+        font-size: 38px;
+        letter-spacing: -0.033em;
+        font-weight: 500;
+        margin: 0;
+      }
+      footer {
+        letter-spacing: 0.06em;
+        font-size: 18px;
+        margin-top: 43px;
+        gap: 18px;
+      }
+      footer b {
+        font-size: 24px;
+        letter-spacing: 0;
+      }
+      footer span {
+        display: flex;
+        align-items: baseline;
+        gap: 11px;
+      }
+      footer hr {
+        border: 0;
+        width: 1px;
+        height: 19px;
+        background: #ffe2a377;
+        margin: 0 6px;
+      }
+      .point {
+        position: absolute;
+        background: white;
+        width: 15px;
+        height: 15px;
+        border-radius: 100%;
+        box-shadow:
+          0 0 0 10px #fff9,
+          0 0 18px 15px #001c2040;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .point span {
+        position: absolute;
+        padding: 10px 22px;
+        white-space: nowrap;
+        color: #fff;
+        background: #062420cf;
+        border: 1px solid #fff9;
+        border-radius: 45px;
+        letter-spacing: -0.015em;
+      }
+      .point:before {
+        position: absolute;
+        content: '';
+        height: 1.5px;
+        background: #fff;
+        width: 102px;
+        transform-origin: 0 50%;
+        left: 50%;
+      }
+      .ice {
+        top: 29%;
+        left: 75%;
+      }
+      .ice span {
+        right: 95px;
+        bottom: 25px;
+      }
+      .ice:before {
+        transform: rotate(-153deg);
+      }
+      .wall {
+        left: 56%;
+        top: 49%;
+      }
+      .wall span {
+        right: 77px;
+        bottom: 57px;
+      }
+      .wall:before {
+        transform: rotate(-133deg);
+      }
+      .river {
+        top: 76%;
+        left: 65%;
+      }
+      .river:before {
+        transform: rotate(-25deg);
+      }
+      .river span {
+        left: 98px;
+        bottom: 24px;
+      }
+      @media (max-aspect-ratio: 5/2) {
+        main {
+          padding-left: 5vw;
+        }
+        main:before {
+          background: linear-gradient(
+            90deg,
+            #001b1bf5 7%,
+            #021e1ed4 32%,
+            #011d2070 54%,
+            transparent 80%
+          );
+        }
+        h1 {
+          font-size: 158px;
+        }
+        .art img {
+          right: -10%;
+        }
+        .point {
+          display: none;
+        }
+        p {
+          max-width: 500px;
+          font-size: 43px;
+          line-height: 1.16;
+          text-wrap: balance;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="art">
+        <img src="/art/alpine.webp" alt="" />
+        <div class="point ice"><span>Glacier</span></div>
+        <div class="point wall"><span>Valley wall</span></div>
+        <div class="point river"><span>Braided river</span></div>
+      </div>
+      <article>
+        <header><img src="/mark.svg" alt="" />INTERACTIVE GEOGRAPHY</header>
+        <h1>Terra<i>Lab</i></h1>
+        <p>From maps to spatial algorithms</p>
+        <footer>
+          <span><b>96</b> LESSONS</span>
+          <hr />
+          <span><b>12</b> LABS</span>
+          <hr />
+          <span><b>12</b> PROJECTS</span>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

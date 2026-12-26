@@ -1,0 +1,40 @@
+# Checking TerraLab
+
+Run commands from the repository root with Node.js 24 and npm. The production app has no server process after deployment.
+
+## Course and calculation checks
+
+```sh
+npm ci
+npm run check
+```
+
+This checks the bundled notices, parses the Markdown course, verifies path, landmark, project and media relationships, tests the progress record and numerical models, checks types and builds `dist/`. Use `npm test` for fast unit tests. Regenerate notices with `node scripts/credits.mjs` after changing a bundled dependency and review the resulting diff.
+
+## Production browser tests
+
+```sh
+npx playwright install chromium firefox webkit
+npm run test:browser
+```
+
+Build first. Playwright starts a local production preview at `/geography-atlas/`. The suite uses fresh contexts and synthetic notes. It checks every lesson, the twelve labs and CSV downloads, map and route controls, media playback, captions, search, history, review scheduling, backups and recovery. Chromium also runs axe checks at representative routes and a narrow viewport check. These automated checks do not establish full accessibility conformance.
+
+To run the same checks against a particular deployment, set `TERRA_URL` to its root URL with the trailing slash. Tests write only to isolated browser storage and local downloads. They do not post to GitHub or contact the donation service.
+
+```sh
+TERRA_URL=https://dmoliveira.github.io/geography-atlas/ npm run test:browser -- --project=chromium
+```
+
+## Manual checks
+
+- Follow a home annotation to its lesson. Change the scene, filter the catalogue and try both layouts. Check small and wide screens, enlarged text, keyboard focus and reduced motion.
+- Start a lesson with a working English voice, pause, change pages and check that reading stops. Try again without an available voice. Inspect the printed page and compare the full text with the spoken sections.
+- Trace a route one settlement at a time. Test a disconnected graph. Rotate terrain and verify that changing the camera leaves raw heights and the drainage trace unchanged.
+- Move a bookmark and a note to another browser using a backup. Confirm that cancelling a restore preserves the original. Inspect discussion and support links without submitting anything.
+
+## Art and release
+
+[Render films](media.md) separately when the source artwork or timing changes. `node scripts/render-cover.mjs` regenerates the README and social images with Chromium and bundled fonts. These assets are checked in so site builds do not require FFmpeg.
+
+The [Pages workflow](../.github/workflows/pages.yml) checks pull requests and deploys only a successful build on `main`. Only the publish job has Pages write access. When deploying a fork, enable Pages with GitHub Actions and update the repository URLs, link previews, discussions, community forms, attribution and funding links for your deployment.
