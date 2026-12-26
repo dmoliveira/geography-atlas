@@ -37,6 +37,7 @@ import { answer, completion, setComplete, toggle } from '../progress'
 import { Bar, ButtonLink, Crumbs, Intro, MetaTime, PublicLink, Sources, Status } from './Shared'
 import { useJournal, Note, Save, CopyLink } from './Notebook'
 import { Listen } from './Listen'
+import { LessonGlossary } from './Glossary'
 import { Campus } from './Campus'
 import { skills, skillFor, practiceFor } from '../practice/skills'
 const Experiment = lazy(() => import('../labs'))
@@ -362,6 +363,7 @@ export function LessonPage({ lesson: l }: { lesson: Lesson }) {
           <h1>{l.title}</h1>
           <div className="reader-actions">
             <Listen text={speech} />
+            <LessonGlossary lesson={l} />
             <Save id={key} name={l.title} compact={false} />
             <button
               className="icon"

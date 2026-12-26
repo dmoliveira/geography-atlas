@@ -23,6 +23,7 @@ test('all 96 lesson routes open with their own exercise, correct answer and no b
   const valid = new Set([
     '',
     'plan',
+    'glossary',
     'saved',
     'review',
     'progress',
@@ -326,6 +327,7 @@ test('representative routes meet automated WCAG checks and fit a narrow display'
     'atlas',
     'atlas?area=Brazil',
     'practice',
+    'glossary',
     'case/seasons',
     'case/windows',
     'case/water',

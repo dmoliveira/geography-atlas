@@ -10,7 +10,7 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         codeSplitting: {
-          groups: [{ name: 'chapters', test: /[\\/]docs[\\/]course[\\/].*\.md\?raw/ }],
+          groups: [{ name: 'chapters', test: /[\\/]docs[\\/](?:course[\\/].*|glossary)\.md\?raw/ }],
         },
       },
     },

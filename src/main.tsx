@@ -16,6 +16,7 @@ import { ButtonLink, Logo, PublicLink } from './components/Shared'
 import { Home } from './components/Home'
 import { LabPage, Labs, LessonPage, PathPage, ProjectPage } from './components/Learning'
 import { Community, Plan, Progress, Review, Saved, SearchDialog } from './components/Study'
+import { Glossary } from './components/Glossary'
 import { FieldTrip, Trips } from './components/Media'
 import { skillFor, skillIds } from './practice/skills'
 import { andes, findCase } from './cases/catalogue'
@@ -33,6 +34,7 @@ const menu = [
 ]
 const secondary = [
   ['plan', 'Study plan'],
+  ['glossary', 'Glossary'],
   ['saved', 'Bookmarks'],
   ['progress', 'My progress'],
 ]
@@ -167,6 +169,7 @@ function Footer() {
           </div>
           <nav aria-label="Footer">
             <a href="#/plan">Study plan</a>
+            <a href="#/glossary">Glossary</a>
             <a href="#/community">Community</a>
             <PublicLink href={repo}>GitHub</PublicLink>
             <a className="support" target="_blank" rel="noopener noreferrer" href={donate}>
@@ -200,6 +203,8 @@ function RouteView({ here }: { here: string }) {
         return <Home />
       case 'plan':
         return <Plan />
+      case 'glossary':
+        return <Glossary />
       case 'practice': {
         const skill = id ? skillFor(id) : skillIds[0]
         if (skill) return <Practice id={skill} />

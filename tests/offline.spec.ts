@@ -59,6 +59,8 @@ test('optional download supports a fresh offline page, media seeking, notes and 
     try {
       await tab.goto('./#/atlas?area=Brazil&to=Ecuador')
       await expect(tab.locator('.knobs')).toContainText('2 border steps')
+      await tab.goto('./#/glossary?term=climate-03')
+      await expect(tab.locator('.term-dictionary')).toContainText('Albedo')
       await tab.goto('./#/lesson/maps-01')
       await expect(tab.locator('.campus')).toBeVisible()
       await tab.getByRole('textbox', { name: 'Field notes' }).fill('From my offline copy')

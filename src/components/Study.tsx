@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import {
   artwork,
+  glossary,
   findPath,
   inPath,
   level,
@@ -32,6 +33,7 @@ import {
   getLesson,
   type Lesson,
 } from '../course'
+import { normal } from '../course/terms'
 import { trips } from '../course/trips'
 import { landmarks } from '../course/places'
 import { skills, skillIds } from '../practice/skills'
@@ -44,6 +46,18 @@ import { andes, cases } from '../cases/catalogue'
 
 type Item = { id: string; title: string; label: string; detail: string }
 const entries: Item[] = [
+  {
+    id: 'glossary',
+    title: 'Geography glossary',
+    label: 'Reference',
+    detail: 'definitions vocabulary words examples practise five terms',
+  },
+  ...glossary.map((t) => ({
+    id: 'glossary?term=' + t.lesson,
+    title: t.name,
+    label: 'Glossary · ' + findPath(t.path)!.title,
+    detail: t.meaning + ' ' + t.example,
+  })),
   {
     id: 'case/andes',
     title: andes.title,
@@ -140,13 +154,6 @@ const entries: Item[] = [
   },
 ]
 const lookup = new Map(entries.map((item) => [item.id, item]))
-const normal = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()
 function Links({
   items,
   remove = false,
@@ -236,9 +243,16 @@ export function SearchDialog({ close }: { close: () => void }) {
         )
         .sort((a, b) => b.score - a.score)
         .map((row) => row.item)
-    : ['plan', 'atlas', 'lesson/maps-02', 'lab/terrain', 'lab/routing', 'trips', 'progress'].map(
-        (k) => lookup.get(k)!,
-      )
+    : [
+        'plan',
+        'atlas',
+        'glossary',
+        'lesson/maps-02',
+        'lab/terrain',
+        'lab/routing',
+        'trips',
+        'progress',
+      ].map((k) => lookup.get(k)!)
   return (
     <Modal label="Search TerraLab" onClose={close}>
       <h2>Search TerraLab</h2>

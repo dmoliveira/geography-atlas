@@ -1,3 +1,5 @@
+import vocabulary from '../../docs/glossary.md?raw'
+import { parseGlossary } from './terms'
 import { parseBook } from './parse'
 import { paths } from './paths'
 const books = import.meta.glob('../../docs/course/*.md', {
@@ -5,6 +7,7 @@ const books = import.meta.glob('../../docs/course/*.md', {
   import: 'default',
   eager: true,
 }) as Record<string, string>
+export const glossary = parseGlossary(vocabulary)
 export const lessons = paths.flatMap(({ id }) =>
   parseBook(id, books['../../docs/course/' + id + '.md']),
 )

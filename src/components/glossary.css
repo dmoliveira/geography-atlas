@@ -1,0 +1,110 @@
+.term-dictionary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+  column-gap: clamp(20px, 4vw, 52px);
+}
+.term-card {
+  padding: 24px 0 26px;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
+.term-card h2,
+.term-card h3 {
+  margin: 6px 0 10px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 1.2;
+}
+.term-card p {
+  color: #354942;
+  line-height: 1.58;
+}
+.term-card .term-example {
+  margin: 15px 0;
+  border-left: 3px solid #e0b451;
+  padding-left: 13px;
+  font-size: 15px;
+}
+.term-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 0.65fr) auto;
+  gap: 14px;
+}
+.term-tools .search-input {
+  margin: 0;
+  min-width: 0;
+}
+.term-tools select {
+  font-size: 16px;
+  border-radius: 10px;
+  border: 1px solid #b4c7ba;
+  min-width: 0;
+  padding: 12px;
+  color: var(--ink);
+  background: white;
+}
+.term-status {
+  color: var(--soft);
+  font-size: 14px;
+  margin: 14px auto;
+}
+.term-scroll {
+  max-height: 43dvh;
+  overflow-y: auto;
+  padding-right: 9px;
+  margin-bottom: 18px;
+  overscroll-behavior: contain;
+}
+.term-scroll .term-card {
+  padding-block: 18px;
+  font-size: 16px;
+}
+.term-scroll .term-card a {
+  display: inline-flex;
+}
+.term-round {
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.term-round .between {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.term-round > p {
+  font-size: 19px;
+  line-height: 1.55;
+}
+.term-round .minor {
+  margin: 0;
+}
+@media (max-width: 820px) {
+  .term-tools {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .term-tools .search-input {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 540px) {
+  .term-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .term-round > p {
+    font-size: 17px;
+  }
+}
+@media print {
+  .term-tools,
+  .term-status {
+    display: none;
+  }
+  .term-card {
+    break-inside: avoid;
+  }
+}
