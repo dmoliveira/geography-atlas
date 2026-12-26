@@ -1,0 +1,21 @@
+{
+  "name": "TerraLab · Interactive geography",
+  "short_name": "TerraLab",
+  "description": "Study maps, geography and spatial computing with a globe, lab experiments and projects.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "en",
+  "theme_color": "#095c4a",
+  "background_color": "#f9faf6",
+  "icons": [
+    {"src": "./icon-192.png", "type":"image/png", "sizes": "192x192"},
+    {"src": "./icon-512.png", "type":"image/png", "sizes": "512x512"},
+    {"src": "./mark.svg", "type": "image/svg+xml", "sizes":"any"}
+  ],
+  "shortcuts": [
+    {"name":"My progress","url":"./#/progress"},
+    {"name":"World atlas","url":"./#/atlas"},
+    {"name":"Calculation practice","url":"./#/practice"}
+  ]
+}
