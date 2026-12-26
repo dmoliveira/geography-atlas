@@ -9,6 +9,8 @@ type Journal = {
   update: Action
   notify: (msg: string) => void
   volatile: boolean
+  damaged: boolean
+  replace: (book: RecordBook) => void
 }
 const Context = createContext<Journal | null>(null)
 export function useJournal() {
@@ -59,13 +61,22 @@ export function JournalProvider({ children }: { children: ReactNode }) {
     }
   }, [record])
   return (
-    <Context.Provider value={{ book: record.book, update, notify, volatile: record.volatile }}>
+    <Context.Provider
+      value={{
+        ...record,
+        update,
+        notify,
+        replace: (book) => setRecord({ book, damaged: false, volatile: false }),
+      }}
+    >
       {record.volatile && (
         <div className="warning" role="alert">
           {record.damaged
             ? 'Your existing browser record could not be read and has been left untouched.'
             : 'Browser storage is unavailable or full.'}{' '}
-          Changes are temporary. <a href="#/progress">Download a backup</a> before leaving.
+          Changes are temporary.{' '}
+          <a href="#/progress">{record.damaged ? 'Recover your data' : 'Download a backup'}</a>{' '}
+          before leaving.
         </div>
       )}
       {children}
@@ -110,7 +121,7 @@ export function Save({
     <button
       title={label}
       className={compact ? 'icon save' : 'btn line'}
-      aria-label={label}
+      aria-label={compact ? label : (saved ? 'Saved' : 'Save') + ' · ' + label}
       aria-pressed={saved}
       onClick={() => {
         update((s) => ({ ...s, saved: toggle(s.saved, id) }))
