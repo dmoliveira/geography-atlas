@@ -108,7 +108,7 @@ The first ratio is +0.5 and the second −0.5. Mask known clouds and retain an e
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** The denominator vanishes only for the first pair. The other results are zero and −1.
+**B.** Adding two zero reflectances gives a zero denominator, so the ratio is undefined. Equal positive values give zero. Zero near infrared and positive red give −1.
 
 </details>
 
