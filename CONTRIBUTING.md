@@ -11,7 +11,7 @@ Never include names of students, real home addresses, private routes or backup f
 ## Improve a lesson
 
 1. Find the matching [chapter](docs/course/) and edit its Markdown. The same source renders in the site and on GitHub.
-2. Keep the ordered path and lesson numbers stable. Saved links and learning records depend on them. Use an existing lesson as a template with one concept, a worked example, an exercise, a comparison, three distinct answers and an explanation.
+2. Keep the ordered path and lesson numbers stable. Saved links and learning records depend on them. Use an existing lesson as a template with one concept, a worked example, an exercise, a comparison, three distinct choices and feedback for each one. In the answer fold, give the correct reasoning first, then one “If you chose” line for each other option in source order. Explain the specific mistake and give a useful next step without naming the right letter. Review mode changes the displayed order.
 3. Recompute all numbers and check boundary cases. Distinguish observations from model assumptions. Put sources and project criteria in [the path catalogue](src/course/paths.ts). Prefer authoritative, freely accessible material.
 4. For a new experiment, separate the calculations in [the lab models](src/labs/models.ts) from its presentation. Add a numerical test with an independently checked result. Include keyboard access, a textual interpretation, useful defaults and exportable data.
 5. Use original or appropriately licensed assets and document attribution, edits and assumptions. Supply transcripts or descriptions for new media. Refer to the [media notes](docs/media.md) and [credits](public/credits.txt).

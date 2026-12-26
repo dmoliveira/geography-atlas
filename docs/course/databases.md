@@ -15,16 +15,19 @@ Use stable stop and vessel identifiers, a trip or arrival identifier and an even
 
 </details>
 
-**Quick check** Which change is most likely to corrupt historical locations?
+**Quick check** A ferry stop keeps its ID but moves to a new pier in July. What lets a March arrival resolve to the old pier?
 
-- A. Retaining a dated location history
-- B. Overwriting the only stored position when a station moves
-- C. Using an immutable station identifier
+- A. Dated location versions joined by stop ID and event time
+- B. A stable stop ID joined to the latest location row
+- C. The nearest current stop to the vessel’s last position
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Past readings joined to one current geometry appear to have occurred at the new position. Versioning preserves the link to the original location.
+**A.** Use the version whose validity interval contains the arrival time. Keep the start inclusive and the end exclusive to avoid two matches at a changeover.
+
+- **If you chose B** A stable ID tells you which stop this was. Where does the database remember the geometry that applied in March?
+- **If you chose C** Proximity now may suggest a different stop. The arrival already has an identity and a historical time you can use.
 
 </details>
 
@@ -43,16 +46,19 @@ For two valid WGS 84 geometries with SRID 4326, use ST_DWithin(a.geom::geography
 
 </details>
 
-**Quick check** What is the distance unit for the geography form of ST_DWithin?
+**Quick check** Two PostGIS points are stored as WGS 84 longitude and latitude geometries with SRID 4326. Which expression tests a two-kilometre threshold in metres?
 
-- A. Degrees of longitude
-- B. Metres
-- C. The units of the display monitor
+- A. ST_DWithin(a, b, 2000)
+- B. ST_DWithin(a::geography, b::geography, 2000)
+- C. ST_DWithin(a::geography, b::geography, 2)
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** PostGIS defines the geography distance threshold in metres. The geometry form uses the reference system’s units.
+**B.** Casting both valid values to geography gives a metre-based comparison. Two kilometres is 2,000 metres.
+
+- **If you chose A** The geometry form uses the coordinates’ units. For this CRS, the number would be interpreted in angular units.
+- **If you chose C** The cast is appropriate. Check whether the geography threshold is expressed in kilometres or metres.
 
 </details>
 
@@ -71,16 +77,19 @@ The first pair of results is true and true. The outside point gives false and fa
 
 </details>
 
-**Quick check** Which predicate includes a point exactly on a valid polygon edge?
+**Quick check** A point is exactly on the shared edge of two valid, adjacent district polygons. How many polygons match ST_Contains and ST_Covers, respectively?
 
-- A. ST_Contains for that point
-- B. ST_Covers
-- C. ST_Disjoint
+- A. 1 and 1
+- B. 2 and 2
+- C. 0 and 2
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** A covered point may lie on the boundary. A polygon does not contain a point lying solely on its boundary under this definition.
+**C.** For a single point, contains requires it to lie in the polygon interior. Covers includes the shared edge, so both districts match that test.
+
+- **If you chose A** Neither predicate chooses a single district on a tie. Exclusive assignments need their own rule.
+- **If you chose B** Both polygons cover the point. Does a point lying entirely on the boundary also meet the interior condition for contains?
 
 </details>
 
@@ -99,16 +108,19 @@ Counts become three and one, while there are three distinct libraries. In a tabl
 
 </details>
 
-**Quick check** What does COUNT(library.id) return for a left-joined district with only an unmatched row?
+**Quick check** After a left join, a district with no libraries has one unmatched row. What are COUNT(*) and COUNT(library.id) for this group?
 
-- A. 1
-- B. 0
-- C. The number of districts
+- A. 0 and 0
+- B. 1 and 1
+- C. 1 and 0
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** The unmatched row has a null library identifier. COUNT of an expression skips nulls.
+**C.** COUNT(*) counts the row preserved by the left join. COUNT(library.id) skips its null identifier and correctly reports no matched libraries.
+
+- **If you chose A** The left join preserves the district, even where there is no matching library. Count the resulting row as well as the available identifiers.
+- **If you chose B** The district’s ID is present. The library’s ID is null in the unmatched row. Check how COUNT handles a null expression.
 
 </details>
 
@@ -127,16 +139,19 @@ Precision starts at 28 ÷ 32 = 87.5%. The second box includes station 0 at a cor
 
 </details>
 
-**Quick check** Can two nonintersecting geometries have overlapping bounding boxes?
+**Quick check** A circle centred at (0, 0) has radius 5 m. Its bounding box includes its edges. What happens to the point (4, 4)?
 
-- A. No, every box is an exact shape
-- B. Only if both are identical points
-- C. Yes, empty portions of boxes can overlap
+- A. It passes both the box and the circle
+- B. It passes the box but fails the circle
+- C. It fails both the box and the circle
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** A bounding box encloses the geometry and may contain a large area outside it. It is a coarse rejection test.
+**B.** Both offsets are within the box limits. The squared distance is 4² + 4² = 32, greater than 25. This is a box false positive.
+
+- **If you chose A** Each offset is within five metres. Check the straight-line distance too by comparing the sum of squares with 5².
+- **If you chose C** The radial distance exceeds 5 m, but the box checks x and y separately. Does either offset exceed the allowed range?
 
 </details>
 
@@ -155,16 +170,19 @@ Divide each coordinate by two and round down to get (6, 4) at zoom 4. The first 
 
 </details>
 
-**Quick check** What happens to total tile count for a complete level when zoom increases by two?
+**Quick check** A complete tile pyramid has one tile at level 0. How many tiles must be stored for all levels from 0 through 3 inclusive?
 
-- A. It multiplies by 16
-- B. It doubles
-- C. It multiplies by 4
+- A. 85 tiles
+- B. 64 tiles
+- C. 15 tiles
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** Each step doubles both dimensions, multiplying the count by four. Two steps multiply it by sixteen.
+**A.** Each level has four times the previous count. The first four levels contain 1 + 4 + 16 + 64 = 85 tiles in total.
+
+- **If you chose B** This counts the finest level alone. Include its parents, their parents and the root tile.
+- **If you chose C** Adding the number of tiles across one row at each level leaves out the other rows. Square each side count first.
 
 </details>
 
@@ -183,16 +201,19 @@ Keep the 2 and 3 km boxes. A boundary case at exactly 3 can tie. The 6 km box ca
 
 </details>
 
-**Quick check** Why can a fixed limit of ten candidates by map distance miss the fastest destination?
+**Quick check** Your best exact distance is 3 km. Unvisited boxes have valid lower bounds of 2, 3 and 6 km. Which boxes must remain candidates to preserve every tie?
 
-- A. Ten is always an even number
-- B. Network travel time can order destinations differently
-- C. All spatial indexes store identical travel times
+- A. Only the box at 2 km
+- B. All three boxes still matter
+- C. Those at 2 km and 3 km
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** A nearby station across a barrier can take longer to reach. A candidate metric must support the final objective or offer a proven bound.
+**C.** A lower bound strictly greater than 3 km rules a box out. Equal bounds must remain until checked when every tie matters.
+
+- **If you chose A** Discarding an equal lower bound could remove another location exactly 3 km away. The question requires all tied answers.
+- **If you chose B** If the nearest possible point in a box is 6 km away, even its best case cannot match the current best distance.
 
 </details>
 
@@ -211,15 +232,18 @@ A pair such as longitude 20°, latitude 50° remains legal as longitude 50°, la
 
 </details>
 
-**Quick check** Which outcome best demonstrates an idempotent import?
+**Quick check** Two runs of the same import each yield 985 rows. Which additional check best tests idempotence for this table?
 
-- A. Every replay appends all the rows again
-- B. A replay silently erases earlier unrelated batches
-- C. Replaying a batch leaves the same records and values
+- A. Compare every ID and stored value in both directions
+- B. Compare just the first and last IDs in sorted order
+- C. Confirm each geometry remains within the study bounds
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** Stable identifiers, explicit conflict handling and controlled versioning let a repeated load converge on the same dataset.
+**A.** With unique record IDs, identical rows in both directions show the same table state for this replay. Check other affected tables too if the import writes to them.
+
+- **If you chose B** A replacement or duplicate in the middle can preserve both endpoints. Which records would that check leave unseen?
+- **If you chose C** An import can shift a point or alter an attribute while remaining inside the allowed region. Compare the actual records after replay.
 
 </details>

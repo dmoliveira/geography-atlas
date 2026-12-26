@@ -15,16 +15,19 @@ The mean is 65 mm and the median is 55 mm. A wet month pulls the mean up. The sh
 
 </details>
 
-**Quick check** The normal July mean is 24°C and this July averaged 22°C. What is the anomaly?
+**Quick check** A coastal station normally averages 18°C in July and records 19°C this July. An inland station normally averages 12°C and records 15°C. Which has the larger positive anomaly?
 
-- A. −2°C
-- B. +2°C
-- C. 22°C
+- A. Inland, at +3°C
+- B. Coastal, at +1°C
+- C. Coastal, at +4°C
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** Subtract the baseline from the observation. A negative local anomaly can occur during a long-term warming trend.
+**A.** The two departures are 19 − 18 = +1°C and 15 − 12 = +3°C. The cooler station is farther above its own July average.
+
+- **If you chose B** You have the coastal anomaly right. Subtract the inland station’s own July normal before comparing the two differences.
+- **If you chose C** Four degrees is the gap between this year’s stations. An anomaly compares one station with its own reference period.
 
 </details>
 
@@ -43,16 +46,19 @@ On day 172 the readings are 14.84 h in the north and 9.16 h in the south. Check 
 
 </details>
 
-**Quick check** What drives the opposite timing of summer across hemispheres?
+**Quick check** Which pair of daylight readings fits 40° N and 40° S, in that order, near the December solstice?
 
-- A. Axial tilt
-- B. A shorter rotation period in June
-- C. A changing radius of Earth
+- A. About 15 h and 9 h
+- B. About 9 h and 15 h
+- C. About 12 h and 12 h
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** The hemispheres tilt in opposite directions relative to the incoming sunlight.
+**B.** The Southern Hemisphere tilts towards the Sun in December. At these mirror latitudes the shorter northern day pairs with a longer southern one.
+
+- **If you chose A** Those hours fit the other solstice. Picture which hemisphere leans towards the Sun in December.
+- **If you chose C** Both latitudes have nearly equal days and nights around an equinox. A solstice gives a stronger contrast.
 
 </details>
 
@@ -71,16 +77,19 @@ Absorption falls from 680 to 280 W per square metre, a drop of 400. Measure long
 
 </details>
 
-**Quick check** Which surface reflects the most incident sunlight?
+**Quick check** A roof receives 500 W per square metre. Its albedo rises from 0.2 to 0.5. How much less sunlight does it absorb per square metre?
 
-- A. Albedo 0.3
-- B. Albedo 0.05
-- C. Albedo 0.8
+- A. 250 W
+- B. 350 W
+- C. 150 W
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** Albedo is a reflected fraction. A value of 0.8 corresponds to 80 percent.
+**C.** The roof initially absorbs 500 × 0.8 = 400 W per square metre. It now absorbs 500 × 0.5 = 250. The drop is 150 W per square metre.
+
+- **If you chose A** That is the power absorbed after the change. Find the old absorption too, then compare the two.
+- **If you chose B** The change in reflectance is the difference between the two fractions. Adding them does not measure a change.
 
 </details>
 
@@ -99,16 +108,19 @@ For eastward motion draw south at 45° N and north at 45° S. Reversing the moti
 
 </details>
 
-**Quick check** Equal pressure changes occur across 50 km and 200 km. Where is the pressure gradient larger?
+**Quick check** An air parcel moves due north at 45° S. Which way does the horizontal Coriolis effect deflect it?
 
-- A. Across 200 km
-- B. Across 50 km
-- C. It must be the same
+- A. East
+- B. West
+- C. South
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** The gradient is change divided by distance. The shorter interval gives four times the gradient.
+**B.** Face north along the motion. In the Southern Hemisphere the deflection is to the left, which points west in this case.
+
+- **If you chose A** Facing north, east is on your right. Check which side applies south of the equator.
+- **If you chose C** A southward force would oppose the motion. This deflection acts across the path of the air parcel.
 
 </details>
 
@@ -127,16 +139,19 @@ Multiply 0.06 m by 2,000,000 square metres to get 120,000 cubic metres. The revi
 
 </details>
 
-**Quick check** More water leaves a basin than enters during a dry month. What can account for it?
+**Quick check** During one month a basin receives 25 mm of rain, loses 35 mm to the air and sends 20 mm downriver. With no other flows, what happens to storage?
 
-- A. Negative evaporation is required
-- B. Release of previously stored water
-- C. A larger map scale
+- A. It falls by 30 mm
+- B. It grows by 5 mm
+- C. It falls by 10 mm
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** A stream can continue flowing after rain stops because groundwater or earlier snowmelt supplies it.
+**A.** Storage changes by 25 − 35 − 20 = −30 mm. Water stored earlier can supply some of this month’s losses.
+
+- **If you chose B** Rain minus river flow accounts for only one exit. Include water returned to the atmosphere.
+- **If you chose C** Rain minus evapotranspiration leaves out the water passing the outlet. Include both losses.
 
 </details>
 
@@ -155,16 +170,19 @@ Subtract 12°C to get 10°C. Mark the windward slope and likely cloud zone. The 
 
 </details>
 
-**Quick check** What happens to descending unsaturated air as pressure increases, with negligible heat exchange?
+**Quick check** Moist air blows from the east over a north–south ridge. Where would you first look for a rain shadow?
 
-- A. It expands and cools
-- B. It compresses and warms
-- C. Its temperature must stay fixed
+- A. On the eastern slope
+- B. Along the highest part of the crest
+- C. In the western lowlands
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Compression does work on the air. The temperature rise can lower relative humidity.
+**C.** An easterly wind travels west. Beyond the crest, descending air warms and its relative humidity can fall.
+
+- **If you chose A** The eastern slope receives the incoming flow. Rising air there tends to cool and can form clouds.
+- **If you chose B** Near the crest the air has just been lifted. Follow it over the ridge to where it descends and warms.
 
 </details>
 
@@ -183,16 +201,19 @@ Use rows for common timestamps and columns for wind, nearshore and offshore surf
 
 </details>
 
-**Quick check** Which pattern most strongly suggests coastal upwelling?
+**Quick check** Which observation best supports local upwelling as the cause of sudden cooling near shore?
 
-- A. Uniform warming at every depth
-- B. A constant tidal height
-- C. Cooler subsurface water reaching the surface near shore
+- A. Cold deep water rises by the shore as surface water moves offshore
+- B. Surface temperatures fall equally at coastal and offshore buoys
+- C. A single coastal buoy records a colder night than the day before
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** Upwelling describes a vertical movement. A series of depth profiles provides evidence for it.
+**A.** Offshore transport creates room near the surface. A rising layer of cold water is direct evidence for the proposed replacement process.
+
+- **If you chose B** A broad regional change could cool both buoys. Look for evidence that deeper water replaced nearshore surface water.
+- **If you chose C** A single time series cannot distinguish vertical replacement from ordinary cooling. Check winds and the depth profile.
 
 </details>
 
@@ -211,15 +232,18 @@ Use comparable shielded sensors at equal heights and simultaneous times. Repeat 
 
 </details>
 
-**Quick check** Which pair best estimates an urban air-temperature difference?
+**Quick check** Which pair best isolates an urban air-temperature contrast?
 
-- A. Simultaneous matched air sensors
-- B. A noon roof pixel and a night air sensor
-- C. Two images from different seasons
+- A. A roof surface image and a rural air sensor at the same time
+- B. A matched pair of urban and rural air sensors at equal height and time
+- C. The same air sensor in a city at noon and in a nearby field at dusk
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** Keeping measurement type and timing aligned reduces two major sources of confounding.
+**B.** Matching instruments, height and time reduces confounding. Also check exposure, elevation and weather, then repeat the comparison.
+
+- **If you chose A** Matching the time helps, but the roof and the air respond differently to sunlight. Keep the measured quantity the same.
+- **If you chose C** The shared instrument helps calibration, but the Sun and weather can change between readings. Hold time constant too.
 
 </details>

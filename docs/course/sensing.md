@@ -15,16 +15,19 @@ An airborne laser scanner (lidar) sends pulses of light and times their return. 
 
 </details>
 
-**Quick check** Which instrument supplies its own energy pulse?
+**Quick check** You need an image of a coastline at night under dense cloud. Which instrument is most likely to return useful surface information?
 
-- A. A passive thermal detector
-- B. A radar imaging system
-- C. An ordinary daylight camera
+- A. A passive visible-light camera on a satellite
+- B. An active radar that sends microwave pulses
+- C. A thermal infrared sensor looking for emitted heat
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Radar measures a return from transmitted microwaves, so sunlight is not required.
+**B.** Radar supplies its own signal and many microwave bands can penetrate cloud. A low return still needs interpretation before calling a pixel water.
+
+- **If you chose A** A camera can record the colour of the cloud top in sunlight. Consider both the missing illumination and the cloud barrier.
+- **If you chose C** Thermal instruments work at night, but thick cloud can hide the surface below. Which wavelengths pass through many clouds?
 
 </details>
 
@@ -43,16 +46,19 @@ Each bit can take two values. Eight bits give 2⁸ = 256 levels (0 to 255), and 
 
 </details>
 
-**Quick check** Which specification most directly helps separate two close wavelength features?
+**Quick check** Two minerals have absorption features at very close wavelengths. Which change most directly helps separate the features?
 
-- A. Repeat interval
-- B. Ground pixel width
-- C. Spectral resolution
+- A. Narrower wavelength bands covering those features
+- B. Smaller ground pixels covering the same minerals
+- C. More digital brightness levels in each existing band
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** Narrow, appropriately placed wavelength bands can distinguish features that a broad band blends.
+**A.** Spectral resolution describes the ability to distinguish wavelength features. The new bands must also cover the wavelengths where the minerals differ.
+
+- **If you chose B** Finer ground sampling can separate adjacent patches of rock. The difficulty here is distinguishing nearby wavelengths within a spectrum.
+- **If you chose C** More intensity levels can help detect faint changes. They cannot separate wavelengths that one broad band has combined.
 
 </details>
 
@@ -71,16 +77,19 @@ Screen red receives 0.60, four times the blue signal and six times the green sig
 
 </details>
 
-**Quick check** What explains bright red vegetation in this false-colour composite?
+**Quick check** An image maps near infrared to red, visible red to green and visible green to blue. A patch appears strongly red. Which measured band most likely dominates under equal scaling?
 
-- A. The leaves must be visibly red
-- B. Strong near-infrared reflection displayed in red
-- C. The image contains only thermal radiation
+- A. Visible red
+- B. Near infrared
+- C. Visible green
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** The selected display channel determines which colour represents strong near-infrared reflectance.
+**B.** The analyst assigned near infrared to screen red. A red patch can therefore indicate high near-infrared reflectance even where leaves look green in daylight.
+
+- **If you chose A** The word red appears twice in this exercise. Follow visible red to the screen channel it was assigned.
+- **If you chose C** Visible green controls the blue display channel in this composite. Trace the source of the red display channel backwards.
 
 </details>
 
@@ -99,16 +108,19 @@ The first ratio is 30 ÷ 60 = +0.5 and the second −30 ÷ 60 = −0.5. Converti
 
 </details>
 
-**Quick check** Which pair has an undefined NDVI?
+**Quick check** For which pair of near-infrared and red signals is NDVI undefined?
 
-- A. Both reflectances 0.3
-- B. Both reflectances zero
-- C. Near infrared 0 and red 0.4
+- A. 20% and 20%
+- B. 0% and 20%
+- C. 0% and 0%
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Adding two zero reflectances gives a zero denominator, so the ratio is undefined. Equal positive values give zero. Zero near infrared and positive red give −1.
+**C.** Two zero bands give 0 ÷ 0. With equal positive bands the numerator is zero but the denominator is positive, giving a valid index of zero.
+
+- **If you chose A** These inputs make the numerator zero. Add them to see whether division is still possible.
+- **If you chose B** Only one band is zero. Compute their sum before deciding that the denominator vanishes.
 
 </details>
 
@@ -127,16 +139,19 @@ For near infrared, 0.25 × 0.6 + 0.75 × 0.2 = 0.30. Red stays at 0.20, so the m
 
 </details>
 
-**Quick check** Which procedure predicts NDVI from the area-mixture sensor model?
+**Quick check** Half a pixel has near infrared 0.6 and red 0.2. The rest has 0.2 in both bands. Which index follows from mixing the bands first?
 
-- A. Mix each band first, then take the ratio
-- B. Average the component ratios in every case
-- C. Use only the brightest component
+- A. About 0.333
+- B. About 0.250
+- C. About 0.500
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** The sensor model mixes radiances or reflectances per band. A ratio of sums generally differs from a sum of ratios.
+**A.** The mixed bands are 0.4 and 0.2. Their difference divided by their sum is 0.2 ÷ 0.6, about 0.333.
+
+- **If you chose B** That is the mean of the two separate indices. The sensor mixture combines the reflected signals in each band before calculating their ratio.
+- **If you chose C** The first surface alone gives that value. Include the second surface when calculating near-infrared reflectance.
 
 </details>
 
@@ -155,16 +170,19 @@ The medians are 0.4, 0.6 and missing. The valid-count layer contains 2, 1 and 0.
 
 </details>
 
-**Quick check** A month-long median misses a one-day event. Why?
+**Quick check** A pixel has valid index values of 0.1 and 0.7 and a third value flagged as cloud. What should the median and valid-count layers report?
 
-- A. The median always picks the first day
-- B. Most observations can represent other conditions
-- C. All valid readings must be identical
+- A. 0.1 and 3
+- B. 0.4 and 2
+- C. 0.7 and 2
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** A median describes the centre of available values and can suppress a brief extreme.
+**B.** After masking, exactly two observations remain. Their middle value is (0.1 + 0.7) ÷ 2 = 0.4.
+
+- **If you chose A** A cloud flag marks a reading to exclude. Counting it or substituting zero changes both the sample and the statistic.
+- **If you chose C** You kept the right observations. With two values the median lies halfway between the two middle entries.
 
 </details>
 
@@ -183,16 +201,19 @@ The stricter rule gives 30 hits, 0 false alarms, 30 misses and 40 correct dry cl
 
 </details>
 
-**Quick check** Which denominator belongs in recall for water?
+**Quick check** A classifier flags 30 ponds. Field checks confirm 24 and reveal 16 more ponds the classifier missed. What is recall?
 
-- A. All predicted water sites
-- B. All reference water sites
-- C. All reference land sites
+- A. 60%
+- B. 80%
+- C. 40%
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Recall asks how much of the reference class the classifier recovered.
+**A.** There are 24 + 16 = 40 reference ponds. The classifier found 24 of them, so recall is 24 ÷ 40 = 60%. The 80% precision uses a different denominator.
+
+- **If you chose B** Dividing 24 by 30 measures how often a flag was right. For recall, start with the number of ponds found in the field.
+- **If you chose C** That is the missed share of the reference ponds. Recall asks for the share found.
 
 </details>
 
@@ -211,15 +232,18 @@ Changed area is 54,000 square metres, or 5.4 hectares. The observed proportion i
 
 </details>
 
-**Quick check** What comparison most reduces seasonal confusion in vegetation change?
+**Quick check** Two images show narrow bands of apparent loss on the west edges and gain on the east edges of many unchanged roofs. What should you check first?
 
-- A. A wet-season peak and a dry-season minimum
-- B. Similar growing stages in successive years
-- C. Two uncalibrated images with different band definitions
+- A. The growth rate of vegetation on each roof
+- B. Whether every roof has become uniformly brighter
+- C. A shift in alignment between the two images
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Matching the growth stage reduces an important alternative explanation. Weather and management can still differ.
+**C.** A small eastward displacement can produce paired gains and losses with no physical change. Align stable landmarks before adding the changed pixels.
+
+- **If you chose A** Plants can change reflectance, but a repeated directional shift along many fixed edges suggests a geometric issue first.
+- **If you chose B** Uniform brightening would also affect the roof interiors. Consider what could move both opposite edges by the same distance.
 
 </details>

@@ -220,17 +220,13 @@ export function Quiz({ lesson: l, review = false }: { lesson: Lesson; review?: b
       </div>
       <div aria-live="polite">
         {chosen !== null && (
-          <div className={passed ? 'feedback yes' : 'feedback'}>
+          <div className={passed ? 'feedback yes' : 'feedback'} aria-atomic="true">
             <strong>
               {passed
                 ? 'Correct. ' + (review ? 'Review recorded.' : 'Lesson complete.')
                 : 'Try another answer.'}
             </strong>
-            <p>
-              {passed
-                ? l.reasoning
-                : 'Look back at the worked example and compare the units or assumptions with the question.'}
-            </p>
+            <p>{l.feedback[chosen]}</p>
             {passed && schedule && (
               <small>
                 {schedule.retry ? (

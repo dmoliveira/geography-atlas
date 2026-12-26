@@ -15,16 +15,19 @@ A usable sketch distinguishes the boundary from the path, routes the walker thro
 
 </details>
 
-**Quick check** Two blue lines look identical on different maps. What should you check first?
+**Quick check** Two maps use the same blue line. Which part tells you whether each line is a stream or a cycle route?
 
-- A. The paper size
+- A. The scale bar on each map
 - B. The legend on each map
-- C. The nearest capital
+- C. The north arrow on each map
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Colour alone cannot tell a cycle route from a stream. Each map defines its own symbols.
+**B.** Each legend defines the symbols chosen for that map. The two publishers may use the same colour for completely different features.
+
+- **If you chose A** A scale bar converts a drawn length to ground distance. It cannot tell you what the blue symbol represents.
+- **If you chose C** The arrow tells you how to turn the page to face north. You still need to decode the symbol.
 
 </details>
 
@@ -43,16 +46,19 @@ Start at (−12, −77) near Lima. Adding 24 to latitude places you at (12, −7
 
 </details>
 
-**Quick check** Which pair is impossible in latitude-first order?
+**Quick check** A field card reads 12° S, 77° W. Which pair should go in a GeoJSON position array?
 
-- A. (−45, −155)
-- B. (105, 12)
-- C. (0, 179)
+- A. [−12, −77]
+- B. [77, −12]
+- C. [−77, −12]
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Latitude cannot exceed 90° in magnitude. A first value of 105° is a reason to investigate swapped axes.
+**C.** GeoJSON puts longitude first. West gives −77 and south gives −12. Reversing these values would still pass a range check, so label the axes.
+
+- **If you chose A** Both signs are right. The field card gives latitude first. Which axis does GeoJSON put first?
+- **If you chose B** A positive first value here means east of Greenwich. Check which side of the prime meridian the card specifies.
 
 </details>
 
@@ -71,16 +77,19 @@ Rotate clockwise from the right edge. East points down the page, south points le
 
 </details>
 
-**Quick check** What is the reciprocal of 075° on a small flat plan?
+**Quick check** On a local plan a path leaves a gate at 245° from grid north. What is its return bearing?
 
-- A. 255°
-- B. 285°
-- C. 105°
+- A. 65°
+- B. 115°
+- C. 155°
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** A half-turn adds 180°. The original direction is just north of east, so the return should be just south of west.
+**A.** Add 180° for a half-turn, giving 425°. Remove one full turn to get 65°. This rule assumes parallel grid north lines.
+
+- **If you chose B** Subtracting the bearing from a full turn reflects the direction across the north–south line. A return trip needs half a turn.
+- **If you chose C** You turned a right angle from the original direction. The return path must run along the very same line.
 
 </details>
 
@@ -99,16 +108,19 @@ The sum is 6 cm, so 300,000 cm or 3 km. At twice the printed size the same groun
 
 </details>
 
-**Quick check** A 2 cm line at 1 in 10,000 represents how far?
+**Quick check** A map printed at 1 in 20,000 is enlarged to 200% in both dimensions. What is the new scale?
 
-- A. 20 m
-- B. 200 m
-- C. 2 km
+- A. 1 in 10,000
+- B. 1 in 40,000
+- C. 1 in 5,000
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Multiply to get 20,000 cm. Each metre contains 100 cm.
+**A.** A 1 cm segment that represented 200 m is now 2 cm long. Each new centimetre represents 100 m, or 10,000 cm.
+
+- **If you chose B** The same ground path now fills more of the paper. Each printed centimetre must cover less ground.
+- **If you chose C** The printed area grows fourfold, but the scale fraction compares lengths. Track a single centimetre of the original.
 
 </details>
 
@@ -127,16 +139,19 @@ The first averages 20%, the second 10%. Draw the same number of elevation steps 
 
 </details>
 
-**Quick check** With equal scales and intervals, what do tighter contour lines mean?
+**Quick check** A trail climbs steadily from the 140 m contour to the 200 m contour over 300 horizontal metres. What is the mean grade?
 
-- A. A higher summit
-- B. A steeper slope
-- C. A larger contour interval
+- A. 46.7%
+- B. 66.7%
+- C. 20%
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** The same vertical change occurs over less horizontal distance. Absolute elevation comes from the labels.
+**C.** The rise is 200 − 140 = 60 m. Dividing by the 300 m horizontal run gives 0.20, or a 20% grade.
+
+- **If you chose A** Using the starting elevation as the rise would measure from the height datum. Find the change between the two contours.
+- **If you chose B** The trail does not begin at zero elevation. Subtract its starting height before dividing by the run.
 
 </details>
 
@@ -155,16 +170,19 @@ Use Equal Earth. Africa occupies far more area than Greenland. The enlarged appe
 
 </details>
 
-**Quick check** Which property should a map comparing forest extent across continents protect?
+**Quick check** A small square expands by a factor of two along both axes on a Mercator map. How does its drawn area change?
 
-- A. Relative area
-- B. All straight-line distances
-- C. Identical angles at every scale
+- A. It becomes twice as large
+- B. It becomes four times as large
+- C. It stays the same size
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** A reader interprets the shaded area as the quantity. Equal-area mapping keeps that comparison meaningful.
+**B.** Area multiplies the two length factors. A 1 cm by 1 cm square becomes 2 cm by 2 cm, covering 4 cm².
+
+- **If you chose A** Doubling one side would double the area. Draw what happens when the other side doubles too.
+- **If you chose C** Preserving angles keeps a tiny square square. Its sides can still grow with latitude.
 
 </details>
 
@@ -183,16 +201,19 @@ The gap across 180° is 2°, or about eight minutes. The international date line
 
 </details>
 
-**Quick check** How much mean solar time corresponds to 7.5° of longitude?
+**Quick check** It is noon by mean solar time at 12° W. What is the mean solar time at 3° E at that instant?
 
-- A. 7.5 minutes
-- B. 30 minutes
-- C. Two hours
+- A. 11 am
+- B. 12:36 pm
+- C. 1 pm
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Divide by 15° per hour. This conversion estimates solar time and says nothing certain about legal clock settings.
+**C.** The town at 3° E lies 15° east of the other. At four minutes per degree it is 60 minutes ahead. Legal clocks may differ.
+
+- **If you chose A** The eastern town has already passed its noon when the western town reaches noon. Check the direction of your time shift.
+- **If you chose B** The towns lie on opposite sides of the prime meridian. Trace the full distance from 12° W to zero, then on to 3° E.
 
 </details>
 
@@ -211,15 +232,18 @@ The equator is a great circle, so both methods give 1,111.9 km. Along 60° N, ha
 
 </details>
 
-**Quick check** Which path necessarily follows a great circle on a sphere?
+**Quick check** Two points lie on 60° N, 10° of longitude apart. Which surface route is shortest on a sphere?
 
-- A. An arc along 60° N
-- B. An arc along the equator
-- C. Every straight line on Mercator
+- A. A great-circle arc bowing north
+- B. The parallel at exactly 60° N
+- C. A great-circle arc bowing south
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** The equatorial plane passes through the centre. Other parallels lie in planes offset from the centre.
+**A.** The short arc lies in a plane through Earth’s centre. Here it bends slightly north and saves about 530 m compared with the parallel on the model sphere.
+
+- **If you chose B** A parallel maintains latitude. Only the equator is also a great circle. Compare your parallel estimate with the globe reading.
+- **If you chose C** Sketch the two endpoints on the northern half of the globe. The short arc between them moves closer to that pole midway.
 
 </details>

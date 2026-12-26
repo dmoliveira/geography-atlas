@@ -10,7 +10,7 @@ export interface Lesson {
   question: string
   choices: string[]
   answer: number
-  reasoning: string
+  feedback: string[]
 }
 
 // Keep the original books usable in a GitHub reader as well as in the app.
@@ -32,6 +32,7 @@ export function parseBook(path: string, source: string): Lesson[] {
       answers,
       explain,
       reasoning,
+      alternatives,
       end,
     ] = fields
     const id = path + '-' + String(index + 1).padStart(2, '0')
@@ -43,7 +44,7 @@ export function parseBook(path: string, source: string): Lesson[] {
         ? value.slice(prefix.length).trim()
         : fail(prefix)
     if (
-      fields.length !== 12 ||
+      fields.length !== 13 ||
       compare !== '<details>\n<summary>Compare your approach</summary>' ||
       close !== '</details>' ||
       explain !== '<details>\n<summary>Answer and reasoning</summary>' ||
@@ -54,6 +55,15 @@ export function parseBook(path: string, source: string): Lesson[] {
     if (choices.length !== 3 || new Set(choices).size !== 3) fail('option list')
     const answer = 'ABC'.indexOf(reasoning[2])
     if (answer < 0) fail('answer letter')
+    const hints = alternatives.split('\n')
+    if (hints.length !== 2) fail('alternative explanations')
+    // Key messages by the source choice, never the letters shown in a rotated review.
+    const feedback = choices.map((_, i) =>
+      i === answer
+        ? take(reasoning, '**' + 'ABC'[answer] + '.** ')
+        : take(hints.shift()!, '- **If you chose ' + 'ABC'[i] + '** '),
+    )
+    if (new Set(feedback).size !== 3) fail('duplicate feedback')
     return {
       id,
       path,
@@ -66,7 +76,7 @@ export function parseBook(path: string, source: string): Lesson[] {
       question: take(question, '**Quick check** '),
       choices,
       answer,
-      reasoning: take(reasoning, '**' + 'ABC'[answer] + '.** '),
+      feedback,
     }
   })
 }

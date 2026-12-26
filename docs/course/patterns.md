@@ -15,16 +15,19 @@ The area-weighted mean is 0.9 × 20 + 0.1 × 60 = 24%. The unweighted result is 
 
 </details>
 
-**Quick check** Why keep selection probabilities with sample data?
+**Quick check** Wetland covers 10% of a site. You sample five points in wetland and five in grass. What weight should the wetland mean receive in a site-wide area average?
 
-- A. To increase the number of observations
-- B. To account for unequal representation
-- C. To remove every source of measurement error
+- A. 0.50
+- B. 0.90
+- C. 0.10
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** The sampling design determines how observations contribute to estimates for the full population.
+**C.** The target is an area average, so the wetland gets 10% and the grass 90%. The sample counts reflect your field plan. The area weights come from the landscape.
+
+- **If you chose A** Half your observations are in wetland because you oversampled it. Which fraction of the land does that group represent?
+- **If you chose B** That fraction describes the other surface. Check that each group mean is multiplied by its own area share.
 
 </details>
 
@@ -43,16 +46,19 @@ Cell 1 touches 2 and 3 along edges. Row one is [0,1,1,0], becoming [0,0.5,0.5,0]
 
 </details>
 
-**Quick check** Which rule connects two squares touching only at a corner?
+**Quick check** How many neighbours does a corner cell of a 6 by 6 grid have under Rook and Queen rules, in that order, without wrapping?
 
-- A. Rook contiguity
-- B. Queen contiguity
-- C. Shared edge length greater than zero
+- A. 2 and 3
+- B. 4 and 8
+- C. 2 and 2
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Queen contiguity accepts a shared vertex even if there is no common edge segment.
+**A.** Two cells share an edge with the corner. One more touches it diagonally and qualifies under Queen.
+
+- **If you chose B** Those counts work for an interior cell. Sketch a corner and cross out directions that leave the grid.
+- **If you chose C** You counted both edge neighbours. Which additional cell touches the corner cell diagonally?
 
 </details>
 
@@ -71,16 +77,19 @@ The result is 0.2 × (8 + 10 + 12) + 0.4 × 14 = 11.6. Extra weight on the large
 
 </details>
 
-**Quick check** All neighbours have value 7. What does a row-standardised mean return for a nonempty row?
+**Quick check** A cell has two neighbours with values 4 and 12. Their respective weights are 0.75 and 0.25. What is the spatial lag?
 
-- A. 7 times the number of neighbours
-- B. 7
-- C. 0
+- A. 8
+- B. 10
+- C. 6
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** The common value factors out and multiplies the row sum of one.
+**C.** The lag is 0.75 × 4 + 0.25 × 12 = 3 + 3 = 6. It lies closer to the more heavily weighted neighbour.
+
+- **If you chose A** That is the unweighted mean. The smaller value has three times as much influence in the stated weights.
+- **If you chose B** This gives the larger neighbour the greater weight. Match each weight to its original value before multiplying.
 
 </details>
 
@@ -99,16 +108,19 @@ All six directed products are −1, so I = (4 ÷ 6) × (−6 ÷ 4) = −1. The m
 
 </details>
 
-**Quick check** What makes Moran’s I undefined for a constant field?
+**Quick check** Every cell in the lab grid has value 1. Why does Moran’s I have no numerical value?
 
-- A. The grid is too regular
-- B. Every observation has equal weight
-- C. The sum of squared deviations is zero
+- A. The total number of neighbour links is zero
+- B. The sum of squared deviations is zero
+- C. The sum of cell values is zero
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** When there is no variation, the normalising denominator vanishes. Displaying zero would suggest a measured lack of association.
+**B.** All values equal their mean. Each deviation is zero, making the normalising sum of squares zero. A field with no variation cannot supply this index.
+
+- **If you chose A** The grid geometry and links remain in place when the values change. Examine the differences from the mean instead.
+- **If you chose C** There are 36 ones, so their total is 36. Look at each value after subtracting the mean.
 
 </details>
 
@@ -127,16 +139,19 @@ The weights match at the midpoint, so both estimates give 20 mm. Simple distance
 
 </details>
 
-**Quick check** As the power increases with unequal positive distances, which station gains relative weight?
+**Quick check** A station 1 km away reports 10 mm and one 3 km away reports 30 mm. What happens if the inverse-distance power increases from one to two?
 
-- A. The farthest
-- B. Neither changes
-- C. The nearest
+- A. The estimate moves towards 10 mm
+- B. The estimate moves towards 30 mm
+- C. The estimate stays at the simple average
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** The ratio of the nearer weight to the farther weight grows as the distance ratio is raised to a higher power.
+**A.** The nearer weight stays at 1 while the farther weight falls from ⅓ to ⅑. The estimate drops from 15 mm to 12 mm.
+
+- **If you chose B** The more distant station’s weight changes from one third to one ninth. Which observation is gaining influence?
+- **If you chose C** A midpoint would give equal weights. Are the two stations equally far from this query point?
 
 </details>
 
@@ -155,16 +170,19 @@ Every mean is 5. Each paired region still contains a six-unit contrast. Show the
 
 </details>
 
-**Quick check** Redrawing four districts into four different districts of similar size illustrates which effect?
+**Quick check** The same four cells are grouped into two equal-area rows, then two equal-area columns. What explains the changed regional means?
 
-- A. A change of units from metres to feet
-- B. A change in sensor precision
-- C. Zoning
+- A. A scale effect from larger aggregation units
+- B. A zoning effect with group size held fixed
+- C. A sampling effect from replacing observations
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** The grouping changes while the approximate number and size of reporting units stay fixed.
+**B.** The regions contain different combinations of observations while their sizes remain fixed. This is the zoning component of the modifiable areal unit problem.
+
+- **If you chose A** Count the cells in each group before and after the redraw. Did the size of a group change?
+- **If you chose C** Track the four original values. All four remain present in both arrangements. What changed about the pairs?
 
 </details>
 
@@ -183,16 +201,19 @@ Suppose year 6 in valley C is the target. Train on years 1–5 outside C. Keep a
 
 </details>
 
-**Quick check** Which evaluation targets transfer to an unseen city?
+**Quick check** Which test best estimates performance next year in a valley with no prior observations available to the model?
 
-- A. Shuffle pixels within each city
-- B. Train and test on the same neighbourhoods
-- C. Hold out complete cities
+- A. Randomly split hourly readings across all valleys and years
+- B. Train on earlier years elsewhere, then test a later year in this valley
+- C. Train on earlier years in all valleys, then test here the next year
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** A city-level holdout tests a spatial jump similar to the intended deployment. Multiple held-out cities help reveal variability.
+**B.** Keep the entire evaluation valley and future period out of training and tuning. The test now asks for transfer to an unfamiliar place at a later time.
+
+- **If you chose A** Nearby hours can share weather patterns, and the same valley can appear in both sets. What would actually be available when predicting?
+- **If you chose C** Time is separated, but the model still knows the test valley from earlier readings. Hold out the place as well as the future.
 
 </details>
 
@@ -211,15 +232,18 @@ Both sets have a mean absolute error of 2. The first root mean squared error is 
 
 </details>
 
-**Quick check** A positive residual means what under this convention?
+**Quick check** Residuals are observations minus predictions. Every coastal residual is −3°C while the inland average residual is +3°C. What is the coastal bias in the predictions?
 
-- A. The model overpredicted
-- B. The model underpredicted
-- C. The prediction exactly matched
+- A. They are 3°C too low
+- B. There is no coastal bias
+- C. They are 3°C too high
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Observation minus prediction is positive only when the observation is larger. Write this sign convention on the legend.
+**C.** A residual of −3 means observation − prediction = −3. Predictions exceed observations by three degrees at each coastal site.
+
+- **If you chose A** Try an observed 17°C. What prediction would you subtract from 17 to get −3?
+- **If you chose B** Errors elsewhere might cancel the coastal average in a regional total. Focus on the repeated sign within the coast.
 
 </details>

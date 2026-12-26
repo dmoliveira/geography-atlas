@@ -15,16 +15,19 @@ Ground flow usually starts from a terrain model with appropriate treatment of st
 
 </details>
 
-**Quick check** Two height grids have equal cell widths. What still needs checking before subtraction?
+**Quick check** Two aligned height models taken on the same day use one vertical datum. The roof is 127 m in a surface model and bare ground is 112 m. What does the difference estimate?
 
-- A. Whether they use identical file names
-- B. Whether both are displayed in green
-- C. Alignment, surface meaning and vertical datum
+- A. A 15 m change in terrain over time
+- B. A roof elevation of 15 m above the datum
+- C. A 15 m height above local ground
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** A matching resolution cannot guarantee that corresponding cells describe the same location, object or height system.
+**C.** Subtracting the local ground elevation removes the shared height reference. The roof is approximately 127 − 112 = 15 m above ground here.
+
+- **If you chose A** The two observations refer to the same date. What differs about the surfaces being represented?
+- **If you chose B** The roof elevation in the common datum is already given. Subtracting ground height changes the reference point.
 
 </details>
 
@@ -43,16 +46,19 @@ The northward component is 8 ÷ 20 = 0.4. The magnitude is 0.5, giving 50% or ab
 
 </details>
 
-**Quick check** A rise of 10 m over 10 horizontal metres corresponds to which angle?
+**Quick check** On a 10 m grid the western neighbour is at 100 m and the eastern neighbour at 106 m. The north and south heights match. What grade does the central difference give?
 
-- A. 100°
-- B. 10°
-- C. 45°
+- A. 60%
+- B. 30%
+- C. 16.7%
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** The grade is 100%, while the inverse tangent of one gives an angle of 45°.
+**B.** The rise of 6 m spans 20 m, so the gradient magnitude is 0.30. This is 30% grade and about 16.7° of slope.
+
+- **If you chose A** The western and eastern neighbours sit on opposite sides of the centre. Count how many 10 m intervals separate them.
+- **If you chose C** The inverse tangent converts a gradient into an angle in degrees. The requested grade uses a percentage of horizontal run.
 
 </details>
 
@@ -71,16 +77,19 @@ Bright and dark sides change. The source stays at 353 m, the trace drops 183 m o
 
 </details>
 
-**Quick check** How should aspect be stored on an exactly flat cell?
+**Quick check** Height increases only as you move north. Which aspect matches the course convention?
 
-- A. Always 0° north
-- B. Always 180° south
-- C. Undefined or a documented special value
+- A. 0° north
+- B. 180° south
+- C. 90° east
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** The zero gradient gives no preferred downslope direction. A valid compass direction would invent one.
+**B.** Aspect points down the steepest slope. Here descent is south, half a clockwise turn from north.
+
+- **If you chose A** North is the direction of increasing elevation. Imagine which way a ball would start rolling.
+- **If you chose C** An eastward move stays at the same elevation in this example. Find the direction where height drops fastest.
 
 </details>
 
@@ -99,16 +108,19 @@ The diagonal gradient becomes 9 ÷ 14.14 ≈ 0.636, beating 0.60. With no lower 
 
 </details>
 
-**Quick check** Which D8 candidate wins on an equal-sided grid?
+**Quick check** On a 10 m square grid the eastward drop is 6 m and the northeast drop is 8 m. All other neighbours are higher. Which step does D8 choose?
 
-- A. The greatest positive drop per horizontal distance
-- B. Always the lowest elevation
-- C. Always the closest neighbour
+- A. East, with a downhill grade of 60%
+- B. Northeast, with a downhill grade of 80%
+- C. Northeast, with a downhill grade near 57%
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** Comparing slope accounts for the longer diagonal distance. Comparing raw drops can select the wrong neighbour.
+**A.** The eastward gradient is 6 ÷ 10 = 0.60. The diagonal gradient is about 8 ÷ 14.14 = 0.566. The steeper step goes east.
+
+- **If you chose B** The diagonal drop is larger, but a diagonal spans about 14.14 m. Divide by the distance actually travelled.
+- **If you chose C** You adjusted for the diagonal correctly. Compare this percentage with 6 m divided by the 10 m eastward step.
 
 </details>
 
@@ -127,16 +139,19 @@ B now has two, C four and E six. Six times 400 is 2,400 square metres or 0.24 he
 
 </details>
 
-**Quick check** Why process cells from high to low for strictly descending links?
+**Quick check** A and B both drain into C. C and D drain into E. Each 20 m square cell contributes itself once. What area accumulates at E?
 
-- A. High cells always contribute more rain
-- B. All incoming contributions arrive before the receiver is processed
-- C. It makes every cell a sink
+- A. 2,000 m²
+- B. 1,600 m²
+- C. 1,200 m²
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** The order follows the directed edges, allowing a single accumulation pass once the cells have been sorted.
+**A.** Five distinct cells contribute, including the outlet. Each has area 20 × 20 = 400 m², so E accumulates 2,000 m².
+
+- **If you chose B** You may have counted only the upstream cells. Check whether the receiving cell contributes under this convention.
+- **If you chose C** The two direct inflows and E are only part of the area. Trace which earlier cells have already contributed to C.
 
 </details>
 
@@ -155,16 +170,19 @@ Only the 96 m cell has positive depth, giving 200 cubic metres. Check connectivi
 
 </details>
 
-**Quick check** Which expression avoids negative storage contributions?
+**Quick check** A level water surface stands at 98 m over three connected 10 m square cells with floors at 96, 98 and 99 m. What volume is stored?
 
-- A. Cell area × floor height
-- B. Cell area × (floor height − water level)
-- C. Cell area × max(0, water level − floor height)
+- A. 100 m³
+- B. 200 m³
+- C. 20 m³
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** Only a floor below the water level contributes positive depth. The simple formula also assumes the cell is connected to the water body.
+**B.** The depths after clipping at zero are 2, 0 and 0 m. Only the first cell contributes, giving 2 × 100 = 200 m³.
+
+- **If you chose A** Check the cell above water. Its negative difference cannot subtract water stored in a submerged cell.
+- **If you chose C** Depth times one side gives a cross-sectional area. A volume needs depth multiplied by the full footprint of each cell.
 
 </details>
 
@@ -183,16 +201,19 @@ Raising the target by x raises the line at the ridge by 0.4x. Set 0.4x = 3 to ge
 
 </details>
 
-**Quick check** Which quantity determines the interpolation weight at an obstacle?
+**Quick check** A ridge lies one quarter of the horizontal distance from an observer to a target. The target alone rises by 8 m. How far does the straight sight line rise at the ridge?
 
-- A. The absolute elevation of the observer
-- B. The map’s colour scale
-- C. Distance to the obstacle divided by total horizontal distance
+- A. 6 m
+- B. 8 m
+- C. 2 m
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** The fraction measures progress along the profile. The endpoint elevations determine the vertical change applied to that fraction.
+**C.** Multiply the target change by the fraction measured from the fixed observer. One quarter of 8 m is 2 m.
+
+- **If you chose A** Six metres would apply three quarters of the way from the observer. Check which endpoint stays fixed.
+- **If you chose B** Only the target rises the full eight metres. The change starts at zero at the observer and grows linearly along the profile.
 
 </details>
 
@@ -211,15 +232,18 @@ The direct cost is eight minutes and the detour costs six. A 2 km detour would t
 
 </details>
 
-**Quick check** Which quantity belongs on a cost-weighted graph edge?
+**Quick check** Two diagonal neighbours on a 100 m square grid have frictions 2 and 4 min/km. What is the step cost using mean endpoint friction?
 
-- A. Endpoint elevation alone
-- B. The number of cells in the entire raster
-- C. Travel distance times a suitable cost per distance
+- A. About 0.424 minutes
+- B. About 0.300 minutes
+- C. About 0.849 minutes
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** An edge cost represents incremental effort. Multiplying by physical distance keeps diagonal and orthogonal moves comparable.
+**A.** The mean friction is 3 min/km. Multiply by 0.1 × √2 km to get about 0.424 minutes.
+
+- **If you chose B** You used a side length. A diagonal covers more than 100 m on this grid.
+- **If you chose C** This uses the sum of the endpoint frictions. The model asks for their mean before multiplying by distance.
 
 </details>

@@ -15,16 +15,19 @@ Only the C list changes, becoming [A]. The journeys A to C and C to B take two l
 
 </details>
 
-**Quick check** Where should a street graph generally create a decision vertex?
+**Quick check** A road runs both ways between A and B. A one-way lane goes from B to C. There are no other links. Which list gives the permitted next stops from B?
 
-- A. A junction allowing movement between streets
-- B. Every pixel in the basemap
-- C. Every crossing including disconnected overpasses
+- A. A and C
+- B. A only
+- C. C only
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** The graph represents allowable movement. Shape points and crossings can be stored without implying a route choice.
+**A.** A traveller can use B → A on the two-way road and B → C on the one-way lane. The missing C → B movement affects departures from C.
+
+- **If you chose B** You allowed the return to A. Check the arrow on the other lane. Which end is its starting point?
+- **If you chose C** A two-way road is represented by a move in each direction. Include the movement starting at B on that road too.
 
 </details>
 
@@ -43,16 +46,19 @@ The first takes ten minutes moving plus two waiting. The second takes ten minute
 
 </details>
 
-**Quick check** Which objective can breadth-first search optimise on an unweighted graph?
+**Quick check** One route has two edges taking 7 minutes each. The other has three edges taking 3 minutes each. What does unweighted breadth-first search select?
 
-- A. Fewest edges
-- B. Minimum total minutes for unequal edge times
-- C. Minimum toll for arbitrary prices
+- A. Three edges, 9 minutes
+- B. Two edges, 7 minutes
+- C. Two edges, 14 minutes
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** A breadth-first traversal explores layers of equal hop count. Unequal costs require a weighted method.
+**C.** Breadth-first search minimises edge count, so it reaches the two-edge destination first. A weighted search can identify the nine-minute alternative.
+
+- **If you chose A** This is the fastest trip. Which quantity determines the layers of an unweighted breadth-first search?
+- **If you chose B** You found the route with fewer edges. Add both edge times to find its total duration.
 
 </details>
 
@@ -71,16 +77,19 @@ Settle A, C, B, D, E, F. From D, F first receives 7 + 6 = 13. E improves from 11
 
 </details>
 
-**Quick check** When can a standard Dijkstra search safely stop for a single target?
+**Quick check** In the lab, Dijkstra’s search from A first gives F a 13-minute label. E remains unsettled at 10 minutes and E–F takes 2. What should happen?
 
-- A. When a first path reaches the target
-- B. Immediately after all source neighbours are inserted
-- C. When the target is settled with its minimum tentative value
+- A. Settle F immediately at 13
+- B. Settle E and improve F to 12
+- C. Settle E and leave F at 13
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** Nonnegative remaining costs justify settlement. A discovered target can still be improved until that point.
+**B.** E has the smaller tentative time. Relaxing E–F gives 10 + 2 = 12 minutes. The search may stop when F itself is settled.
+
+- **If you chose A** The first path to a destination is tentative. Compare F’s label with the smallest unsettled label before stopping.
+- **If you chose C** Relax the last edge. Compare the known value at F with the distance to E plus the time from E to F.
 
 </details>
 
@@ -99,16 +108,19 @@ The dense matrix has 50,000² = 2.5 billion cells, or 10 billion bytes. Edge rec
 
 </details>
 
-**Quick check** Why can there be several heap entries for one vertex?
+**Quick check** A lazy min-heap yields (5, B) after a shorter path set B’s current label to 3. What should the search do?
 
-- A. Every vertex has negative weight
-- B. The graph must have parallel streets
-- C. An improved distance was inserted without removing the old one
+- A. Restore the label of 5 and scan all outgoing edges again
+- B. Replace 3 with the difference between the two labels
+- C. Discard this stale entry and keep the best label of 3
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** Lazy insertion avoids a decrease-key operation. A best-distance check keeps older entries from causing redundant expansion.
+**C.** The entry at cost 5 is obsolete. Skipping it preserves the improved path and avoids expanding B again on an inferior route.
+
+- **If you chose A** A queued value records what was known at insertion time. Check it against the current best distance before updating anything.
+- **If you chose B** The two values describe whole paths to B. Their difference measures how much time was saved.
 
 </details>
 
@@ -127,16 +139,19 @@ Q has priority 11, ahead of P at 12. But 5 exceeds 2 + 2, so the estimate at P f
 
 </details>
 
-**Quick check** Which heuristic is always admissible for nonnegative remaining costs?
+**Quick check** An edge u → v costs 4 minutes and h(v) = 3 minutes. What is the largest h(u) that passes the consistency test on this edge?
 
-- A. Zero
-- B. Double the true remaining cost when positive
-- C. An arbitrary fixed hour
+- A. 7 minutes
+- B. 4 minutes
+- C. 1 minute
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** Zero never overestimates, although it offers no guidance towards the goal.
+**A.** Consistency here requires h(u) ≤ 4 + 3. Seven minutes reaches the bound. Check every other edge and the goal separately.
+
+- **If you chose B** A consistent estimate can include both the next edge and the estimated cost left at its far end. Use both terms.
+- **If you chose C** Subtracting the estimates checks a difference. The question asks for the largest starting estimate compatible with this directed edge.
 
 </details>
 
@@ -155,16 +170,19 @@ A and B are reachable. Three minutes remain at B, permitting 3 ÷ 7 of the edge 
 
 </details>
 
-**Quick check** Which quantity should determine whether a vertex is inside a ten-minute catchment?
+**Quick check** You reach the start of an edge in 8 minutes. Its full travel time is 6 minutes at uniform speed. What fraction can you cover from that end in a 12-minute total budget?
 
-- A. The number of streets incident to it
-- B. Its minimum travel time
-- C. Its map distance alone
+- A. One third
+- B. One half
+- C. Two thirds
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** A vertex qualifies if at least one permitted route reaches it within the time budget.
+**C.** After eight minutes the remaining four cover 4 ÷ 6 = ⅔ of the edge. This assumes no delay and constant speed.
+
+- **If you chose A** One third is the part of the edge still out of reach at the deadline. Compare the time you have left with the full edge time.
+- **If you chose B** How many minutes remain after reaching the start? Compare this with the time needed on this particular edge.
 
 </details>
 
@@ -183,16 +201,19 @@ Only the edge leading to the fourth vertex is a bridge. Removing a triangle edge
 
 </details>
 
-**Quick check** A closed edge changes a trip from finite to unreachable. How should the result be reported?
+**Quick check** A physical bridge closes. Every pair of vertices is still connected, but one trip takes 15 minutes longer. Was its edge a graph bridge in this undirected network?
 
-- A. As zero extra minutes
-- B. As lost connectivity, separately from finite detours
-- C. As an unchanged average
+- A. Yes, its removal increased the shortest travel time
+- B. No, the number of connected components stayed the same
+- C. Yes, because it was the cheapest crossing for at least one pair
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** No finite detour represents a missing route. Count lost access alongside delay for trips that remain possible.
+**B.** A graph bridge separates a connected component when removed. This closure causes delay while leaving connectivity intact.
+
+- **If you chose A** A longer detour is an important service effect. The graph definition instead asks whether a route still exists at all.
+- **If you chose C** An edge on a shortest path can have a more expensive replacement. Check the effect of removal on reachability.
 
 </details>
 
@@ -211,15 +232,18 @@ With equal groups, X costs 100 and Y 60 person-minutes. For n users at A, X cost
 
 </details>
 
-**Quick check** Which objective directly limits the slowest user’s trip?
+**Quick check** Nine users live at A and one at B. Trips to site X take 2 and 18 minutes, respectively. Site Y takes 6 from both. What minimises the longest trip?
 
-- A. Minimise the maximum travel time
-- B. Minimise the number of street names
-- C. Minimise the average edge length
+- A. Site Y, with a worst trip of 6 minutes
+- B. Site X, with a mean trip of 3.6 minutes
+- C. Site X, with a shortest trip of 2 minutes
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** The maximum considers the least accessible demand point explicitly. Total travel time can conceal that experience.
+**A.** The maximum is 18 minutes at X and 6 at Y. X has a lower demand-weighted mean, so changing the objective changes the choice.
+
+- **If you chose B** That mean is correct for X. Which single traveller’s experience does it hide?
+- **If you chose C** The shortest trip is the best experience at X. The decision rule asks you to protect the person travelling longest.
 
 </details>

@@ -40,7 +40,8 @@ test('learn, try again, save, reopen, export and restore on a different profile'
   await button(page, /^Save · Bookmark/).click()
   const note = 'A path to the gate 🧭 — São Paulo <example>'
   await page.getByRole('textbox', { name: 'Field notes' }).fill(note)
-  await button(page, /paper size/).click()
+  await button(page, /scale bar on each map/).click()
+  await expect(page.locator('.feedback p')).toContainText('converts a drawn length')
   await expect(page.getByText('Try another answer.')).toBeVisible()
   expect((await record(page)).done).toEqual([])
   await button(page, /legend on each map/).click()
@@ -143,6 +144,22 @@ test('a due review advances the interval and holds the answer order steady', asy
   await expect(heading(page, 'Session finished')).toBeVisible()
   await button(page, 'Try five mixed questions').click()
   await expect(page.locator('.intro')).toContainText('Question 1 of 5')
+})
+
+test('feedback follows the chosen meaning after review positions rotate', async ({ page }) => {
+  const now = Date.now()
+  await seed(page, JSON.stringify(answer(blank(), lesson, true, now - 2 * 86400000)))
+  await page.goto('./#/review')
+  const options = page.locator('.options button')
+  await expect(options.first()).toContainText('north arrow')
+  await options.first().click()
+  await expect(page.locator('.feedback p')).toContainText('turn the page')
+  await button(page, /scale bar on each map/).click()
+  await expect(page.locator('.feedback p')).toContainText('converts a drawn length')
+  await button(page, /legend on each map/).click()
+  await expect(page.locator('.feedback.yes p')).toContainText('Each legend defines')
+  const recordAfter = await record(page)
+  expect(recordAfter.done).toContain(lesson)
 })
 
 test('an open journal updates when a missed review is due', async ({ page }) => {

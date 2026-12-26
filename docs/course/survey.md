@@ -15,16 +15,19 @@ The difference is 300 × 21 ÷ 6,378 ≈ 0.99 mm. A thick pencil could obscure t
 
 </details>
 
-**Quick check** What are the units of flattening?
+**Quick check** You convert both radii of an ellipsoid from kilometres to metres. What happens to its flattening (a − b) ÷ a?
 
-- A. Metres
-- B. It is dimensionless
-- C. Square kilometres
+- A. It grows by a factor of 1,000
+- B. It falls by a factor of 1,000
+- C. Its numerical value is unchanged
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Dividing a length difference by a length cancels the units.
+**C.** The same factor of 1,000 multiplies the numerator and denominator and cancels. Flattening is a dimensionless ratio.
+
+- **If you chose A** The difference between the radii does grow by 1,000. Apply the same conversion to the denominator as well.
+- **If you chose B** The denominator grows, but the two radii in the numerator share that unit change. Write the conversion on every term.
 
 </details>
 
@@ -43,16 +46,19 @@ The apparent eastward rate is 0.42 ÷ 12 = 0.035 m per year. Confirm the same ph
 
 </details>
 
-**Quick check** What additional metadata matters when a coordinate frame changes with time?
+**Quick check** A monument’s two survey positions are six years apart. What comparison can reveal its average motion in a chosen global frame?
 
-- A. Coordinate epoch
-- B. File creation program alone
-- C. Symbol diameter
+- A. Shift both positions to one date using the velocity being tested
+- B. Use a common frame and keep the original survey dates
+- C. Subtract coordinates in the two original, different frames
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** The coordinate epoch ties a position to a date. File creation may happen much later.
+**B.** Compare the same monument in one frame while keeping the elapsed time. Divide its displacement by six years and report the measurement uncertainty.
+
+- **If you chose A** If you first subtract the motion predicted by that velocity, the difference measures a residual. What motion are you trying to estimate?
+- **If you chose C** Frame origins, orientations and their time dependence can contribute to the difference. Express the two positions on a common basis.
 
 </details>
 
@@ -71,16 +77,19 @@ Multiply 300 million metres per second by 20 billionths of a second to get about
 
 </details>
 
-**Quick check** How many independent pseudorange equations are normally needed for the four unknowns?
+**Quick check** A receiver clock is 2 microseconds fast. Roughly how much extra distance would that add to each uncorrected pseudorange?
 
-- A. Exactly two
-- B. Three with no other information
-- C. At least four
+- A. 600 m
+- B. 0.6 m
+- C. 600 km
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** The common receiver clock error adds a fourth unknown beyond the three spatial coordinates.
+**A.** A fast receiver clock makes the apparent travel time longer. Multiply 300,000,000 m/s by 0.000002 s to get 600 m of common range bias.
+
+- **If you chose B** At this speed, 0.6 m is about two nanoseconds of travel. Check the number of seconds in a microsecond.
+- **If you chose C** The speed 300,000 is in kilometres per second. Multiply by two millionths of a second and convert the resulting kilometres to metres.
 
 </details>
 
@@ -99,16 +108,19 @@ Calculate 73 − (−15) = 88 m. Identify the tide gauge’s own vertical datum 
 
 </details>
 
-**Quick check** Given h = 95 m and H = 105 m, what is N?
+**Quick check** An ellipsoidal height h is 95 m and an orthometric height H is 105 m. What geoid separation N fits h ≈ H + N?
 
 - A. +10 m
 - B. −10 m
-- C. 200 m
+- C. +200 m
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Rearranging gives N ≈ h − H. The negative sign puts the geoid below the reference ellipsoid here.
+**B.** Rearrange to get N ≈ h − H = 95 − 105 = −10 m. Check that 105 + (−10) returns 95.
+
+- **If you chose A** A positive separation would put h above H. Substitute your sign into the stated relationship.
+- **If you chose C** Adding the heights counts both references. Isolate the term that converts one height to the other.
 
 </details>
 
@@ -127,7 +139,7 @@ The new point is (460, 200). At 0° expect (500, 240) and at 90° expect (540, 2
 
 </details>
 
-**Quick check** Which formula gives easting change for a clockwise bearing from north?
+**Quick check** A leg has length d and grid bearing θ clockwise from north. Which formula gives its signed easting change?
 
 - A. d × cos θ
 - B. d ÷ sin θ
@@ -136,7 +148,10 @@ The new point is (460, 200). At 0° expect (500, 240) and at 90° expect (540, 2
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** At 30° the east component is half the length. Multiplying 100 m by sin 30° gives 50 m. Dividing gives an impossible 200 m, and cosine gives the north component of 86.60 m. A 90° test alone cannot tell multiplication and division by sine apart.
+**C.** At 30° a 100 m leg gains 50 m east. Multiplying by sine gives 50, cosine gives 86.60 and dividing by sine gives 200. At 90° both sine formulas give 100, so that test alone cannot distinguish them.
+
+- **If you chose A** Try a due-north leg. At 0° this formula sends the full length east. Which component should be zero?
+- **If you chose B** At 90° this looks plausible. Try 30°, where the sine is 0.5. Can one component be longer than the whole leg?
 
 </details>
 
@@ -155,16 +170,19 @@ The first route ends 1 m east. The second closes perfectly, yet its east–west 
 
 </details>
 
-**Quick check** Which pair gives 5 m of linear misclosure?
+**Quick check** A 2,000 m traverse ends 0.3 m west and 0.4 m north of the start. What is the relative closure?
 
-- A. 3 m east and 4 m north
-- B. 3 m east and 2 m north
-- C. 5 m east and 5 m north
+- A. One part in 4,000
+- B. One part in about 2,857
+- C. One part in 5,000
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** The perpendicular components combine by the Pythagorean theorem, not by ordinary addition.
+**A.** The gap is √(0.3² + 0.4²) = 0.5 m. Divide the full traverse length by that gap to get 2,000 ÷ 0.5 = 4,000.
+
+- **If you chose B** Adding perpendicular offsets gives the length of a two-leg detour. Find the straight-line gap instead.
+- **If you chose C** Using the larger component alone ignores the westward offset. Sketch a right triangle with both offsets as legs.
 
 </details>
 
@@ -183,16 +201,19 @@ The second set averages 100 m. Its range is 100.2 − 99.8 = 0.4 m, twenty times
 
 </details>
 
-**Quick check** What typically persists when many independent readings share the same offset?
+**Quick check** A sensor reports 100.39, 100.40 and 100.41 m on a trusted 100.00 m mark. Which problem is most evident?
 
-- A. All random noise in the mean
-- B. Systematic bias
-- C. The original range of possible means
+- A. A large spread between readings
+- B. Noise removed by averaging the readings
+- C. A shared upward bias of about 0.40 m
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** A shared offset is added to every reading and therefore also to their average.
+**C.** The mean exceeds the reference by 0.40 m. The readings cluster tightly, so check calibration or a shared reference error.
+
+- **If you chose A** The range is only 0.02 m. Compare that spread with the gap between the average and the reference mark.
+- **If you chose B** Calculate the average. An offset shared by every reading can survive even when the readings agree closely.
 
 </details>
 
@@ -211,15 +232,18 @@ Spread stable identifiable locations across the scene, including corners and int
 
 </details>
 
-**Quick check** What makes three points insufficient for a general two-dimensional affine fit?
+**Quick check** Three image controls all have row v = 0. In east = au + bv + c, which coefficient cannot be estimated from those controls?
 
-- A. They lie on one line
-- B. They form a wide triangle
-- C. They use coordinates in metres
+- A. a
+- B. b
+- C. c
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** Collinear points leave one spatial direction unconstrained even when all three pairs fit exactly.
+**B.** The product bv is zero for every control, regardless of b. A point off that row is needed to detect change in the vertical image direction.
+
+- **If you chose A** Different columns u along the row still reveal how easting changes horizontally. Look for a term that vanishes in every equation.
+- **If you chose C** The intercept shifts every easting by the same amount. Distinct columns can identify that shift and the horizontal slope.
 
 </details>

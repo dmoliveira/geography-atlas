@@ -15,16 +15,19 @@ Use connected lines with lengths in metres, station points with pump availabilit
 
 </details>
 
-**Quick check** Which model best represents continuously varying elevation over an area?
+**Quick check** Which layer could directly represent how bright the ground is between street lamps?
 
-- A. A list of street names
-- B. A sampled field
-- C. One point per municipality
+- A. A grid of measured or estimated light levels
+- B. A point layer of lamp installation dates
+- C. A line layer of underground power cables
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** A sampled field represents how a quantity changes from place to place across the entire domain.
+**A.** A field represents variation across space. A grid of light values samples that field, including locations with no lamp.
+
+- **If you chose B** Installation dates describe individual fixtures. What would they say about brightness on a path halfway between two lamps?
+- **If you chose C** Cable locations describe the supply network. Brightness depends on more than proximity to a cable.
 
 </details>
 
@@ -43,16 +46,19 @@ An overpass permits travel along each level with no transition unless a ramp exi
 
 </details>
 
-**Quick check** What does a visual intersection of two road lines prove?
+**Quick check** Two road lines cross on a map. What information most directly supports adding a turn between them to a routing graph?
 
-- A. Their representations intersect in the plane
-- B. Drivers can change roads
-- C. The roads share an elevation
+- A. Matching horizontal coordinates at the crossing
+- B. Matching road class and posted speed limit
+- C. A shared junction with a permitted turn
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** Connectivity requires more information than two-dimensional overlap.
+**C.** Connectivity and turn permission are separate from the shape of the drawn lines. Both matter to a traveller changing roads.
+
+- **If you chose A** An overpass can place two roads at the same horizontal position on different levels. Check how the roads connect.
+- **If you chose B** Road class helps estimate travel cost. Two equally fast roads can still cross without a connection.
 
 </details>
 
@@ -71,16 +77,19 @@ There are 200 × 200 cells and six bytes per cell, giving 240,000 bytes. Triplin
 
 </details>
 
-**Quick check** What happens to cell count when square cell width is halved at a fixed extent?
+**Quick check** A 600 m by 400 m raster uses 20 m square cells. You resample to 10 m cells over the same extent. How many output cells are there?
 
-- A. It quadruples
-- B. It doubles
-- C. It halves
+- A. 1,200
+- B. 2,400
+- C. 600
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** Both the number of rows and the number of columns double.
+**B.** The new grid has 60 columns and 40 rows, giving 2,400 cells. Four times as many cells represent the same original coverage.
+
+- **If you chose A** Halving cell width doubles the number of columns. What happens to the rows?
+- **If you chose C** This is the original 30 by 20 grid. Compute both new dimensions using the smaller spacing.
 
 </details>
 
@@ -99,16 +108,19 @@ Inspect coordinates, units, axis order, datum and metadata before any transforma
 
 </details>
 
-**Quick check** Which operation should change coordinate values to represent the same place in a different projection?
+**Quick check** A GPS layer already has its correct source CRS in degrees. Which operation creates metre coordinates for a local distance analysis?
 
-- A. Renaming a file
-- B. Reprojection
-- C. Assigning a different label to the same numbers
+- A. Transform the coordinates into a local metre grid
+- B. Assign the local grid label to the original numbers
+- C. Change the display units on the map scale bar
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** A coordinate transformation computes new positions in the target system. A label alone cannot do the conversion.
+**A.** A transformation uses both reference systems to compute new coordinates for each location. Keep the original layer with its correct definition.
+
+- **If you chose B** Changing a label leaves longitude and latitude unchanged. Would 151 degrees and 151 metres locate the same point?
+- **If you chose C** Display settings can change what a viewer reads without changing the stored coordinates. The analysis needs new coordinate values.
 
 </details>
 
@@ -127,16 +139,19 @@ At 200 m the circles touch at sample 4, (500, 300). One point qualifies, yet it 
 
 </details>
 
-**Quick check** Which operation helps estimate the combined footprint of overlapping service circles?
+**Quick check** Two 200 m circular buffers have centres 400 m apart. Boundaries count. Which statement holds?
 
-- A. Dissolve the overlapping polygons
-- B. Sum all circle areas directly
-- C. Count all vertices
+- A. One shared point and zero shared area
+- B. No shared points and zero shared area
+- C. One shared point and one cell of shared area
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** Dissolving produces a union in which shared regions are counted once.
+**A.** The circles are tangent. The midpoint is exactly 200 m from both centres, and a single point has zero area.
+
+- **If you chose B** Look at the midpoint. How far is it from each centre, and does the rule include equality?
+- **If you chose C** A sample has a location. Its presence does not automatically give the whole surrounding raster cell to the overlap.
 
 </details>
 
@@ -155,16 +170,19 @@ Strict interior membership produces three matches. Including the shared boundary
 
 </details>
 
-**Quick check** Which operation yields a road geometry clipped to a district?
+**Quick check** A road crosses a district once on the way in and once on the way out. Which operation returns the portion inside the district?
 
-- A. Geometric intersection
-- B. A table sort
-- C. A count of matching districts
+- A. Intersect the road with the district’s boundary line
+- B. Join the district name to the original road record
+- C. Intersect the road with the district polygon
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** Intersection returns only the portion shared by the road and the district polygon.
+**C.** The common part of the line and the filled polygon is a line segment in this crossing example. Its length excludes the road outside the district.
+
+- **If you chose A** At each crossing the two lines share just one point. The task asks for the length of road across the interior.
+- **If you chose B** A spatial join can attach the name to the entire road. Which operation changes the line geometry so its length is measured only inside?
 
 </details>
 
@@ -183,16 +201,19 @@ Use nearest neighbour for land-cover codes. Bilinear interpolation is often suit
 
 </details>
 
-**Quick check** Which method guarantees that each output value came from a source cell, assuming valid neighbours?
+**Quick check** Your source raster uses 1 for forest and 3 for water. Which resampling rule is guaranteed to copy an existing code at every valid sample?
 
-- A. Bilinear interpolation
-- B. Nearest neighbour
-- C. A moving average
+- A. Use bilinear interpolation
+- B. Copy the nearest neighbour’s value
+- C. Round the local mean to an integer
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Copying an existing cell keeps the original set of possible categories.
+**B.** Nearest neighbour selects the value of an actual source cell. It preserves the code set but can change the locations of boundaries.
+
+- **If you chose A** Halfway between codes 1 and 3, an average can produce 2. Is that a valid class in this layer?
+- **If you chose C** Rounding removes fractions. It can still produce an integer the source never used as a category.
 
 </details>
 
@@ -211,15 +232,18 @@ A complete record is {"type":"Feature","id":7,"geometry":{"type":"Point","coordi
 
 </details>
 
-**Quick check** Which coordinate sequence correctly represents 8° N, 40° W in GeoJSON?
+**Quick check** A station lies at 8° N, 40° W. Which coordinate array is correct in a GeoJSON Point?
 
-- A. [-40,8]
-- B. [8,-40]
-- C. [40,-8]
+- A. [8, −40]
+- B. [40, 8]
+- C. [−40, 8]
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** Longitude comes first and west is negative. Both swapped numbers can be in range, so a range check alone is insufficient.
+**C.** Write longitude before latitude. West is negative and north positive. Both numbers are in decimal degrees.
+
+- **If you chose A** Both signs match the field card but the first slot in a GeoJSON position is longitude. A range check alone would accept this swapped pair.
+- **If you chose B** The order is right. Which sign distinguishes west of the prime meridian from east?
 
 </details>

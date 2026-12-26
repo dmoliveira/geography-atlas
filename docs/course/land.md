@@ -15,16 +15,19 @@ An inclined band dipping beneath the continent fits these observations. A dense 
 
 </details>
 
-**Quick check** Where would you expect new ocean floor to form?
+**Quick check** Earthquakes become progressively deeper inland from an offshore trench. Which model best explains that pattern?
 
-- A. A spreading ridge
-- B. A continental collision belt
-- C. A transform fault
+- A. Two plates pull apart at a ridge
+- B. Two plates slide sideways along a fault
+- C. One plate descends beneath another
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** At a spreading ridge, diverging plates make space for magma to rise and solidify.
+**C.** A descending plate can carry earthquake sources deeper under the overriding plate. A cross section shows this pattern better than a surface map alone.
+
+- **If you chose A** At a spreading ridge, look for new crust near the surface. What would carry earthquake sources deeper towards the continent?
+- **If you chose B** Sideways motion can produce a line of earthquakes. It does not by itself explain a plane of events dipping inland from a trench.
 
 </details>
 
@@ -43,16 +46,19 @@ Include release, movement and storage. Compare repeated profiles tied to the sam
 
 </details>
 
-**Quick check** A rock breaks apart in place after repeated freezing. Which process best fits?
+**Quick check** Roots split a rock. A fragment stays in its original position. Which process has definitely occurred?
 
-- A. Deposition
-- B. Physical weathering
-- C. River transport
+- A. Physical weathering
+- B. Erosion by transport
+- C. Deposition from a flow
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** The fragments changed size before any removal. Transport would require displacement.
+**A.** The roots broke the rock in place. A later flow might remove, transport and deposit the fragment elsewhere.
+
+- **If you chose B** Where has the fragment been moved from its original position? Separate the break from any later removal.
+- **If you chose C** Deposition requires material to arrive and settle. This fragment has just broken in place.
 
 </details>
 
@@ -71,16 +77,19 @@ The western boundary climbs the shared ridge. The town boundary runs around both
 
 </details>
 
-**Quick check** Which change usually enlarges a surface watershed?
+**Quick check** A gauge on stream A moves just below its junction with stream B. With no diversions, what happens to its surface watershed?
 
-- A. Moving the outlet upstream
-- B. Moving the outlet below another tributary
-- C. Changing the map colours
+- A. It loses the headwaters of A
+- B. It gains the land draining to B
+- C. It keeps the original watershed
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** A downstream outlet collects the additional tributary’s drainage area, assuming no diversion.
+**B.** Both streams now pass the gauge. The old divide between the tributaries lies inside the combined drainage area.
+
+- **If you chose A** Trace a drop falling far upstream on A. It still passes the new gauge after joining B.
+- **If you chose C** That ridge separates the two tributaries upstream. Downstream of their junction, water from both sides can reach the same gauge.
 
 </details>
 
@@ -99,16 +108,19 @@ The outer bank switches sides between bends. Place each bar on the inside. The p
 
 </details>
 
-**Quick check** Which observation most directly measures bank migration?
+**Quick check** A point bar grows on the left bank of a bend as you face downstream. Where would you first look for active bank retreat?
 
-- A. A single measurement of depth
-- B. Repeated surveyed bank positions
-- C. The colour of the water
+- A. On the growing bar on the left
+- B. Equally on both banks of the bend
+- C. On the opposite bank of that bend
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Positions referenced to a common coordinate frame show displacement. A single image cannot give its rate.
+**C.** A point bar commonly marks the inside. Check the opposite outer bank for retreat and compare surveys before claiming a rate.
+
+- **If you chose A** A growing bar records sediment gain at that location. Where on a bend is the flow often more erosive?
+- **If you chose B** The two banks experience different flow conditions. Use the bar to identify the likely inside of the bend.
 
 </details>
 
@@ -127,16 +139,19 @@ Draw a narrow V and a broader U. A flatter floor can store gravel. Look for para
 
 </details>
 
-**Quick check** What helps explain a waterfall from a hanging valley?
+**Quick check** A stream falls from a high side valley to the floor of a broad glacial trough. Which explanation fits the height difference?
 
-- A. Different depths of glacial erosion
-- B. A change of map projection
-- C. A uniform flat valley floor
+- A. The tributary glacier cut more deeply
+- B. The main glacier eroded a deeper floor
+- C. Both glaciers cut to the same final elevation
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** A deeper trunk valley can leave the smaller tributary perched above it.
+**B.** A deep main trough can leave a tributary valley hanging above it. The stream drops as it leaves that side valley.
+
+- **If you chose A** Draw the floor left by the ice that eroded most deeply. Which floor should be lower after retreat?
+- **If you chose C** Floors left at equal heights would meet without this step. Look for a process that creates a difference in floor height.
 
 </details>
 
@@ -155,16 +170,19 @@ One third of 12 is 4, leaving 8 million tonnes for delivery. The balance is 8 �
 
 </details>
 
-**Quick check** What is a distributary?
+**Quick check** A river carries 16 million tonnes per year upstream. A dam traps 25%. The delta exports 13 million tonnes per year. How does its stored mass change in one year?
 
-- A. A branch carrying flow away from the main channel
-- B. A tributary joining upstream
-- C. A ridge dividing two valleys
+- A. It gains 3 million tonnes
+- B. It loses 1 million tonnes
+- C. It loses 9 million tonnes
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** A delta distributary takes part of the parent flow along a separate route to the receiving water.
+**B.** The dam traps 4 million tonnes, leaving 12 million for the delta. Delivery minus export is 12 − 13 = −1 million tonnes.
+
+- **If you chose A** That balance would apply if the whole upstream load arrived. Account for the share held behind the dam.
+- **If you chose C** Four million tonnes is the amount trapped. Work out how much of the original sixteen actually reaches the delta.
 
 </details>
 
@@ -183,16 +201,19 @@ Sample both sides at consistent distances and include an unaffected section of s
 
 </details>
 
-**Quick check** Which evidence best tests whether a groyne changes sand supply?
+**Quick check** Net sand movement is westward along a beach. Where would you expect the first build-up against a new groyne?
 
-- A. A photo from the day it opened
-- B. One offshore depth value
-- C. Repeated profiles on both sides and a comparison beach
+- A. Along the groyne’s east face
+- B. Along the groyne’s west face
+- C. On both sides at equal rates
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** Multiple times and a comparison location help distinguish a local response from a coast-wide event.
+**A.** Westward drift brings sand from the east. That side receives the incoming load and the beach beyond the groyne may receive less.
+
+- **If you chose B** Trace a sand grain travelling west. Which face of the structure will it encounter first?
+- **If you chose C** Waves can reverse seasonally, but this question specifies a net transport direction. Compare the incoming and sheltered sides.
 
 </details>
 
@@ -211,15 +232,18 @@ Depth describes the hazard, the homes measure exposure, and floor height can inf
 
 </details>
 
-**Quick check** A new block of homes appears within an unchanged inundation footprint. What rises directly?
+**Quick check** Two districts each have 100 buildings inside the same mapped flood footprint. Which comparison does that fact support?
 
-- A. Flood depth
-- B. Exposure
-- C. Rainfall intensity
+- A. They have equal shares of buildings exposed
+- B. They face equal expected repair costs
+- C. They have equal exposed building counts
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** The count of assets in the footprint increases. Hydrological changes require additional evidence.
+**C.** Exposure can be counted directly here. To compare shares we need district totals, and estimating losses would require additional evidence.
+
+- **If you chose A** The same numerator can give very different percentages. Find each district’s total building count first.
+- **If you chose B** Depth, building design, values and event likelihood affect losses. A footprint and a count cannot supply those inputs.
 
 </details>

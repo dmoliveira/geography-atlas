@@ -19,7 +19,13 @@ test('chapters have distinct titles, eight stable lesson numbers and complete an
       checks.add(l.question)
       assert(l.concept.length > 160, l.id)
       assert(l.example.length > 50 && l.task.length > 45 && l.solution.length > 60, l.id)
-      assert(l.choices[l.answer] && l.reasoning.length > 35, l.id)
+      assert(l.choices[l.answer] && l.feedback[l.answer].length > 35, l.id)
+      assert.equal(l.feedback.length, l.choices.length)
+      assert(
+        l.feedback.every((note) => note.length >= 24 && !note.includes('**')),
+        l.id,
+      )
+      assert.equal(new Set(l.feedback).size, 3, l.id)
     }
   }
   assert(titles.size >= 32)
@@ -30,6 +36,9 @@ test('refuse malformed answers and unstable numbers', () => {
     book.replace('## 01', '## 02'),
     book.replace(/\*\*[ABC]\./, '**D.'),
     book.replace('**Quick check**', ''),
+    book.replace('- **If you chose A**', '- **If you chose B**'),
+    book.replace(/- \*\*If you chose C\*\* [^\n]+/, ''),
+    book.replace(/- \*\*If you chose A\*\* [^\n]+/, '- **If you chose A** '),
     book.replace('</details>', ''),
   ])
     assert.throws(() => parseBook('maps', broken))

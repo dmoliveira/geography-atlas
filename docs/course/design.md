@@ -15,16 +15,19 @@ Compare two locations with current provision. Shorter average trips could confli
 
 </details>
 
-**Quick check** Why include an option that changes nothing?
+**Quick check** A proposal lists the average walking time for two new locker sites. What else is needed to judge whether either improves on the existing campus service?
 
-- A. To ensure a new site always wins
-- B. To measure improvement against the current arrangement
-- C. To avoid collecting any evidence
+- A. The construction cost per locker for the two new sites
+- B. A comparable average for the existing locker
+- C. The lower average of the two proposed locations
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** A baseline exposes whether expensive work would improve the stated outcome and by how much.
+**B.** Measure the same outcome for the same users and time period at all three locations. A reduction requires a baseline and a consistent metric.
+
+- **If you chose A** Cost may constrain what is affordable. To measure a travel improvement you still need a comparable travel baseline.
+- **If you chose C** Ranking two candidates against each other cannot tell you how either compares with the current arrangement. Include the existing site.
 
 </details>
 
@@ -43,16 +46,19 @@ Order rows and columns as yes, no, unknown. The yes row reads eligible, excluded
 
 </details>
 
-**Quick check** A site fails a hard constraint but excels on every preference. What happens?
+**Quick check** A site has permission but its power supply is unverified. Both are mandatory. What status follows from the three-state rule?
 
-- A. Its scores cancel the failure
-- B. Treat the missing condition as a bonus
-- C. It stays out of the eligible set
+- A. Eligible with a lower affordability score
+- B. Ineligible because a failed supply was recorded
+- C. Pending verification of the power supply
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** The constraint defines eligibility before ranking. If the rule changes, record a new scenario explicitly.
+**C.** One condition passes and the other is unknown. Keep the site out of the ranking until the missing evidence arrives, retaining the reason.
+
+- **If you chose A** A preference penalty cannot establish a mandatory fact. Check whether power has actually been confirmed.
+- **If you chose B** Unknown and confirmed failure have different implications for follow-up. What evidence do you actually have about power?
 
 </details>
 
@@ -71,16 +77,19 @@ The fixed reference scores are 1, 0.5, 0 and 0. If the only times were 5, 15 and
 
 </details>
 
-**Quick check** What is the fixed-reference score at 12 minutes?
+**Quick check** A trip-time score is (25 − minutes) ÷ 20, clipped to the interval 0 to 1. What score does a three-minute trip receive?
 
-- A. 0.65
-- B. 0.35
-- C. 1.20
+- A. 1.00
+- B. 1.10
+- C. 0.00
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** The numerator is 25 − 12 = 13. Dividing by the 20-minute interval gives 0.65.
+**A.** The raw score is 22 ÷ 20 = 1.10. Clipping puts all times below the five-minute best reference at the same maximum score.
+
+- **If you chose B** That is the raw result. Apply the final upper bound as well.
+- **If you chose C** Shorter journeys are preferred under this rule. Check which end of the scale corresponds to a better trip.
 
 </details>
 
@@ -99,16 +108,19 @@ A becomes 0.78, B becomes 0.64 and the current site falls to 0.49. Someone colle
 
 </details>
 
-**Quick check** Why check whether two criteria measure almost the same thing?
+**Quick check** A site scores 0.8 on access and 0.3 on affordability. The access weight is 0.7 and the two weights sum to one. What is its score?
 
-- A. Their combined weights may double count one preference
-- B. Correlation makes weights sum to zero
-- C. Identical criteria guarantee a fair decision
+- A. 0.55
+- B. 0.65
+- C. 0.45
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** Repeated measures can give one consideration more influence than the written priorities suggest.
+**B.** The affordability weight is 1 − 0.7 = 0.3. The score is 0.7 × 0.8 + 0.3 × 0.3 = 0.56 + 0.09 = 0.65.
+
+- **If you chose A** A simple average uses equal weights. Here access has more influence than affordability.
+- **If you chose C** This result assigns the larger weight to affordability. Match the 0.7 weight to its stated criterion.
 
 </details>
 
@@ -127,16 +139,19 @@ This is a new scenario to solve on paper. The lab keeps its original input score
 
 </details>
 
-**Quick check** At the original weight of 0.625, which site wins under the original scores?
+**Quick check** At 10% access weight, Hall A scores 0.36, Hall B scores 0.78 and the current site scores 0.805. All are eligible. What wins?
 
-- A. A wins by 0.5
-- B. They tie
-- C. B necessarily wins
+- A. The current site at 0.805
+- B. Hall B with a score of 0.78
+- C. Hall A with a score of 0.36
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Both scores equal 0.675. A tie should be visible before applying any secondary rule.
+**A.** The current site has the largest score. The A–B crossover alone tells us nothing about whether either beats the baseline at a low access weight.
+
+- **If you chose B** B does beat A. Have you compared it with the option of staying in the current location?
+- **If you chose C** The input travel time was converted to preference scores. A higher combined preference is better under this rule.
 
 </details>
 
@@ -155,16 +170,19 @@ Solve 12 + 28p = 16 + 5p to get p = 4 ÷ 23, about 0.174. With the stated worst-
 
 </details>
 
-**Quick check** What is the expected time for B when closure probability is 0.4?
+**Quick check** Route B takes 16 minutes normally and 21 during a closure. With a hypothetical closure probability of 0.4, what is its expected travel time?
 
-- A. 21 minutes
-- B. 18 minutes
-- C. 14 minutes
+- A. 19 minutes
+- B. 18.5 minutes
+- C. 18 minutes
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Weight 16 by 0.6 and 21 by 0.4. The result lies between the two scenario times.
+**C.** The normal scenario has probability 0.6. Add 0.6 × 16 and 0.4 × 21 to get 18 minutes. This is a mean over scenarios.
+
+- **If you chose A** This weights the longer trip by 0.6. Check which scenario has probability 0.4.
+- **If you chose B** This is the midpoint. It would fit equally likely scenarios, but the closure is less likely here.
 
 </details>
 
@@ -183,16 +201,19 @@ The first option wins on mean gain at 1.4 minutes but loses on the minimum at �
 
 </details>
 
-**Quick check** Which measure directly reveals whether any represented group loses time on average?
+**Quick check** Eighty users save 3 minutes each and twenty lose 5 each. A rule forbids any user losing time. What follows?
 
-- A. The total number of facilities
-- B. The smallest group mean saving
-- C. The overall mean saving alone
+- A. The proposal passes because total savings are positive
+- B. The proposal fails despite a positive mean saving
+- C. The proposal passes because 80% of users gain
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** A negative group mean reveals a worse average for that group. Variation inside it still deserves attention.
+**B.** The mean is (80 × 3 − 20 × 5) ÷ 100 = 1.4 minutes saved. Twenty people still lose five minutes each, violating the constraint.
+
+- **If you chose A** The aggregate gain is real, but the eligibility rule refers to each individual. Check the least favourable outcome.
+- **If you chose C** A majority rule would allow some losses. Which people are protected by the stated no-loss condition?
 
 </details>
 
@@ -211,15 +232,18 @@ A strong brief connects the map to a concrete choice. Include the baseline, sour
 
 </details>
 
-**Quick check** Which addition makes a recommendation easiest to challenge productively?
+**Quick check** A report recommends B at 60% access weight. What would let a reader verify the claim that A takes over above 62.5%?
 
-- A. Only a larger coloured winner symbol
-- B. A claim that the result is universally optimal
-- C. A threshold at which another option wins
+- A. The two rounded final scores at the original 60% setting
+- B. A map of the winning site and the number of users in its catchment
+- C. All site scores by criterion, the weighting rule and eligibility conditions
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** A decision threshold tells the reader which assumption matters and what evidence could change the conclusion.
+**C.** The components and rule let a reader reconstruct each score line. Eligibility and the baseline determine whether an intersection actually changes the winner.
+
+- **If you chose A** One weighted result per site cannot recover both component values. What would you need to recompute scores at a new weight?
+- **If you chose B** A catchment is helpful context. It does not describe how competing sites trade access against affordability when the weight changes.
 
 </details>

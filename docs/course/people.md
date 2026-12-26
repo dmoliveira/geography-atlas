@@ -15,16 +15,19 @@ Both average ten residents per square kilometre. The maximum is ten in the even 
 
 </details>
 
-**Quick check** A county doubles in area when empty land is added. What happens to density?
+**Quick check** A town has 12,000 residents on 4 km². Its boundary expands to cover 8 km² without adding residents. What is the new density?
 
-- A. It doubles
-- B. It halves
-- C. It stays unchanged
+- A. 3,000 people per km²
+- B. 1,500 people per km²
+- C. 6,000 people per km²
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Population remains fixed while the denominator doubles.
+**B.** Divide the unchanged 12,000 by the new 8 km². The density halves even though no one has moved.
+
+- **If you chose A** The count stayed fixed, but the area in the denominator changed. This is the old density.
+- **If you chose C** Doubling the area spreads a fixed count over more square kilometres. In which direction should the quotient move?
 
 </details>
 
@@ -43,16 +46,19 @@ Departures are 10 and 550 respectively. The second town receives ten times as ma
 
 </details>
 
-**Quick check** What does zero net migration establish?
+**Quick check** A town records 420 arrivals and 380 departures in a year. What are net migration and gross movement, respectively?
 
-- A. Nobody moved
-- B. There were no births
-- C. Arrivals equal departures
+- A. +40 and 800
+- B. 800 and +40
+- C. −40 and 800
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** The two flows cancel in the balance. Both can be large.
+**A.** Net migration is 420 − 380 = +40. Gross movement adds both directions, giving 800 moves over the year.
+
+- **If you chose B** One quantity counts every move. The other tracks the change in population. Check which one the question asks for first.
+- **If you chose C** Gross movement is correct. With more arrivals than departures, does migration increase or decrease the number of residents?
 
 </details>
 
@@ -71,16 +77,19 @@ A home inside the school boundary and near a library may fall well beyond downto
 
 </details>
 
-**Quick check** Which boundary best answers where workers travel to a port from?
+**Quick check** Which boundary would best describe the labour market of a port whose workers live in several municipalities?
 
-- A. A single postal code chosen at random
-- B. An elevation contour
-- C. A commuting region built from trip origins
+- A. The port authority’s property boundary
+- B. The neighbourhood people call the waterfront
+- C. A region drawn from journeys to work
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** The movement connecting origins to the workplace defines the functional region.
+**C.** Commuting flows define a functional region. State the time period and the threshold used to include origins.
+
+- **If you chose A** That formal boundary locates the facilities. It misses the residential areas linked to the port by daily trips.
+- **If you chose B** Local identity can help explain place names. To describe the labour market, look for actual connections between homes and jobs.
 
 </details>
 
@@ -99,16 +108,19 @@ Compare dated permits and repeated business or land-use surveys near the stop an
 
 </details>
 
-**Quick check** Which change can occur without a visible change in land cover?
+**Quick check** Which change could a roof-cover map most easily miss?
 
-- A. A paved lot becomes grass
-- B. An office becomes a classroom
-- C. A forest is cleared
+- A. A warehouse is demolished and replaced by grass
+- B. A parking area is replaced by a roofed market
+- C. A factory becomes a school under the same roof
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** An interior use can change while the roof and surrounding surfaces remain visually identical.
+**C.** A roof map records surface material. Schools and factories can share the same roof type. A use register can reveal the conversion.
+
+- **If you chose A** The physical surface changes from roofing to vegetation. Look for a change in activity without a change in the visible surface.
+- **If you chose B** A new roof changes the mapped cover as well as the use. Which option leaves that visible cover intact?
 
 </details>
 
@@ -127,16 +139,19 @@ The direct walk is about 14.7 minutes. Including the signal gives about 19.7 min
 
 </details>
 
-**Quick check** Which layer is essential to calculate a walking catchment?
+**Quick check** A 900 m walk takes 12 minutes before waits. A crossing adds 4 minutes. Is the destination within a 15-minute walking catchment on this only route?
 
-- A. A connected pedestrian network
-- B. Building colour
-- C. Regional annual rainfall alone
+- A. No, the trip takes 16 minutes
+- B. Yes, the moving time is 12 minutes
+- C. Yes, the route is under 1 kilometre
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**A.** Walking times require usable connections, crossings and costs along them.
+**A.** The only permitted route takes 12 + 4 = 16 minutes, one minute beyond the budget. No faster route is available in this scenario.
+
+- **If you chose B** The traveller still spends time at the crossing. A time budget runs while the traveller waits.
+- **If you chose C** A distance threshold and a time budget answer different questions. Include the delay before comparing with the budget.
 
 </details>
 
@@ -155,16 +170,19 @@ A route using a different port or an independent rail corridor could help. Check
 
 </details>
 
-**Quick check** What does a trade arrow twice as wide mean if width is linear in tonnes?
+**Quick check** A factory has two suppliers and both ship through one terminal. Which change directly reduces dependence on that terminal?
 
-- A. Twice the profit
-- B. Twice the transported mass
-- C. Twice as many ships
+- A. Contract a second carrier at the same terminal
+- B. Add a rail route that bypasses the terminal
+- C. Split each shipment across two loading bays there
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Only the legend’s specified quantity can be read from the arrow width.
+**B.** A separate route can keep goods moving when the terminal is unavailable. Check whether the alternative can carry enough cargo.
+
+- **If you chose A** A new company can help if the first carrier fails. Trace both routes after closing the shared terminal.
+- **If you chose C** Two bays can help when one bay fails. Consider a disruption that closes the entire terminal.
 
 </details>
 
@@ -183,16 +201,19 @@ Use counts to estimate kits and proportions to compare coverage. In a district o
 
 </details>
 
-**Quick check** A region has high average income. What follows about a randomly chosen resident?
+**Quick check** North has 40 unserved households out of 200. South has 120 out of 1,200. Which district has the larger unserved share?
 
-- A. They earn above the average
-- B. Their income is still unknown
-- C. They share the regional average exactly
+- A. South, at 10%
+- B. North, at 20%
+- C. South, at 75%
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**B.** Inferring an individual attribute from a group statistic is the ecological fallacy.
+**B.** North has 40 ÷ 200 = 20% unserved, double South’s 10%. South still needs more connections to reach every household.
+
+- **If you chose A** The percentage for South is correct. Work out North’s share too before comparing the districts.
+- **If you chose C** South accounts for 120 of the 160 unserved households overall. To measure local coverage, use all households in South as the denominator.
 
 </details>
 
@@ -211,15 +232,18 @@ A possible caption reads “In the spring survey we did not visit West. In East 
 
 </details>
 
-**Quick check** What is a good first step before publishing a map of personal journeys?
+**Quick check** A map leaves a district blank because the survey team never visited. What should the legend say?
 
-- A. Remove only the travellers’ names
-- B. Make each track a different colour
-- C. Reconsider whether exact journeys are needed
+- A. No survey conducted in this district
+- B. No households reported a problem
+- C. Survey counts withheld for privacy
 
 <details>
 <summary>Answer and reasoning</summary>
 
-**C.** Location patterns can identify people by themselves. Reducing what is collected or published addresses the problem earlier.
+**A.** State why evidence is absent. Readers must be able to distinguish an unvisited district, withheld counts and an observed zero.
+
+- **If you chose B** This could be read as evidence from respondents. What opportunity did households have to answer?
+- **If you chose C** Suppression means observations exist but are being withheld. Check whether this survey collected anything there.
 
 </details>
