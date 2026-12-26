@@ -136,8 +136,8 @@ export const paths = [
       'Check the six rows sum to 5,220 households with 575 unserved before allocation. After connecting 100 different unserved households, 475 remain. Label each denominator and use a common snapshot. A reader can see who gains less under each rule.',
     sources: [
       [
-        'Introduction to Human Geography · Population and migration',
-        'https://pressbooks.pub/humangeo/chapter/population-and-migration/',
+        'U.S. Census Bureau · Measuring population change',
+        'https://www.census.gov/newsroom/blogs/random-samplings/2017/09/population-change.html',
       ],
       [
         'National Geographic · Population density',
@@ -311,8 +311,8 @@ export const paths = [
         'https://networkx.org/documentation/stable/reference/algorithms/shortest_paths/dijkstra.html',
       ],
       [
-        'Berkeley CS 188 · Consistent heuristics',
-        'https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/lectures/cs188-sp24-lec04.pdf#page=15',
+        'Poole & Mackworth · Consistent heuristics',
+        'https://artint.info/3e/html/ArtInt3e.Ch3.S7.html',
       ],
       [
         'NetworkX · A* search',
