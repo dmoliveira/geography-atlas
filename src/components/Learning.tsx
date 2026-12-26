@@ -233,12 +233,22 @@ export function Quiz({ lesson: l, review = false }: { lesson: Lesson; review?: b
             </p>
             {passed && schedule && (
               <small>
-                Next review ·{' '}
-                {new Date(schedule.due).toLocaleDateString('en-GB', {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric',
-                })}
+                {schedule.retry ? (
+                  'Try again at ' +
+                  new Date(schedule.due).toLocaleTimeString([], {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })
+                ) : (
+                  <>
+                    Next review ·{' '}
+                    {new Date(schedule.due).toLocaleDateString('en-GB', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                    })}
+                  </>
+                )}
               </small>
             )}
           </div>

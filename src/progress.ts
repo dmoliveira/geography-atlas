@@ -1,6 +1,6 @@
 export const STORAGE_KEY = 'geography-atlas:terralab:v1'
 export const intervals = [1, 7, 30, 90, 180, 365]
-export type Review = { due: number; step: number }
+export type Review = { due: number; step: number; retry?: true }
 export type RecordBook = {
   version: 1
   saved: string[]
@@ -75,10 +75,12 @@ export function decode(raw: string): RecordBook {
       typeof value.step !== 'number' ||
       !Number.isInteger(value.step) ||
       value.step < 0 ||
-      value.step >= intervals.length
+      value.step >= intervals.length ||
+      (value.retry !== undefined && (value.retry !== true || value.step !== 0))
     )
       return invalid()
     state.reviews[key] = { due: value.due, step: value.step }
+    if (value.retry) state.reviews[key].retry = true
   }
   for (const [key, value] of Object.entries(data.attempts)) {
     if (!validKey(key) || typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0)
@@ -121,9 +123,12 @@ export function answer(s: RecordBook, key: string, correct: boolean, now = Date.
   const review = s.reviews[key]
   if (!review) return correct ? setComplete({ ...s, attempts }, key, true, now) : { ...s, attempts }
   if (review.due > now && correct) return { ...s, attempts }
-  const step = correct ? Math.min(intervals.length - 1, review.step + 1) : 0
-  const due = now + (correct ? intervals[step] * 86400000 : 600000)
-  return { ...s, attempts, reviews: { ...s.reviews, [key]: { step, due } } }
+  // Keep a ten-minute retry separate from the first one-day review.
+  const step = review.retry ? 0 : Math.min(intervals.length - 1, review.step + 1)
+  const next: Review = correct
+    ? { step, due: now + intervals[step] * 86400000 }
+    : { step: 0, due: now + 600000, retry: true }
+  return { ...s, attempts, reviews: { ...s.reviews, [key]: next } }
 }
 export function completion(book: RecordBook, keys: string[]) {
   const count = keys.filter((k) => book.done.includes(k)).length

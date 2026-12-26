@@ -145,6 +145,25 @@ test('a due review advances the interval and holds the answer order steady', asy
   await expect(page.locator('.intro')).toContainText('Question 1 of 5')
 })
 
+test('an open journal updates when a missed review is due', async ({ page }) => {
+  const now = Date.UTC(2026, 3, 15, 12)
+  await page.clock.install({ time: now })
+  const learned = answer(blank(), lesson, true, now - 2 * 86400000)
+  await seed(page, JSON.stringify(answer(learned, lesson, false, now)))
+  await page.goto('./#/progress')
+  await expect(page.getByText('No reviews due')).toBeVisible()
+  await page.clock.fastForward(601000)
+  await expect(page.getByText('1 review due')).toBeVisible()
+  await page.getByRole('link', { name: 'Start review' }).click()
+  await button(page, /legend on each map/).click()
+  await expect(page.getByText('Correct. Review recorded.')).toBeVisible()
+  const scheduled = (await record(page)).reviews[lesson]
+  expect(scheduled.step).toBe(0)
+  expect(scheduled.retry).toBeUndefined()
+  expect(scheduled.due).toBeGreaterThanOrEqual(now + 601000 + 86400000)
+  expect(scheduled.due).toBeLessThan(now + 2 * 86400000)
+})
+
 test('filter, change landscape, restore position with Back and navigate by keyboard search', async ({
   page,
 }) => {

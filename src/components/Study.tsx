@@ -519,7 +519,25 @@ export function Progress() {
       .filter((k) => book.notes[k]?.trim())
       .reverse(),
   )
+  // Wake an open progress page when its next scheduled question is ready.
+  const [tick, rerender] = useState(0)
   const due = dueNow(book).length
+  useEffect(() => {
+    const now = Date.now()
+    const upcoming = Math.min(
+      ...Object.values(book.reviews)
+        .map((r) => r.due)
+        .filter((t) => t > now),
+    )
+    if (!Number.isFinite(upcoming)) return
+    const refresh = () => rerender((n) => n + 1)
+    const id = window.setTimeout(refresh, Math.min(86400000, upcoming - now + 30))
+    window.addEventListener('focus', refresh)
+    return () => {
+      window.clearTimeout(id)
+      window.removeEventListener('focus', refresh)
+    }
+  }, [book.reviews, tick])
   const next = resume(book),
     done = next === 'progress'
   const soon = Object.values(book.reviews)

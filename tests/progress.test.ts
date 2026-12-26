@@ -17,6 +17,22 @@ test('a wrong answer leaves new work incomplete and a correct one schedules revi
   assert.equal(setComplete(state, key, false).reviews[key], undefined)
   assert.deepEqual(completion(state, [key, 'lesson/maps-03']), { count: 1, total: 2, percent: 50 })
 })
+test('a missed review comes back after ten minutes, then a day before advancing to a week', () => {
+  const first = answer(blank(), key, true, 0)
+  const missed = answer(first, key, false, 86400000)
+  const restore = decode(JSON.stringify(missed))
+  assert.equal(restore.reviews[key].retry, true)
+  const retry = 86400000 + 600000
+  assert.equal(restore.reviews[key].due, retry)
+  assert.deepEqual(answer(restore, key, true, retry - 1).reviews[key], restore.reviews[key])
+  const learned = answer(restore, key, true, retry)
+  const tomorrow = retry + 86400000
+  assert.deepEqual(learned.reviews[key], { step: 0, due: tomorrow })
+  assert.deepEqual(answer(learned, key, true, tomorrow).reviews[key], {
+    step: 1,
+    due: tomorrow + 7 * 86400000,
+  })
+})
 test('backups round trip notes, reviews, project steps and bookmarks', () => {
   const seed = answer(blank(), key, true)
   seed.notes[key] = '<img> a café in São Paulo'
@@ -34,6 +50,7 @@ test('backups round trip notes, reviews, project steps and bookmarks', () => {
     { notes: { [key]: 3 } },
     { attempts: { [key]: -1 } },
     { reviews: { [key]: { step: 40, due: 0 } } },
+    { reviews: { [key]: { step: 2, due: 0, retry: true } } },
     { milestones: ['bad'] },
     { practice: { [key]: -1 } },
     { practice: { 'lab/maps': 3 } },
