@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { parseGlossary } from '../src/course/terms'
-import { STORAGE_KEY } from '../src/progress'
+import { STORAGE_KEY, answer, blank } from '../src/progress'
 const terms = parseGlossary(readFileSync('docs/glossary.md', 'utf8'))
 
 test('look up a term inside a lesson, keep an answer and jump to the glossary from search', async ({
@@ -48,9 +48,20 @@ test('look up a term inside a lesson, keep an answer and jump to the glossary fr
 test('a five-term round scores the first answer and leaves course reviews unchanged', async ({
   page,
 }) => {
-  const record = () => page.evaluate((k) => localStorage.getItem(k), STORAGE_KEY)
+  // Start with a real scheduled review. A raw read during first paint can
+  // otherwise compare absent storage with a newly initialised empty journal.
+  const before = answer(blank(), 'lesson/terrain-05', true)
+  before.notes['lesson/terrain-05'] = 'Three cells flow here.'
+  before.saved.push('lesson/terrain-05')
+  await page.addInitScript(
+    ([key, data]) => localStorage.setItem(key, data),
+    [STORAGE_KEY, JSON.stringify(before)],
+  )
+  const record = () =>
+    page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null'), STORAGE_KEY)
   await page.goto('./#/glossary')
-  const before = await record()
+  await expect(page.getByRole('heading', { name: 'Geography glossary' })).toBeVisible()
+  expect(await record()).toEqual(before)
   await page.getByLabel('Filter glossary by path').selectOption('terrain')
   await expect(page.locator('.term-card')).toHaveCount(8)
   await page.getByRole('button', { name: 'Practise 5 terms' }).click()
@@ -83,5 +94,5 @@ test('a five-term round scores the first answer and leaves course reviews unchan
   await expect(quiz).toContainText('Term 1 of 5')
   await page.getByRole('button', { name: 'Browse terms' }).click()
   await expect(page.locator('.term-card')).toHaveCount(8)
-  expect(await record()).toBe(before)
+  expect(await record()).toEqual(before)
 })
