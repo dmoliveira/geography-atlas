@@ -18,6 +18,10 @@ Why is a valley wider than its river? Which bridge matters most when a road clos
 
 TerraLab is a free geography course for beginners, computer science students and engineers. Start with a familiar walk from a bus stop to a library. Finish by evaluating a site, defending your assumptions and giving a classmate enough information to reproduce your result.
 
+| [Rotate the globe](https://dmoliveira.github.io/geography-atlas/#/lab/maps?center=%5B-15%2C18%5D&a=%5B-46.63%2C-23.55%5D&b=%5B-0.13%2C51.51%5D) | [Follow the water](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) | [Trace the fastest route](https://dmoliveira.github.io/geography-atlas/#/lab/routing) |
+| :---: | :---: | :---: |
+| [![Globe with an arc between São Paulo and London](docs/images/maps.jpg)](https://dmoliveira.github.io/geography-atlas/#/lab/maps?center=%5B-15%2C18%5D&a=%5B-46.63%2C-23.55%5D&b=%5B-0.13%2C51.51%5D) | [![A downhill drainage trace across a rotatable height mesh](docs/images/terrain.jpg)](https://dmoliveira.github.io/geography-atlas/#/lab/terrain) | [![Six settlements and two crossings, with a twelve-minute route highlighted](docs/images/routing.jpg)](https://dmoliveira.github.io/geography-atlas/#/lab/routing) |
+
 ## 🧭 Choose a starting point
 
 | If you want to… | Try this first | Then make something |
@@ -55,11 +59,21 @@ Each nine-week path has **eight lessons, one interactive lab and a project**. In
 | 3 · Advanced | [Spatial databases](https://dmoliveira.github.io/geography-atlas/#/path/databases) | [Spatial index explorer](https://dmoliveira.github.io/geography-atlas/#/lab/databases) | [Prove a spatial query](https://dmoliveira.github.io/geography-atlas/#/project/databases) |
 | 3 · Advanced | [Engineering decisions](https://dmoliveira.github.io/geography-atlas/#/path/design) | [Site selector](https://dmoliveira.github.io/geography-atlas/#/lab/design) | [The campus design review](https://dmoliveira.github.io/geography-atlas/#/project/design) |
 
-Prefer reading on GitHub? Open the [12 Markdown chapters](docs/course/). Each includes the worked examples, questions and fold-out solutions.
+Prefer reading on GitHub? Open the [12 Markdown chapters](docs/course/). Each includes the worked examples, questions and fold-out solutions. Teaching a class? The [teaching guide](docs/teaching.md) includes a 50-minute lesson, a nine-week sequence and a project rubric.
+
+## 🌦️ One dataset, three years
+
+Compare 24 sample locations using NASA POWER climate averages for 1991–2020. Change the locations on the map, use the chart’s month slider or read the data table. Download a comparison as CSV or take all 24 points as GeoJSON.
+
+1. [Compare two climates](https://dmoliveira.github.io/geography-atlas/#/case/seasons). Find out when São Paulo and London exchange places as the warmer city.
+2. [Find the wettest months](https://dmoliveira.github.io/geography-atlas/#/case/windows). Write a rolling sum that can cross from December into January.
+3. [Test a water supply](https://dmoliveira.github.io/geography-atlas/#/case/water). Hold annual precipitation constant and change its timing. Investigate why water can spill in one month and run short in another.
+
+The [standalone JavaScript workbook](data/) includes the data, sources, assumptions, worked answers and commands. These are regional estimates and simplified classroom scenarios. Local conditions and daily extremes need separate evidence.
 
 ## 🔖 Make it your own
 
-- **Find a topic.** Press `/` or `Ctrl/⌘ K` to search. Use bookmarks to keep lessons, paths, experiments, projects and trips together.
+- **Find a topic.** Press `/` or `Ctrl/⌘ K` to search. Use bookmarks to keep lessons, paths, experiments, projects, trips and studies together.
 - **Practise a calculation.** Choose from [24 skills](https://dmoliveira.github.io/geography-atlas/#/practice), request fresh values or share the same question with a classmate. Reveal the worked answer for help, or solve it to advance your practice record. Download the exact [JavaScript calculation](examples/) and try a different input in Node.js.
 - **Compare experiments.** Choose **Copy experiment link** below any lab to share its settings. Try [the same route with the north bridge closed](https://dmoliveira.github.io/geography-atlas/#/lab/routing?bridges=North+closed&from=A&to=F). Globe links include the two coordinates you selected. Private notes and progress are excluded.
 - **Keep a notebook.** Record predictions and save notes as Markdown. Export lab data as CSV to check in a spreadsheet or a program.

@@ -11,6 +11,8 @@ npm run check
 
 This checks the bundled notices, parses the Markdown course, verifies path, landmark, project and media relationships, tests the progress record and numerical models, checks types and builds `dist/`. A final build step lists the static assets for optional offline study in `dist/offline.json`. Use `npm test` for fast unit tests. Regenerate notices with `node scripts/credits.mjs` after changing a bundled dependency and review the resulting diff.
 
+The [NASA workbook](../data/) is pinned. The tests independently sum every rolling window and verify the water balance in every month for each location, including zero storage and an even annual distribution. Normal builds do not query NASA.
+
 ## Production browser tests
 
 ```sh
@@ -18,7 +20,7 @@ npx playwright install chromium firefox webkit
 npm run test:browser
 ```
 
-Build first. Playwright starts a local production preview at `/geography-atlas/`. The suite uses fresh contexts and synthetic notes. It checks every lesson, the twelve labs and CSV downloads, map and route controls, media playback, captions, search, history, review scheduling, backups and recovery. It also verifies the downloadable calculation programs. The offline check uses a temporary regular profile, saves the course, reopens in a new tab with the network disabled, seeks within a film and checks that removing the copy preserves field notes. Chromium also runs axe checks at representative routes and a narrow viewport check. These automated checks do not establish full accessibility conformance.
+Build first. Playwright starts a local production preview at `/geography-atlas/`. The suite uses fresh contexts and synthetic notes. It checks every lesson, the twelve labs and CSV downloads, map and route controls, media playback, captions, search, history, review scheduling, backups and recovery. It also verifies the downloadable calculation programs, city comparisons, year-end journals and climate data exports. The offline check uses a temporary regular profile, saves the course, reopens in a new tab with the network disabled, seeks within a film and checks that removing the copy preserves field notes. Chromium also runs axe checks at representative routes and a narrow viewport check. These automated checks do not establish full accessibility conformance.
 
 To run the same checks against a particular deployment, set `TERRA_URL` to its root URL with the trailing slash. Tests write only to isolated browser storage and local downloads. They do not post to GitHub or contact the donation service.
 
@@ -35,6 +37,6 @@ TERRA_URL=https://dmoliveira.github.io/geography-atlas/ npm run test:browser -- 
 
 ## Art and release
 
-Use `node scripts/render-icons.mjs` to regenerate the web app icons from `public/mark.svg`. [Render films](media.md) separately when the source artwork or timing changes. `node scripts/render-cover.mjs` regenerates the README and social images with Chromium and bundled fonts. These assets are checked in so site builds do not require FFmpeg.
+Use `node scripts/render-icons.mjs` to regenerate the web app icons from `public/mark.svg`. [Render films](media.md) separately when the source artwork or timing changes. `node scripts/render-cover.mjs` regenerates the README and social images with Chromium and bundled fonts. Use `node scripts/render-previews.mjs` to capture the globe, terrain and route examples in the README. These assets are checked in so site builds do not require FFmpeg.
 
 The [Pages workflow](../.github/workflows/pages.yml) checks pull requests and deploys only a successful build on `main`. Only the publish job has Pages write access. When deploying a fork, enable Pages with GitHub Actions and update the repository URLs, link previews, discussions, community forms, attribution and funding links for your deployment.
