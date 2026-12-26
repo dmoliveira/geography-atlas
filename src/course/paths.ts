@@ -1,0 +1,405 @@
+export const paths = [
+  {
+    id: 'maps',
+    title: 'Maps & coordinates',
+    description: 'Read a map, find your bearings and see why a flat world stretches at the poles.',
+    lab: 'The living globe',
+    type: '3D',
+    question: 'How does flattening Earth change what you see?',
+    investigation:
+      'Locate the Gulf of Guinea, then compare Greenland and Africa in three views. Move your marker ten degrees east at the equator and again at 60° N.',
+    observation:
+      'Equal Earth preserves area. A ten-degree longitude step at 60° N spans about half its equatorial length. The shortest arc bends away from a non-equatorial parallel.',
+    project: 'A map for a new student',
+    brief:
+      'A student arriving by bus needs to reach a lecture hall. Make a campus map someone can follow without asking you for help.',
+    steps: [
+      'Invent a campus or use a public plan. Mark the stop, two entrances, a barrier and an accessible alternative. Include north, a legend, date and scale bar.',
+      'Measure a two-leg route. Show the map lengths, the scale conversion and a ground-distance estimate. Check against a second method.',
+      'Give both versions to a peer or trace them from the opposite direction. Record one confusion and revise the drawing.',
+    ],
+    deliverable: 'An annotated map, a distance calculation and a short usability note.',
+    benchmark:
+      'A reader can identify the correct entrance, follow legal connections and reproduce your distance estimate. The scale bar still works after resizing.',
+    sources: [
+      [
+        'USGS · Teaching with topographic maps',
+        'https://www.usgs.gov/educational-resources/27-ideas-teaching-topographic-maps-0',
+      ],
+      [
+        'USGS · Map projections',
+        'https://www.usgs.gov/faqs/how-are-different-map-projections-used',
+      ],
+    ],
+  },
+  {
+    id: 'land',
+    title: 'Physical geography',
+    description:
+      'Follow the forces that lift mountains, carve valleys and carry sediment to the sea.',
+    lab: 'A river in balance',
+    type: '2D',
+    question: 'When does a delta lose sediment?',
+    investigation:
+      'Start with an incoming load of 12 and an export of 9 million tonnes per year. Predict the effect of trapping a third upstream. Change the fraction and find equilibrium.',
+    observation:
+      'Storage changes sign when retained delivery equals export. With these inputs the dividing point is 25% trapped. Mass alone cannot tell you the height of a deposit.',
+    project: 'From ice to a delta',
+    brief:
+      'Build an illustrated argument for how a valley and its river mouth might be connected through a changing sediment supply.',
+    steps: [
+      'Draw a valley cross section, a plan view of one river bend and a branching delta. Mark where erosion and deposition might occur.',
+      'Use the sediment lab to calculate three annual budgets. Keep export fixed first, then vary it and explain what changed.',
+      'Listen to two Glacier Bay recordings or read the descriptions. Separate what you can observe from what your model assumes.',
+    ],
+    deliverable: 'A source-to-sea diagram and a three-scenario sediment ledger.',
+    benchmark:
+      'Every flux has units and a direction. Your interpretation names a piece of field evidence that could overturn it.',
+    sources: [
+      ['NSIDC · Glacial troughs', 'https://nsidc.org/learn/cryosphere-glossary/glacial-trough'],
+      ['USGS · This Dynamic Earth', 'https://pubs.usgs.gov/gip/dynamic/tectonic.html'],
+      [
+        'USGS · What is hydrology?',
+        'https://www.usgs.gov/water-science-school/science/what-hydrology',
+      ],
+    ],
+  },
+  {
+    id: 'climate',
+    title: 'Weather & climate',
+    description: 'Experiment with sunlight, seasonal cycles and the temperature of a city.',
+    lab: 'Seasons & sunlight',
+    type: '2D',
+    question: 'Why does the length of a day change?',
+    investigation:
+      'Compare 40° north with 40° south near the June solstice. Try the equator, then move beyond the Arctic Circle. Find a date when day lengths are nearly equal.',
+    observation:
+      'The hemisphere tilted towards the Sun has longer days. Near the equinoxes most places receive roughly twelve hours. The model ignores the solar disc, refraction, local terrain and time zones.',
+    project: 'Shade through the seasons',
+    brief:
+      'Plan a shaded outdoor study area for a hypothetical campus. Explain the difference between a solar calculation and a measurement of thermal comfort.',
+    steps: [
+      'Compare noon Sun angles and daylight for three latitudes on both solstices and an equinox. Keep a table.',
+      'Estimate the length of a 3 m vertical pole’s shadow as 3 divided by the tangent of solar elevation when the Sun is above the horizon. Sketch one case.',
+      'Propose a paired air-temperature study of the site and an unshaded comparison. Control sensor height, time and weather.',
+    ],
+    deliverable: 'A seasonal diagram, nine observations and a measurement plan.',
+    benchmark:
+      'Below-horizon conditions are handled explicitly. The claims distinguish surface sunlight, shade geometry and air temperature.',
+    sources: [
+      [
+        'NOAA · Changing seasons',
+        'https://www.noaa.gov/education/resource-collections/climate/changing-seasons',
+      ],
+      ['NOAA · Weather and climate', 'https://oceanservice.noaa.gov/facts/weather_climate.html'],
+      [
+        'USGS · Hydrologic cycle',
+        'https://www.usgs.gov/centers/new-york-water-science-center/science/hydrologic-cycle',
+      ],
+    ],
+  },
+  {
+    id: 'people',
+    title: 'People & places',
+    description: 'Study migration, settlement, transport and whose needs appear on a map.',
+    lab: 'A city in numbers',
+    type: '2D',
+    question: 'How does a map change when we divide by population?',
+    investigation:
+      'Compare neighbourhoods using counts and percentages. Find the largest count, then the highest rate. Move the service threshold and compare the affected districts.',
+    observation:
+      'A district can have the most households needing service but a relatively modest rate. Inspect both denominators and absolute demand before choosing a priority.',
+    project: 'An atlas of unequal access',
+    brief:
+      'Advise a fictional city on allocating a limited number of service connections. Explain how the answer changes when you prioritise a high unserved share.',
+    steps: [
+      'Save the six synthetic neighbourhood rows from the lab. Calculate the fraction and absolute number of unserved households for each.',
+      'Allocate 100 new connections under two explicit rules. Use whole connections, respect each area’s unmet demand and compare the remaining gaps.',
+      'Make a pair of maps and write a public caption. Explain one limitation of neighbourhood averages and one safeguard for sensitive locations.',
+    ],
+    deliverable: 'A two-map atlas and a short recommendation comparing both policies.',
+    benchmark:
+      'Totals reconcile. The maps have named denominators and consistent dates. A reader can see who gains less under each rule.',
+    sources: [
+      [
+        'Introduction to Human Geography · Population and migration',
+        'https://pressbooks.pub/humangeo/chapter/population-and-migration/',
+      ],
+      [
+        'National Geographic · Population density',
+        'https://education.nationalgeographic.org/resource/population-density/',
+      ],
+    ],
+  },
+  {
+    id: 'survey',
+    title: 'Surveying & geodesy',
+    description: 'Turn bearings into positions and quantify how uncertainty changes a survey.',
+    lab: 'Traverse survey',
+    type: '2D',
+    question: 'How can a closed loop still be wrong?',
+    investigation:
+      'Draw four 100 m legs at 0°, 90°, 180° and 270°. Shorten the last to 99 m, then shorten the second to match. Compare the error and the shape.',
+    observation:
+      'The first change produces a one-metre shift. The second closes the loop again while leaving two incorrect lengths. Independent controls are essential.',
+    project: 'Audit a control loop',
+    brief:
+      'Prepare a quality report for a synthetic four-leg survey. Identify a mistake that a closure test can detect and one it misses.',
+    steps: [
+      'Record a baseline, an angular error and a distance error. Tabulate east and north components, endpoints and closure for each case.',
+      'Compute relative closure for a nonzero error and compare it with an independent diagonal measurement.',
+      'Explain the assumed horizontal and height reference, units and epoch. Identify where conversion to true or magnetic north would need new information.',
+    ],
+    deliverable: 'A reproducible survey notebook with an error budget.',
+    benchmark:
+      'Another reader can reproduce each displacement. A zero error is reported without division by zero, and independent accuracy is assessed separately.',
+    sources: [
+      ['GPS.gov · Trilateration', 'https://www.gps.gov/trilateration'],
+      ['GPS.gov · Accuracy', 'https://www.gps.gov/gps-accuracy'],
+      [
+        'USGS · Why heights differ',
+        'https://www.usgs.gov/faqs/why-dont-elevations-your-maps-agree-those-provided-my-gps-system-which-are-correct',
+      ],
+    ],
+  },
+  {
+    id: 'gis',
+    title: 'GIS & spatial data',
+    description: 'Combine vector layers, analyse coverage and choose a grid for your data.',
+    lab: 'Buffer & overlay',
+    type: '2D',
+    question: 'Which locations are covered twice?',
+    investigation:
+      'Increase the radius around two sites on the local metre grid. Note which sample points qualify for both. Switch between union and intersection, then coarsen the grid.',
+    observation:
+      'The union includes points reached by either site. The intersection counts only those reached by both. Grid-cell area is an estimate and can change with sampling resolution.',
+    project: 'A coverage audit',
+    brief:
+      'Evaluate a hypothetical campus sensor network. Compare the area reached by one or both instruments with the coverage of specific sampling sites.',
+    steps: [
+      'Export a run from the buffer lab. Check at least three point-to-centre distances by hand, including a point near a boundary.',
+      'Compare the union and overlap areas on two resolutions for three radii. Explain any disagreement.',
+      'Write a short data dictionary with reference system, units, boundary policy and missing-value handling. Describe how to make a geographic export.',
+    ],
+    deliverable: 'A methods sheet, comparison table and labelled coverage map.',
+    benchmark:
+      'No overlap is counted twice in the union. Point counts and area are distinct, and the chosen resolution is justified.',
+    sources: [
+      [
+        'QGIS · Vector data',
+        'https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/vector_data.html',
+      ],
+      [
+        'QGIS · Raster data',
+        'https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/raster_data.html',
+      ],
+      ['IETF · GeoJSON specification', 'https://www.rfc-editor.org/rfc/rfc7946.html'],
+    ],
+  },
+  {
+    id: 'sensing',
+    title: 'Remote sensing',
+    description: 'Read satellite signals, mix spectral bands and test a vegetation index.',
+    lab: 'Spectral mixer',
+    type: '2D',
+    question: 'How green is a mixed pixel?',
+    investigation:
+      'Compare the canopy and soil presets. Explore a mixed cell, then set red and near infrared to zero. Predict the index before each change.',
+    observation:
+      'NDVI is a normalised contrast. A positive value alone cannot identify a species. A zero denominator is missing information. Averaging the two input bands before computing a ratio can change the answer.',
+    project: 'A satellite evidence card',
+    brief:
+      'Test whether a vegetation index can distinguish several synthetic surface types and explain a failure case.',
+    steps: [
+      'Record red and near-infrared reflectance and NDVI for four surfaces. Create a fifth mixed sample by averaging two pairs of bands.',
+      'Compare two classification thresholds. Build a small table of false positives and false negatives using your chosen labels, with a separate missing category.',
+      'Plan independent verification. Specify dates, weather, sampling strategy and a minimum mapping unit.',
+    ],
+    deliverable: 'A labelled spectral plot, threshold comparison and validation proposal.',
+    benchmark:
+      'The zero-denominator test survives. Soil and water are tested as alternatives and simulated scores are distinguished from field accuracy.',
+    sources: [
+      [
+        'NASA · Active and passive sensors',
+        'https://www.nasa.gov/general/what-are-passive-and-active-sensors/',
+      ],
+      [
+        'USGS · Landsat NDVI',
+        'https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index',
+      ],
+    ],
+  },
+  {
+    id: 'patterns',
+    title: 'Spatial statistics',
+    description: 'Find clusters, change neighbourhoods and test whether predictions travel.',
+    lab: 'Patterns & neighbours',
+    type: '2D',
+    question: 'Can identical values tell different spatial stories?',
+    investigation:
+      'Compare a split grid with a checkerboard. Switch rook neighbours to queen neighbours. Edit one cell and predict the change. Finally try a constant grid.',
+    observation:
+      'Alternation is strongly negative under edge-only adjacency. Diagonals connect equal values in a checkerboard. A constant field has no variance, so the index is undefined.',
+    project: 'Test a cluster claim',
+    brief: 'Investigate how much an apparent cluster depends on the definition of neighbourhood.',
+    steps: [
+      'Build two arrangements with identical high and low counts. Save the cell data and compute the mean and variance.',
+      'Run both adjacency rules. Hand-check the neighbour products for one corner and one central cell. Compare global values across four runs.',
+      'Describe a permutation test that keeps the observed values. Explain why a high index alone cannot identify a cause.',
+    ],
+    deliverable: 'Two grid maps, four index values, and a one-paragraph critique.',
+    benchmark:
+      'The matched comparison changes only location or weights at each step. Empty variance is handled, and descriptive measures are distinguished from inference.',
+    sources: [
+      [
+        'Geographic Data Science with Python · Spatial weights',
+        'https://geographicdata.science/book/notebooks/04_spatial_weights.html',
+      ],
+      [
+        'Geographic Data Science with Python · Global spatial autocorrelation',
+        'https://geographicdata.science/book/notebooks/06_spatial_autocorrelation.html',
+      ],
+    ],
+  },
+  {
+    id: 'routing',
+    title: 'Networks & routing',
+    description: 'Trace shortest paths, close a bridge and measure the cost of a detour.',
+    lab: 'Route planner',
+    type: '2D',
+    question: 'Which crossing saves the most time?',
+    investigation:
+      'Trace the search one settled vertex at a time. Record the first route found to the target and its final cost. Close a bridge and compare. Try another origin.',
+    observation:
+      'A tentative distance can improve. Closing a crossing can increase the minimum time or remove a route entirely. Dijkstra’s guarantee here relies on nonnegative costs.',
+    project: 'The missing crossing',
+    brief:
+      'Assess a bridge closure in a small walking network. Design a test suite that would catch a routing error.',
+    steps: [
+      'Export the undirected weighted graph. Write adjacency lists and a manual trace of tentative distances from one origin.',
+      'Compare three origin–destination pairs before and after a closure. Record absolute delays, ratios and unreachable destinations separately.',
+      'Implement a shortest-path routine in your preferred language or use a spreadsheet. Test equal endpoints, a disconnected graph and a cheaper indirect path.',
+    ],
+    deliverable: 'A route comparison, test cases and an algorithm explanation.',
+    benchmark:
+      'Every path cost equals its edge sum. The trace stops only on settlement, and a lost connection is reported explicitly.',
+    sources: [
+      [
+        'NetworkX · Dijkstra’s algorithm',
+        'https://networkx.org/documentation/stable/reference/algorithms/shortest_paths/dijkstra.html',
+      ],
+      [
+        'NetworkX · A* search',
+        'https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.astar.astar_path.html',
+      ],
+    ],
+  },
+  {
+    id: 'terrain',
+    title: 'Terrain modelling',
+    description: 'Rotate a height field, trace drainage and turn a surface into an algorithm.',
+    lab: 'Terrain studio',
+    type: '3D',
+    question: 'Which way would water leave this ridge?',
+    investigation:
+      'Rotate the surface and trace a flow line from two nearby cells. Change vertical exaggeration and the light angle. Compare the drainage result with the plan view.',
+    observation:
+      'Illumination and exaggeration change the drawing. D8 compares the original height drop per unit horizontal step, so the flow path stays fixed unless the starting point or underlying surface changes.',
+    project: 'Trace a divide in code',
+    brief:
+      'Recover a drainage path on a synthetic elevation model and check how the graphic can mislead an observer.',
+    steps: [
+      'Download the grid. Mark two cells on different sides of a ridge. Calculate the first downhill step at each, accounting for diagonals.',
+      'Trace to the edge or a sink. Prove why a strict drop prevents loops. Document how you choose among equal slopes.',
+      'Show the surface at two exaggerations. Annotate a feature whose appearance changes and one computed property that does not.',
+    ],
+    deliverable: 'A plan and a perspective view, plus annotated routing pseudocode.',
+    benchmark:
+      'The trace agrees with the raw heights. Distances use grid spacing. The handling of pits and edge cells is explicit.',
+    sources: [
+      [
+        'GRASS · Slope and aspect',
+        'https://grass.osgeo.org/grass-stable/manuals/r.slope.aspect.html',
+      ],
+      [
+        'GRASS · Watershed modelling',
+        'https://grass.osgeo.org/grass-stable/manuals/r.watershed.html',
+      ],
+      ['GRASS · Visibility', 'https://grass.osgeo.org/grass-stable/manuals/r.viewshed.html'],
+    ],
+  },
+  {
+    id: 'databases',
+    title: 'Spatial databases',
+    description: 'Index geographic features, inspect candidate boxes and check spatial queries.',
+    lab: 'Spatial index explorer',
+    type: '2D',
+    question: 'What can a bounding box rule out?',
+    investigation:
+      'Move the query circle across the point layer. Compare the rectangular prefilter with exact matches. Check a candidate near a corner and vary the radius.',
+    observation:
+      'A point inside the circle must be in its bounding box. The reverse fails in the corners. This teaching filter illustrates candidate rejection, not the internal tree of a database.',
+    project: 'Prove a spatial query',
+    brief:
+      'Create a location search over sample points and demonstrate that a cheaper prefilter preserves exact results.',
+    steps: [
+      'Export the points and document their local coordinate frame. Define a schema with stable IDs and an index plan.',
+      'Write one brute-force selection and one box-then-circle selection. Test an empty result, a boundary point and a box corner.',
+      'Compare candidate counts and exact result IDs over five windows. Explain why a change in candidate count does not establish a speedup.',
+    ],
+    deliverable: 'A query or pseudocode pair, test data and a performance hypothesis.',
+    benchmark:
+      'Results match as sets for every window. The comparison includes boundary semantics, distance units and at least one false positive.',
+    sources: [
+      ['PostGIS · Spatial joins', 'https://postgis.net/workshops/postgis-intro/joins.html'],
+      ['PostGIS · Spatial indexing', 'https://postgis.net/workshops/postgis-intro/indexing.html'],
+      ['PostGIS · ST_DWithin', 'https://postgis.net/docs/ST_DWithin.html'],
+    ],
+  },
+  {
+    id: 'design',
+    title: 'Engineering decisions',
+    description: 'Balance access, cost and constraints in a defensible site selection study.',
+    lab: 'Site selector',
+    type: '2D',
+    question: 'When does a different site win?',
+    investigation:
+      'Vary the access weight from zero to one. Inspect the score at the intersection. Change eligibility and note whether the best feasible site changes.',
+    observation:
+      'The original A and B lines cross at an access weight of 62.5%. A change in weights affects ranking. An exclusion affects eligibility. Neither is a measured fact about a real site.',
+    project: 'The campus design review',
+    brief:
+      'Make a recommendation for a shared service site and defend it to a peer who cares about a different outcome.',
+    steps: [
+      'Define three alternatives including a baseline. State the decision rule, an eligibility test, two competing objectives and the intended users.',
+      'Use at least two earlier labs to justify inputs. Compare three weight settings and one disruption. Report which group experiences the largest loss.',
+      'Publish a one-page map brief with synthetic or shareable data and a methods appendix. Ask a peer to reproduce a score and challenge one assumption. Revise the brief.',
+    ],
+    deliverable: 'A portfolio-ready decision map, data appendix and revision note.',
+    benchmark:
+      'Readers can reproduce the ranking and identify a condition that changes it. The brief states uncertainty, privacy limits and unresolved evidence needs.',
+    sources: [
+      [
+        'Esri · Weighted overlay',
+        'https://pro.arcgis.com/en/pro-app/3.3/tool-reference/spatial-analyst/how-weighted-overlay-works.htm',
+      ],
+      [
+        'Geographic Data Science with Python · Spatial inequality',
+        'https://geographicdata.science/book/notebooks/09_spatial_inequality.html',
+      ],
+    ],
+  },
+] as const
+
+export type Path = (typeof paths)[number]
+export type PathId = Path['id']
+export const levels = ['Core', 'Applied', 'Advanced'] as const
+export const ordinal = (id: string) => paths.findIndex((p) => p.id === id) + 1
+export const year = (id: string) => Math.ceil(ordinal(id) / 4)
+export const level = (id: string) => levels[year(id) - 1]
+export const findPath = (id: string) => paths.find((p) => p.id === id)
+export const pad = (n: number) => String(n).padStart(2, '0')
+export const artwork = (id: string) => './art/' + id + '.webp'
+export const repo = 'https://github.com/dmoliveira/geography-atlas'
+export const discussions = repo + '/discussions'
+export const donate = 'https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00'
