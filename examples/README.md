@@ -1,4 +1,4 @@
-# Geography calculations in JavaScript
+# Geography calculations in JavaScript and SQL
 
 These twelve small ES modules are the calculation code used by [Practice](https://dmoliveira.github.io/geography-atlas/#/practice). Each contains two functions. They have no package dependencies. The exercises use synthetic data.
 
@@ -26,5 +26,17 @@ This prints `3`. At a scale of 1 in 50,000, a 6 cm route represents 3 km on the 
 | [Terrain](terrain.mjs) | Find a diagonal drop larger than a straight drop that still loses the slope comparison. |
 | [Spatial databases](databases.mjs) | Add one zoom level to a tile pyramid and check its additional storage. |
 | [Site selection](design.mjs) | Check the 62.5% break-even example in the site selector. |
+
+## Test a spatial query in SQLite
+
+The [SQL exercise](spatial-search.sql) creates the same 126 fictional points as the [spatial index explorer](https://dmoliveira.github.io/geography-atlas/#/lab/databases). The origin is the top left. East and south are positive in metres. From the repository root, run the file with SQLite. No spatial extension or existing database is required.
+
+```sh
+sqlite3 -header -column :memory: < examples/spatial-search.sql
+```
+
+Start with the corner and boundary cases. Both include station 0 in the box. Only the second circle includes it. Predict the effect of changing the final circle comparison from `<=` to `<`, then run your edited copy. The `missed` column should reveal the lost boundary match and the lost exact-location match at radius zero.
+
+Add a sixth row to `windows` using your own centre and radius. Replace the final selection with the commented query to inspect station IDs. Compare the set with the CSV’s exact matches. The example checks results. To measure performance, inspect a query plan on a representative indexed dataset.
 
 The [worked checks](../tests/practice.test.ts) include sample answers and edge cases. For larger examples, inspect [Dijkstra’s algorithm and D8 flow](../src/labs/models.ts) and the [map adjacency graph](../src/labs/borders.ts).

@@ -1,3 +1,4 @@
+import searchQuery from '../../examples/spatial-search.sql?url'
 import { useSetting } from './Settings'
 import { oneOf, range, traverseLegs, binaryGrid } from './parameters'
 import { CSV } from '../components/Notebook'
@@ -6,6 +7,8 @@ import {
   moran,
   traverse,
   gridCoverage,
+  circleOverlap,
+  distance,
   sites,
   sensors,
   covered,
@@ -180,6 +183,9 @@ export function Overlay() {
     cell = parseInt(size)
   const both = mode === 'Overlap'
   const { area, points } = gridCoverage(radius, cell, both)
+  const gap = distance(sensors[0], sensors[1])
+  const lens = circleOverlap(radius, gap)
+  const exact = both ? lens : 2 * Math.PI * radius ** 2 - lens
   const flags = sites.map((p) => covered(p, radius, both))
   return (
     <Workbench
@@ -215,6 +221,40 @@ export function Overlay() {
             Sensor centres are at (300, 300) and (700, 300) metres from the upper left. The blue
             outlines show the two radii.
           </p>
+          {both && area === 0 && radius >= gap / 2 && (
+            <p role="status">
+              {radius === gap / 2
+                ? 'The circles touch at one point. It qualifies but has zero area.'
+                : 'The circles overlap, but no cell centre lies in the overlap. Try a finer grid.'}
+            </p>
+          )}
+          <details>
+            <summary>Check the area estimate</summary>
+            <p>
+              The grid counts {points.length} centres. Multiply by {fmt(cell ** 2)} m² per cell,
+              then divide by 10,000 for hectares.
+            </p>
+            {radius <= 300 ? (
+              <>
+                <p>
+                  For two full circles the geometric {both ? 'overlap' : 'union'} is{' '}
+                  {fmt(exact / 10000, 4)} ha. The grid {area >= exact ? 'adds' : 'misses'}{' '}
+                  {fmt(Math.abs(area - exact) / 10000, 4)} ha at this resolution.
+                </p>
+                <p>
+                  When the circles overlap, their shared lens is twice the area of a circular sector
+                  minus its triangle. With r in metres and angles in radians, that gives 2 × (r² ×
+                  acos(200 ÷ r) − 200 × √(r² − 200²)). For the union, subtract that lens once from
+                  2πr².
+                </p>
+              </>
+            ) : (
+              <p>
+                These circles extend beyond the study frame. Reduce the radius to 300 m or less to
+                compare both measures with full-circle geometry.
+              </p>
+            )}
+          </details>
           <CSV
             name="coverage"
             rows={[
@@ -388,6 +428,13 @@ export function IndexLab() {
               ...rows.map((p) => [p.i, p.x, p.y, x, y, radius, +p.inBox, +p.hit]),
             ]}
           />
+          <a className="textlink" href={searchQuery} download="spatial-search.sql">
+            Download SQL exercise
+          </a>
+          <small>
+            Run the five project windows in SQLite. The script includes all 126 stations. Use the
+            CSV for your own window.
+          </small>
         </>
       }
     >

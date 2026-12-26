@@ -4,7 +4,7 @@
 
 Start a geographic design study with a decision someone could actually make. Name the alternatives, affected people, horizon, constraints and evidence. Distinguish a measurable objective from a proxy. A site close to many residents on a map may have poor walking access. Keep a record of what would change the recommendation.
 
-**Worked example** A university can fund one shared equipment locker. The goal is to reduce walking time for students across three buildings. A candidate needs existing indoor space. The alternatives are two halls and retaining the current arrangement. The metric is minutes per weekly collection.
+**Worked example** A university can fund one shared equipment locker. The goal is to reduce walking time for students across three buildings. A candidate needs existing indoor space. The alternatives are two halls and retaining the current arrangement. Count from leaving the classroom to reaching the locker, including waits. Report minutes per collection and collections per week, so a frequent user’s experience is visible.
 
 **Try it** Write a brief for locating a public repair station on a fictional campus. Include a baseline, two objectives that could conflict and a question for users.
 
@@ -39,7 +39,7 @@ A constraint determines which options are eligible. A preference changes the ran
 <details>
 <summary>Compare your approach</summary>
 
-Only yes with yes is eligible. Any verified no makes the option ineligible under the stated rule. Remaining combinations with unknown require investigation. Keep the individual reasons for later review.
+Order rows and columns as yes, no, unknown. The yes row reads eligible, excluded, pending. The no row has three exclusions. The unknown row reads pending, excluded, pending. Across all nine cases, one passes, five fail and three need investigation. Keep the individual reasons for later review.
 
 </details>
 
@@ -67,7 +67,7 @@ Travel time, cost and service quality use different units. Convert each into a c
 <details>
 <summary>Compare your approach</summary>
 
-The fixed reference scores are 1, 0.5, 0 and 0. Candidate-based limits can rescale existing values despite unchanged travel times. External bounds help keep scenarios comparable.
+The fixed reference scores are 1, 0.5, 0 and 0. If the only times were 5, 15 and 25, the middle trip scores 0.5. Add 35 and use the new sample limits. The same trip now scores (35 − 15) ÷ (35 − 5) ≈ 0.667. External bounds help keep scenarios comparable.
 
 </details>
 
@@ -88,14 +88,14 @@ The fixed reference scores are 1, 0.5, 0 and 0. Candidate-based limits can resca
 
 A weighted sum multiplies each standardised preference by its weight and adds the results. With nonnegative weights summing to one, an input range from zero to one produces a score in the same range. The weights express judgements. Correlated criteria such as distance and travel time can accidentally give one issue extra influence.
 
-**Worked example** Site A has access 0.9 and affordability 0.3. Site B has 0.6 and 0.8. At an access weight of 0.6, A scores 0.66 and B scores 0.68. The difference is small enough to investigate sensitivity.
+**Worked example** Site A has access 0.9 and affordability 0.3. Site B has 0.6 and 0.8. Put 0.6 on access and the remaining 0.4 on affordability. A scores 0.6 × 0.9 + 0.4 × 0.3 = 0.66. B scores 0.6 × 0.6 + 0.4 × 0.8 = 0.68. The lab’s current site scores 0.6 × 0.4 + 0.4 × 0.85 = 0.58. The difference is small enough to investigate sensitivity.
 
 **Try it** Raise access weight to 0.8 and reduce affordability weight to 0.2. Compute the new ranking. State a stakeholder perspective each weighting might represent.
 
 <details>
 <summary>Compare your approach</summary>
 
-A becomes 0.78 and B becomes 0.64. Greater emphasis on access favours A. Discuss the trade-off with users and budget holders. A score describes the stated priorities rather than a universal best site.
+A becomes 0.78, B becomes 0.64 and the current site falls to 0.49. Someone collecting equipment several times a day might favour the higher access weight. A team maintaining the service on a tight budget might prefer the lower one. Ask both groups before assuming their priorities.
 
 </details>
 
@@ -116,14 +116,14 @@ A becomes 0.78 and B becomes 0.64. Greater emphasis on access favours A. Discuss
 
 A sensitivity test varies one assumption at a time or compares scenarios. For two criteria with weights w and 1 − w, each option’s score is a straight line in w. The crossing point gives a precise statement about when the ranking changes. An option that wins over only a narrow range needs a carefully justified preference.
 
-**Worked example** With scores A = 0.3 + 0.6w and B = 0.8 − 0.2w, equality means 0.8w = 0.5. The break-even weight is 0.625. Above that value A wins. At a lower value B wins.
+**Worked example** With scores A = 0.3 + 0.6w and B = 0.8 − 0.2w, equality means 0.8w = 0.5. The break-even weight is 0.625. Above that value A wins. Below that point B beats A. Now include the current site. Its line 0.85 − 0.45w meets B at w = 0.20. With all three eligible, the current site actually wins below 20% access weight.
 
 **Try it** Suppose A’s access score falls from 0.9 to 0.8. Derive its new line and find the new break-even point using the same B. What does the shift say?
 
 <details>
 <summary>Compare your approach</summary>
 
-A now scores 0.3 + 0.5w. Solving 0.7w = 0.5 gives about 0.714. A needs a larger emphasis on access to overcome its weaker affordability.
+This is a new scenario to solve on paper. The lab keeps its original input scores. A now scores 0.3 + 0.5w. Solving 0.7w = 0.5 gives about 0.714. A needs a larger emphasis on access to overcome its weaker affordability.
 
 </details>
 
@@ -144,7 +144,7 @@ A now scores 0.3 + 0.5w. Solving 0.7w = 0.5 gives about 0.714. A needs a larger 
 
 Infrastructure performance changes when a link fails or demand shifts. Compare a normal scenario with plausible disruptions using the same metrics. A resilient design might sacrifice a small amount of everyday efficiency to avoid a large service loss. Where reliable probabilities are unavailable, report separate scenarios instead of inventing expected values.
 
-**Worked example** Route A takes 12 minutes normally and 40 during a closure. Route B takes 16 and 21 minutes. Under a hypothetical closure probability of 0.1, their expected times are 14.8 and 16.5 minutes. B has the better worst case.
+**Worked example** Route A takes 12 minutes normally and 40 during a closure. Route B takes 16 and 21 minutes. If the closure probability is 0.1, weight the normal time by 0.9 and the disrupted time by 0.1. For A that gives 0.9 × 12 + 0.1 × 40 = 14.8 minutes. B averages 16.5 minutes. B has the better worst case.
 
 **Try it** Find the closure probability that gives equal expected travel times. Describe the recommendation if the decision maker instead requires a worst-case time below 30 minutes in these scenarios.
 
@@ -179,7 +179,7 @@ Aggregate performance can conceal uneven outcomes. Report changes by affected gr
 <details>
 <summary>Compare your approach</summary>
 
-The first option wins on mean gain at 1.4 minutes but loses on the minimum at −5. The second delivers a minimum and average gain of one minute. Choose the second under the stated constraint and describe the forgone average gain.
+The first option wins on mean gain at 1.4 minutes but loses on the minimum at −5. The second delivers a minimum and average gain of one minute. A possible brief reads “Choose the second option because every student saves one minute. We give up 0.4 minutes of mean saving to avoid a five-minute loss for twenty students.”
 
 </details>
 
@@ -200,7 +200,7 @@ The first option wins on mean gain at 1.4 minutes but loses on the minimum at �
 
 A decision map should make the evidence traceable. Label place, units, dates, scale and data gaps. Provide a text summary, source credits, transformation steps and enough numbers to reproduce a key claim. Distinguish observations from scenario assumptions. A recommendation should include the conditions under which you would revise it.
 
-**Worked example** A short brief recommends B at access weight 0.60, gives both component scores and reports that A overtakes it above 0.625. It links the two input rows and explains that the walking times are simulated. A reader can recalculate the result without the original author.
+**Worked example** A sample caption reads “At 60% access weight, Hall B scores 0.68, ahead of A at 0.66 and the current site at 0.58. A takes the lead above 62.5% if all sites remain eligible. Scores use simulated access and affordability. Recheck the ranking if a field walk reveals a blocked entrance.” Include the three input rows alongside the map.
 
 **Try it** Produce a one-page brief using a lab result. Include a comparison, one uncertainty, a disconfirming test and instructions for reproducing the figure. Ask a peer to identify the weakest assumption.
 

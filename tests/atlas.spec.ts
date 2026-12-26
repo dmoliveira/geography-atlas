@@ -141,6 +141,25 @@ test('change the viewpoint, measure a crossing, trace a route and close bridges'
   await expect(page.locator('.stats')).toContainText('No route')
 })
 
+test('the overlay exposes missed area and the SQL download matches the tested file', async ({
+  page,
+}) => {
+  await page.goto('./#/lab/gis?coverage=Overlap&radius=250&cell=100%20m')
+  await expect(page.locator('.stats')).toContainText('2 / 8')
+  await expect(page.locator('.stats')).toContainText('0 ha')
+  await expect(page.getByText(/no cell centre lies/)).toBeVisible()
+  await page.getByText('Check the area estimate', { exact: true }).click()
+  await expect(page.locator('.knobs details')).toContainText('2.0438 ha')
+  await button(page, '20 m').click()
+  await expect(page.locator('.stats')).toContainText('1.92 ha')
+  await expect(page.getByText(/no cell centre lies/)).toHaveCount(0)
+  await page.goto('./#/lab/databases')
+  const d = page.waitForEvent('download')
+  await page.getByRole('link', { name: 'Download SQL exercise' }).click()
+  expect(await readFile(await (await d).path(), 'utf8')).toEqual(
+    await readFile('examples/spatial-search.sql', 'utf8'),
+  )
+})
 test('terrain contours use elevations and D8 uses unexaggerated distances', async ({ page }) => {
   await page.goto('./#/lesson/terrain-03')
   await button(page, 'Run experiment here').click()

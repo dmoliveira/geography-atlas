@@ -118,12 +118,12 @@ A buffer represents locations within a chosen distance of a feature. For points 
 
 **Worked example** A point 300 m east and 400 m north of a sensor is exactly 500 m away on a flat grid. A rule including distances up to and including 500 m selects it. A strict less-than test excludes the boundary.
 
-**Try it** In the lab choose Overlap and a 200 m radius. The sensors are at (300, 300) and (700, 300) metres from the upper left. Which sample can belong to both circles? Estimate the area in common before checking the grid. Repeat at 250 m for sample 5 at (500, 150).
+**Try it** In the lab choose Overlap and a 200 m radius. The sensors are at (300, 300) and (700, 300) metres from the upper left. Which sample can belong to both circles? Estimate the area in common before checking the grid. Repeat at 250 m for sample 5 at (500, 150). Compare 20 m and 100 m cells. Does a zero grid estimate always mean zero overlap?
 
 <details>
 <summary>Compare your approach</summary>
 
-At 200 m the circles touch at sample 4, (500, 300). One point qualifies, yet it has zero area. Sample 5 is √(200² + 150²) = 250 m from each sensor, so both samples qualify at 250 m. The curved overlap now has positive area. Switch to Union to count locations reached by either sensor, counting the overlap once.
+At 200 m the circles touch at sample 4, (500, 300). One point qualifies, yet it has zero area. Sample 5 is √(200² + 150²) = 250 m from each sensor, so both samples qualify at 250 m. The two circles share about 2.04 hectares. The 20 m grid estimates 1.92 hectares. The 100 m grid reports zero because no cell centre falls inside this narrow lens. Point tests still find both samples. Switch to Union to count locations reached by either sensor, counting the overlap once.
 
 </details>
 

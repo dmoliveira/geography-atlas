@@ -57,6 +57,13 @@ export function covered(point: XY, radius: number, intersection: boolean) {
   const hits = sensors.map((c) => distance(c, point) <= radius)
   return intersection ? hits.every(Boolean) : hits.some(Boolean)
 }
+// Two equal-radius discs on an unbounded plane. Subtract the triangle
+// from each sector. The caller must check for clipping to the study frame.
+export function circleOverlap(radius: number, separation: number) {
+  if (separation >= 2 * radius) return 0
+  const a = separation / 2
+  return 2 * (radius ** 2 * Math.acos(a / radius) - a * Math.sqrt(radius ** 2 - a ** 2))
+}
 export function gridCoverage(radius: number, cell: number, intersection: boolean) {
   const points: XY[] = []
   for (let x = cell / 2; x < 1000; x += cell)

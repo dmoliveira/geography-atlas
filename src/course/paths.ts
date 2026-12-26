@@ -358,23 +358,24 @@ export const paths = [
     type: '2D',
     question: 'What can a bounding box rule out?',
     investigation:
-      'Move the query circle across the point layer. Compare the rectangular prefilter with exact matches. Check a candidate near a corner and vary the radius.',
+      'Start at (300, 180) with radius 105 m. Then test (16, 26) and (21, 26), each at 5 m. Compare the box candidates with the circle matches. Which station moves from a box corner to the circle boundary?',
     observation:
-      'A point inside the circle must be in its bounding box. The reverse fails in the corners. This teaching filter illustrates candidate rejection, not the internal tree of a database.',
+      'The first run has 32 candidates and 28 matches. Station 0 at (21, 31) passes the box test in both small windows. Only the last circle includes it. This demonstration scans every point. A real index can also skip entire groups.',
     project: 'Prove a spatial query',
     brief:
       'Create a location search over sample points and demonstrate that a cheaper prefilter preserves exact results.',
     steps: [
       'Export the points and document their local coordinate frame. Define a schema with stable IDs and an index plan.',
       'Write one brute-force selection and one box-then-circle selection. Test an empty result, a boundary point and a box corner.',
-      'Compare candidate counts and exact result IDs over five windows. Explain why a change in candidate count does not establish a speedup.',
+      'Test the three windows in the lab exercise plus zero-radius searches at (0, 0) and (21, 31). Compare result IDs with the SQL example and explain why counting candidates cannot prove a speedup.',
     ],
     deliverable: 'A query or pseudocode pair, test data and a performance hypothesis.',
     benchmark:
-      'Results match as sets for every window. The comparison includes boundary semantics, distance units and at least one false positive.',
+      'The five exact counts are 28, 0, 1, 0 and 1 in the order above. The box counts are 32, 1, 1, 0 and 1. Check for missing and extra IDs as well. Only one zero-radius query lands on a station.',
     sources: [
       ['PostGIS · Spatial joins', 'https://postgis.net/workshops/postgis-intro/joins.html'],
       ['PostGIS · Spatial indexing', 'https://postgis.net/workshops/postgis-intro/indexing.html'],
+      ['PostGIS · ST_Covers and boundaries', 'https://postgis.net/docs/ST_Covers.html'],
       ['PostGIS · ST_DWithin', 'https://postgis.net/docs/ST_DWithin.html'],
     ],
   },
@@ -386,16 +387,16 @@ export const paths = [
     type: '2D',
     question: 'When does a different site win?',
     investigation:
-      'Vary the access weight from zero to one. Inspect the score at the intersection. Change eligibility and note whether the best feasible site changes.',
+      'Test 0%, 20%, 60%, 62.5% and 80% access weight with all sites eligible. Which two values produce a tie for first place? At 80%, exclude Hall A and choose again.',
     observation:
-      'The original A and B lines cross at an access weight of 62.5%. A change in weights affects ranking. An exclusion affects eligibility. Neither is a measured fact about a real site.',
+      'The current site and Hall B tie at 20% with a score of 0.76. A and B tie at 62.5% with 0.675. At 80%, excluding A makes B the winner at 0.64. Eligibility and preference have different effects.',
     project: 'The campus design review',
     brief:
       'Make a recommendation for a shared service site and defend it to a peer who cares about a different outcome.',
     steps: [
       'Define three alternatives including a baseline. State the decision rule, an eligibility test, two competing objectives and the intended users.',
-      'Use at least two earlier labs to justify inputs. Compare three weight settings and one disruption. Report which group experiences the largest loss.',
-      'Publish a one-page map brief with synthetic or shareable data and a methods appendix. Ask a peer to reproduce a score and challenge one assumption. Revise the brief.',
+      'Use the route planner to test a crossing closure and the city lab to compare counts with rates. Treat the two datasets as separate demonstrations. Explain what local data would be needed to link them to a campus. Compare three weights and one site exclusion.',
+      'Draft a one-page map brief with synthetic or shareable data and a methods appendix. Show a group that might lose under your rule. Ask a peer to reproduce a score or check it independently, then revise the brief.',
     ],
     deliverable: 'A portfolio-ready decision map, data appendix and revision note.',
     benchmark:
