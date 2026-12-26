@@ -23,7 +23,9 @@ test('backups round trip notes, reviews, project steps and bookmarks', () => {
   seed.milestones = ['project/maps/0']
   seed.saved = toggle(seed.saved, 'path/maps')
   seed.last = key
+  seed.practice[key] = 4
   assert.deepEqual(decode(JSON.stringify(seed)), seed)
+  assert.deepEqual(decode(JSON.stringify({ ...seed, practice: undefined })).practice, {})
   assert.throws(() => decode('{'))
   for (const patch of [
     { version: 99 },
@@ -33,6 +35,8 @@ test('backups round trip notes, reviews, project steps and bookmarks', () => {
     { attempts: { [key]: -1 } },
     { reviews: { [key]: { step: 40, due: 0 } } },
     { milestones: ['bad'] },
+    { practice: { [key]: -1 } },
+    { practice: { 'lab/maps': 3 } },
   ])
     assert.throws(() => decode(JSON.stringify({ ...seed, ...patch })))
 })

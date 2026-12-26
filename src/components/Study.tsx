@@ -311,6 +311,7 @@ function Transfers() {
         ...Object.keys(parsed.notes),
         ...Object.keys(parsed.reviews),
         ...Object.keys(parsed.attempts),
+        ...Object.keys(parsed.practice),
         ...(parsed.last ? [parsed.last] : []),
       ]
       if (

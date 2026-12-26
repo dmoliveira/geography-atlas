@@ -9,6 +9,7 @@ export type RecordBook = {
   reviews: Record<string, Review>
   last: string
   attempts: Record<string, number>
+  practice: Record<string, number>
   milestones: string[]
 }
 export const blank = (): RecordBook => ({
@@ -19,6 +20,7 @@ export const blank = (): RecordBook => ({
   reviews: {},
   last: '',
   attempts: {},
+  practice: {},
   milestones: [],
 })
 const isMap = (obj: unknown): obj is Record<string, unknown> =>
@@ -82,6 +84,20 @@ export function decode(raw: string): RecordBook {
     if (!validKey(key) || typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0)
       return invalid()
     state.attempts[key] = value
+  }
+  if (data.practice !== undefined) {
+    if (!isMap(data.practice)) return invalid()
+    for (const [key, value] of Object.entries(data.practice)) {
+      if (
+        !validKey(key) ||
+        !key.startsWith('lesson/') ||
+        typeof value !== 'number' ||
+        !Number.isSafeInteger(value) ||
+        value < 0
+      )
+        return invalid()
+      state.practice[key] = value
+    }
   }
   return state
 }
