@@ -30,6 +30,13 @@ test('learn, try again, save, reopen, export and restore on a different profile'
   await page.goto('./')
   await page.getByRole('link', { name: 'Start learning' }).click()
   await expect(heading(page, title)).toBeVisible()
+  await button(page, 'A · North').click()
+  await expect(page.locator('.campus')).toContainText('fence blocks')
+  await button(page, 'B · East').click()
+  await expect(page.locator('.campus')).toContainText('250 m walk')
+  await button(page, 'Move the gate and door west').click()
+  await button(page, 'C · West').click()
+  await expect(page.locator('.campus')).toContainText('220 m walk')
   await button(page, /^Save · Bookmark/).click()
   const note = 'A path to the gate 🧭 — São Paulo <example>'
   await page.getByRole('textbox', { name: 'Field notes' }).fill(note)

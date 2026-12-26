@@ -36,6 +36,7 @@ import { answer, completion, setComplete, toggle } from '../progress'
 import { Bar, ButtonLink, Crumbs, Intro, MetaTime, PublicLink, Sources, Status } from './Shared'
 import { useJournal, Note, Save, CopyLink } from './Notebook'
 import { Listen } from './Listen'
+import { Campus } from './Campus'
 const Experiment = lazy(() => import('../labs'))
 
 function PathProgress({ path: p }: { path: Path }) {
@@ -276,6 +277,7 @@ export function LessonPage({ lesson: l }: { lesson: Lesson }) {
             </button>
           </div>
           <p className="concept">{l.concept}</p>
+          {l.id === 'maps-01' && <Campus />}
           <div className="example">
             <span className="kicker flex">
               <Lightbulb size={18} />
