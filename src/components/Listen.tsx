@@ -1,0 +1,140 @@
+import { useEffect, useRef, useState } from 'react'
+import { Headphones, Pause, Play, Square } from 'lucide-react'
+
+function chunks(text: string) {
+  const list: string[] = []
+  for (const s of text
+    .replace(/−/g, ' minus ')
+    .replace(/÷/g, ' divided by ')
+    .replace(/×/g, ' times ')
+    .split(/(?<=[.?!])\s+/)) {
+    for (const word of s.split(/\s+/)) {
+      if (!list.length || list.at(-1)!.length + word.length > 155) list.push(word)
+      else list[list.length - 1] += ' ' + word
+    }
+    list.push('')
+  }
+  return list.filter(Boolean)
+}
+export function Listen({ text, label = 'Listen' }: { text: string; label?: string }) {
+  const supported =
+    typeof window !== 'undefined' &&
+    'speechSynthesis' in window &&
+    'SpeechSynthesisUtterance' in window
+  const [state, set] = useState<'idle' | 'playing' | 'paused' | 'failed'>('idle')
+  const playId = useRef(0)
+  const speech = useRef<SpeechSynthesisUtterance | null>(null)
+  const [rate, setRate] = useState(1)
+  const stop = () => {
+    ++playId.current
+    if (speech.current && supported) {
+      speechSynthesis.cancel()
+      speech.current = null
+    }
+  }
+  useEffect(() => () => stop(), [text])
+  if (!supported)
+    return <small>Read-aloud needs browser speech support. The full text is below.</small>
+  function begin() {
+    stop()
+    const token = playId.current,
+      queue = chunks(text)
+    const read = () => {
+      if (token !== playId.current) return
+      const line = queue.shift()
+      if (!line) {
+        set('idle')
+        speech.current = null
+        return
+      }
+      const u = new SpeechSynthesisUtterance(line)
+      u.lang = 'en'
+      u.rate = rate
+      const voices = speechSynthesis.getVoices().filter((v) => v.lang.startsWith('en'))
+      const voice = voices.find((v) => v.localService) ?? voices[0]
+      if (voice) u.voice = voice
+      u.onend = read
+      u.onerror = () => {
+        if (token === playId.current) {
+          set('failed')
+          speech.current = null
+        }
+      }
+      speech.current = u
+      speechSynthesis.speak(u)
+    }
+    speechSynthesis.resume()
+    set('playing')
+    read()
+  }
+  const active = state === 'playing' || state === 'paused'
+  return (
+    <div className="listen flex">
+      {active ? (
+        <>
+          <button
+            className="btn line"
+            onClick={() => {
+              if (state === 'paused') {
+                speechSynthesis.resume()
+                set('playing')
+              } else {
+                speechSynthesis.pause()
+                set('paused')
+              }
+            }}
+          >
+            {state === 'playing' ? (
+              <>
+                <Pause size={16} />
+                Pause
+              </>
+            ) : (
+              <>
+                <Play size={16} />
+                Resume
+              </>
+            )}
+          </button>
+          <button
+            className="icon"
+            aria-label="Stop reading"
+            onClick={() => {
+              stop()
+              set('idle')
+            }}
+          >
+            <Square size={15} />
+          </button>
+        </>
+      ) : (
+        <>
+          <button
+            className="btn line"
+            onClick={begin}
+            title="Read aloud using an English voice on this device"
+          >
+            <Headphones size={17} />
+            {label}
+          </button>
+          <select
+            aria-label="Reading speed"
+            value={rate}
+            onChange={(e) => setRate(Number(e.target.value))}
+          >
+            {[0.75, 1, 1.25, 1.5].map((n) => (
+              <option key={n} value={n}>
+                {n}×
+              </option>
+            ))}
+          </select>
+        </>
+      )}
+      {state === 'failed' && (
+        <small role="status">
+          No working speech voice was found. The full text remains available.
+        </small>
+      )}
+    </div>
+  )
+}
