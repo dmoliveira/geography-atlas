@@ -7,7 +7,9 @@ export default defineConfig({
   fullyParallel: true,
   workers: process.env.CI ? 2 : 3,
   timeout: 45000,
-  expect: { timeout: 6500 },
+  // Public Pages checks can include a cold CDN fetch for each lazy module.
+  // Keep the shorter timing budget for the local build and the deploy gate.
+  expect: { timeout: process.env.TERRA_URL ? 30000 : 6500 },
   reporter: 'list',
   use: {
     baseURL,
