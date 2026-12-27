@@ -139,6 +139,24 @@ export const paths = [
       ['NOAA · Coastal upwelling', 'https://oceanexplorer.noaa.gov/ocean-fact/upwelling/'],
       ['NOAA · Weather and climate', 'https://oceanservice.noaa.gov/facts/weather_climate.html'],
       [
+        'WMO · Climate reference periods',
+        'https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/climate-services/wmo-climatological-normals',
+      ],
+      [
+        'NASA · Earth’s energy budget',
+        'https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/',
+      ],
+      [
+        'National Weather Service · Wind and friction',
+        'https://www.weather.gov/source/zhu/ZHU_Training_Page/winds/Wx_Terms/Flight_Environment.htm',
+      ],
+      ['NOAA · Cloud formation', 'https://www.noaa.gov/jetstream/clouds/how-clouds-form'],
+      [
+        'NOAA · Windward and leeward slopes',
+        'https://oceanservice.noaa.gov/facts/windward-leeward.html',
+      ],
+      ['EPA · Urban heat islands', 'https://www.epa.gov/heatislands/what-are-heat-islands'],
+      [
         'NOAA · The water cycle',
         'https://www.noaa.gov/education/resource-collections/freshwater/water-cycle',
       ],

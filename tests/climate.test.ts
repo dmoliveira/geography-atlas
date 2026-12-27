@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { readFileSync } from 'node:fs'
+import { parseBook } from '../src/course/parse'
+import { daylight } from '../src/labs/models'
 import data from '../data/climate-1991-2020.json' with { type: 'json' }
 import { balance, days, depths, months, span, sum, summary, windows } from '../data/methods.mjs'
 
@@ -7,6 +10,19 @@ const cell = (id: string) => data.features.find((f) => f.id === id)!
 const close = (x: number, y: number) => assert.ok(Math.abs(x - y) < 1e-7, x + ' differs from ' + y)
 
 test('climate cells have 12 months, unique coordinates and repeatable public queries', () => {
+  const [seasons, sun] = parseBook('climate', readFileSync('docs/course/climate.md', 'utf8'))
+  for (const [name, january, july] of seasons.problem!.rows) {
+    const temperatures = data.features.find((f) => f.properties.city === name)!.properties
+      .temperature_C
+    assert.equal(january, temperatures[0].toFixed(2) + '°C')
+    assert.equal(july, temperatures[6].toFixed(2) + '°C')
+  }
+  for (const [position, elevation, hours] of sun.problem!.rows) {
+    const [lat, day] = position.match(/\d+/g)!.map(Number)
+    const model = daylight(lat, day)
+    assert.equal(Number(elevation.replace('−', '-').slice(0, -1)), Number(model.noon.toFixed(1)))
+    assert.equal(Number(hours.split(' ')[0]), Number(model.hours.toFixed(2)))
+  }
   assert.equal(data.type, 'FeatureCollection')
   assert.equal(data.features.length, 24)
   assert.equal(new Set(data.features.map((f) => f.id)).size, 24)
