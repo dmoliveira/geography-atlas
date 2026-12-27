@@ -242,6 +242,19 @@ export const paths = [
       ],
       ['GPS.gov · Trilateration', 'https://www.gps.gov/trilateration'],
       ['GPS.gov · Accuracy', 'https://www.gps.gov/gps-accuracy'],
+      ['NGA · WGS 84 parameters', 'https://earth-info.nga.mil/?action=wgs84&dir=wgs84'],
+      [
+        'PROJ · Geodetic and geocentric latitude',
+        'https://proj.org/en/stable/operations/conversions/geoc.html',
+      ],
+      [
+        'Portland State University · Traverse adjustment',
+        'https://web.pdx.edu/~i1kc/courses/Surveying/Handouts/TraverseAdjustment.html',
+      ],
+      [
+        'GDAL · Pixel coordinates and affine transforms',
+        'https://gdal.org/en/stable/tutorials/geotransforms_tut.html',
+      ],
       [
         'USGS · Why heights differ',
         'https://www.usgs.gov/faqs/why-dont-elevations-your-maps-agree-those-provided-my-gps-system-which-are-correct',

@@ -1,4 +1,4 @@
-type Reading = { title: string; paragraphs: string[] }
+type Reading = { title: string; paragraphs: string[]; code?: string }
 type Step = { title: string; prompt: string; answer: string[] }
 type Problem = Reading & { columns: string[]; rows: string[][]; steps: Step[] }
 
@@ -23,10 +23,20 @@ export interface Lesson {
 function readSections(blocks: string[], id: string) {
   const sections: Reading[] = []
   for (const block of blocks) {
+    const current = sections.at(-1)
     if (block.startsWith('### ') && block.length > 4 && !block.includes('\n')) {
       sections.push({ title: block.slice(4), paragraphs: [] })
-    } else if (sections.length && !block.includes('\n') && !/^(?:###|\||<|\*\*\d)/.test(block)) {
-      sections.at(-1)!.paragraphs.push(block)
+    } else if (current && !current.code && block.startsWith('```js\n') && block.endsWith('\n```')) {
+      current.code = block.slice(6, -4)
+      if (!current.code.trim() || current.code.includes('```'))
+        throw Error(id + ' has an invalid code example')
+    } else if (
+      current &&
+      !current.code &&
+      !block.includes('\n') &&
+      !/^(?:###|\||<|\*\*\d|```)/.test(block)
+    ) {
+      current.paragraphs.push(block)
     } else throw Error(id + ' has an invalid reading section')
   }
   if (sections.some((s) => !s.paragraphs.length)) throw Error(id + ' has an empty section')
@@ -39,7 +49,7 @@ function readProblem(blocks: string[], id: string): Problem {
   }
   const table = blocks.findIndex((s) => s.startsWith('| '))
   const intro = readSections(blocks.slice(0, table), id)
-  if (intro.length !== 1 || table < 2) return fail('introduction')
+  if (intro.length !== 1 || intro[0].code || table < 2) return fail('introduction')
   const [columns, separator, ...rows] = blocks[table].split('\n').map((line) => {
     if (!line.startsWith('|') || !line.endsWith('|')) return fail('table')
     const cells = line

@@ -31,12 +31,17 @@ export function SessionLinks({ lesson }: { lesson: Lesson }) {
 }
 
 export function Reading({ lesson }: { lesson: Lesson }) {
-  return lesson.reading.map(({ title, paragraphs }) => (
+  return lesson.reading.map(({ title, paragraphs, code }) => (
     <section className="reading-section" key={title}>
       <h2>{title}</h2>
       {paragraphs.map((text, i) => (
         <p key={i}>{text}</p>
       ))}
+      {code && (
+        <pre aria-label="JavaScript example">
+          <code>{code}</code>
+        </pre>
+      )}
     </section>
   ))
 }

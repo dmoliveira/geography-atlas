@@ -50,6 +50,7 @@ test('all 96 lesson routes open with their own exercise, correct answer and no b
         activity: document.querySelector('.mini-lab > p')?.textContent,
         observation: document.querySelector('.mini-lab details p')?.textContent,
         reading: [...document.querySelectorAll('.reading-section p')].map((p) => p.textContent),
+        code: [...document.querySelectorAll('.reading-section code')].map((el) => el.textContent),
         cells: [...document.querySelectorAll('.investigation tbody tr')].map((tr) =>
           [...tr.children].map((td) => td.textContent),
         ),
@@ -68,6 +69,7 @@ test('all 96 lesson routes open with their own exercise, correct answer and no b
       expect(detail.activity).toBe(l.activity.prompt)
       expect(detail.observation).toBe(l.activity.observation)
       expect(detail.reading).toEqual(l.reading.flatMap((s) => s.paragraphs))
+      expect(detail.code).toEqual(l.reading.flatMap((s) => (s.code ? [s.code] : [])))
       expect(detail.cells).toEqual(l.problem?.rows ?? [])
       expect(detail.steps).toEqual(
         l.problem?.steps.map(({ prompt, answer }) => ({ prompt, answer, open: false })) ?? [],

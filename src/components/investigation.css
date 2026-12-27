@@ -44,6 +44,20 @@
 .investigation p {
   margin-top: 0.78em;
 }
+.reading-section pre {
+  padding: 18px 20px;
+  background: #e9f1ea;
+  border: 1px solid #d3e4d7;
+  color: var(--deep);
+  font: 14px/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+  margin: 20px 0 0;
+}
+.reading-section code {
+  font: inherit;
+}
 .prose .investigation {
   margin-top: 42px;
   padding-top: 20px;
@@ -124,6 +138,10 @@
   .session-links button {
     font-size: 14px;
   }
+  .reading-section pre {
+    padding: 13px;
+    font-size: 13px;
+  }
   .investigation table {
     font-size: 13px;
   }
@@ -137,6 +155,11 @@
   .investigation button,
   .investigation details:not([open]) {
     display: none;
+  }
+  .reading-section pre {
+    break-inside: avoid;
+    padding: 8pt;
+    font-size: 10pt;
   }
   .prose .reading-section h2,
   .prose .investigation h2 {
