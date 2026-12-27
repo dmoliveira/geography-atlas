@@ -22,6 +22,14 @@ Ask the people who use the service what they experience. Someone carrying equipm
 
 State the result that would justify a change. For example, require a shorter mean collection trip and no increase for the worst-served building. Compare each alternative with the same baseline under the same assumptions. If no site passes, describe the trade-off and reconsider the design.
 
+### Count time per trip and time per person
+
+One campus technician collects tools ten times a week. Nine other students each collect tools once. A proposed locker would save the technician five minutes per collection but add one minute to each student’s trip. Should the committee call this an improvement?
+
+Across the 19 weekly collections the total saving is 50 − 9 = 41 minutes. The mean saving per collection is about 2.16 minutes. Give each person equal weight and average their change per trip. The technician saves five minutes per trip and nine people each lose one. That mean is −0.4 minutes.
+
+Both calculations use the same trips. The committee should say whether its goal is to reduce the total time spent collecting equipment or to improve the typical user’s journey. A map can show the number of trips per building beside the number of people making them.
+
 **Worked example** A university can fund one shared equipment locker. The goal is to reduce walking time for students across three buildings. A candidate needs existing indoor space. The alternatives are two halls and retaining the current arrangement. Count from leaving the classroom to reaching the locker, including waits. Report minutes per collection and collections per week, so a frequent user’s experience is visible.
 
 **Try it** Write a brief for locating a public repair station on a fictional campus. Include a baseline, two objectives that could conflict and a question for users.
@@ -95,6 +103,22 @@ Ask when people collect equipment, which entrance they use and what prevents a s
 
 </details>
 
+**Challenge** One person saves four minutes on each of eight weekly visits. Two other people lose two minutes each on their single visits. What is the weekly saving across everyone?
+
+- A. 28 minutes
+- B. Zero minutes
+- C. 32 minutes
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** The frequent visitor saves 8 × 4 = 32 minutes. The other two lose four minutes in total. The weekly saving is 28 minutes even though two of the three visitors lose time.
+
+- **If you chose B** This would be the sum of the three per-visit changes with each person counted once. The weekly total needs the number of visits.
+- **If you chose C** That is the saving for one frequent user. Include the extra time the other two visitors spend.
+
+</details>
+
 ## 02 · Hard constraints and exclusions
 
 A constraint determines which options are eligible. A preference changes the ranking among eligible options. Convert hard geographic constraints into explicit tests or masks. Keep unknown status separate from confirmed inclusion. A high score on one preference should never silently cancel a mandatory requirement.
@@ -116,6 +140,14 @@ A map can show eligible places, confirmed exclusions and unresolved sites with d
 ### Test the boundary of a requirement
 
 An inclusive floor area requirement allows a measured value of exactly 8 m². If the estimate is 8.0 m² with an uncertainty of 0.2 m², the actual value could be smaller. A conservative classroom rule can require the lower bound to meet the threshold. Write the decision rule before examining the sites.
+
+### Test an entrance with alternative routes
+
+A building has a ramp at the east entrance and a lift at the west entrance. The committee requires at least one verified step-free route that is open throughout the collection period. Two routes might satisfy that condition. Each route has its own required links.
+
+The east gate is locked during evening classes. That route fails the time test. The west door is open, but nobody has verified that its lift operates in the evening. The building is pending. If the lift works, the west route can pass. If it fails and there is no third route, the building fails.
+
+Break the test into two levels. Within a route every required link must pass. Across alternative routes, any one complete pass meets the access condition. Record which link needs checking next. This avoids treating one blocked route as evidence that the whole site is inaccessible.
 
 **Worked example** A teaching scenario permits a locker only in a building with verified permission and power. Hall A has permission and power. Hall B lacks permission. Hall C has an unknown power status. Score A and hold C for verification. B is excluded under the rule.
 
@@ -191,6 +223,22 @@ The interval is 7.8 to 8.2 m². The lower bound falls short. Mark North pending 
 
 </details>
 
+**Challenge** All other site requirements pass. The north path fails a step-free check, the south path passes every check and the east path is unverified. At least one verified path is required. What is the site’s status?
+
+- A. Excluded
+- B. Pending
+- C. Eligible
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The south path meets every requirement. One verified route is sufficient under this policy, so the failure and uncertainty on the other paths do not prevent eligibility.
+
+- **If you chose A** The north path fails. The policy asks whether any complete route passes, so inspect the south path.
+- **If you chose B** Uncertainty on the east path matters if there is no verified alternative. Check whether the south path already meets the requirement.
+
+</details>
+
 ## 03 · Normalising unlike measurements
 
 Travel time, cost and service quality use different units. Convert each into a comparable preference score using documented reference levels and direction. For a lower-is-better time with a best value of 5 and a worst value of 25 minutes, use (25 − time) ÷ 20, clipped to the interval from zero to one. This assumes a linear trade-off inside the range.
@@ -221,6 +269,14 @@ function score(minutes, best, worst) {
 }
 console.log([4, 8, 12, 20, 25].map(t => score(t, 4, 20)))
 ```
+
+### Score a journey with a deadline
+
+A student has a ten-minute break. The committee values any journey of ten minutes or less equally. Between ten and twenty minutes the score falls evenly from one to zero. Longer journeys stay at zero. This is a piecewise rule because the calculation changes at specified times.
+
+At eight minutes the score is one. At 14 minutes, four of the ten minutes in the declining part have elapsed, leaving a score of 0.6. At 22 minutes the score is zero. Draw the three pieces and check that they meet at ten and twenty.
+
+Compare this with a linear score that falls from one at five minutes to zero at 25. An improvement from ten to eight minutes earns extra points under that rule. It earns none under the break-based rule. Choosing a curve requires evidence about which delays affect users.
 
 **Worked example** At 10 minutes the score is 0.75. At 20 minutes it is 0.25. A three-minute trip clips to one. If an extra minute matters much more near a deadline, a linear curve may represent preferences poorly.
 
@@ -295,6 +351,22 @@ C now scores (28 − 20) ÷ 24 ≈ 0.333 for time and about 0.667 overall. It st
 
 </details>
 
+**Challenge** A service gives full credit for trips up to 12 minutes, then reduces the score evenly to zero at 20 minutes. What score does a 14-minute trip receive?
+
+- A. 0.25
+- B. 0.75
+- C. 0.70
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The declining interval spans eight minutes. A 14-minute trip is two minutes into it, so the score is 1 − 2 ÷ 8 = 0.75.
+
+- **If you chose A** Two minutes have elapsed out of an eight-minute decline. That fraction is the amount lost from the original score.
+- **If you chose C** This divides the trip by the upper limit. Start measuring the decline at 12 minutes and use the width of that interval.
+
+</details>
+
 ## 04 · Weighted site selection
 
 A weighted sum multiplies each standardised preference by its weight and adds the results. With nonnegative weights summing to one, an input range from zero to one produces a score in the same range. The weights express judgements. Correlated criteria such as distance and travel time can accidentally give one issue extra influence.
@@ -318,6 +390,14 @@ Draw a small tree of objectives. Give access a total weight, then divide it amon
 A site that is at least as good as another on every criterion and strictly better on one dominates it. With positive weights, it must score higher. If a calculation reverses that order, inspect the units, directions and formula.
 
 A small lead deserves a sensitivity test. Check the ranking with unrounded scores. If reported inputs have limited precision, consider the range of scores they could imply. Report ties explicitly.
+
+### Ask what a weight buys
+
+A committee is comparing two changes. One would improve access from its worst to its best defined level. The other would make the same full improvement in affordability. Asking which of these changes matters more is called swing weighting. It ties the weights to the actual range of each criterion.
+
+Suppose the members judge the access improvement worth 100 points and the affordability improvement worth 50. Divide by the total to obtain weights of two thirds and one third. A gain of 0.10 in access would offset a loss of 0.20 in affordability in this additive model.
+
+Now narrow the access scale to cover only trips from eight to ten minutes. The original comparison might have concerned trips from five to 25 minutes. The full improvement has changed. Ask the question again before reusing the weights.
 
 **Worked example** Site A has access 0.9 and affordability 0.3. Site B has 0.6 and 0.8. Put 0.6 on access and the remaining 0.4 on affordability. A scores 0.6 × 0.9 + 0.4 × 0.3 = 0.66. B scores 0.6 × 0.6 + 0.4 × 0.8 = 0.68. The lab’s current site scores 0.6 × 0.4 + 0.4 × 0.85 = 0.58. The difference is small enough to investigate sensitivity.
 
@@ -392,6 +472,22 @@ Give each access column 30% and affordability 40%. The two access contributions 
 
 </details>
 
+**Challenge** The committee gives the full access improvement 80 points and the full affordability improvement 20. A site gains 0.05 in access. What affordability loss exactly offsets that gain?
+
+- A. 0.20
+- B. 0.05
+- C. 0.0125
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** The gain contributes 0.8 × 0.05 = 0.04 to the total score. An affordability loss of 0.20 contributes −0.2 × 0.20 = −0.04. They cancel under the stated weights.
+
+- **If you chose B** Equal changes would cancel with equal weights. Here access carries four times the weight of affordability.
+- **If you chose C** Multiplying by the smaller weight ratio makes the loss too small. Divide the weighted gain by the affordability weight.
+
+</details>
+
 ## 05 · Sensitivity and break-even points
 
 A sensitivity test varies one assumption at a time or compares scenarios. For two criteria with weights w and 1 − w, each option’s score is a straight line in w. The crossing point gives a precise statement about when the ranking changes. An option that wins over only a narrow range needs a carefully justified preference.
@@ -413,6 +509,14 @@ Vary the measurements too. A route estimate may change after a new crossing open
 ### Report a range and a trigger
 
 Give the recommended site, the weight interval where it leads and the first condition that would change the decision. If two sites tie, name both and describe the agreed tie policy. A change in eligibility can remove a line entirely.
+
+### Prove a ranking holds across an interval
+
+Suppose a committee accepts access weights from 30% to 50%. Check the course’s three score lines at both ends. At 30% the scores for A, B and the current site are 0.48, 0.74 and 0.715. At 50% they are 0.60, 0.70 and 0.625. B wins at both ends.
+
+Could A or the current site take the lead somewhere in the middle? Subtract each rival’s score from B’s. Each difference is a straight line. If a difference is positive at both ends, any intermediate value is a weighted average of those two positive differences. It must stay positive.
+
+This proves the ranking across the whole interval with two calculations per alternative. It relies on fixed eligibility and linear scores. If a candidate becomes unavailable at a particular weight, or if the scoring curve has a bend, check the resulting pieces separately.
 
 **Worked example** With scores A = 0.3 + 0.6w and B = 0.8 − 0.2w, equality means 0.8w = 0.5. The break-even weight is 0.625. Above that value A wins. Below that point B beats A. Now include the current site. Its line 0.85 − 0.45w meets B at w = 0.20. With all three eligible, the current site actually wins below 20% access weight.
 
@@ -487,6 +591,22 @@ The new East line is 0.2 + 0.7w. It meets Centre at 0.5 ÷ 0.7 ≈ 0.714. It sta
 
 </details>
 
+**Challenge** The same two eligible sites have linear score lines. A leads B by 0.02 at the lower weight and by 0.08 at the upper weight. What is the lead at the midpoint of the interval?
+
+- A. 0.10
+- B. It could be negative
+- C. 0.05
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The difference between two linear functions is linear. Halfway between the weights, the lead is the average of the endpoint margins, (0.02 + 0.08) ÷ 2 = 0.05.
+
+- **If you chose A** That is the sum of the two endpoint margins. The midpoint lies halfway between the two values.
+- **If you chose B** A linear difference with two positive endpoints stays positive throughout the interval. A bend in the score curve could change that property.
+
+</details>
+
 ## 06 · Designing for disruption
 
 Infrastructure performance changes when a link fails or demand shifts. Compare a normal scenario with plausible disruptions using the same metrics. A resilient design might sacrifice a small amount of everyday efficiency to avoid a large service loss. Where reliable probabilities are unavailable, report separate scenarios instead of inventing expected values.
@@ -508,6 +628,14 @@ For minimum maximum regret, compute the regret in each cell of the table. Take t
 ### Examine the alternatives
 
 A candidate can have the best everyday service and the worst service during a closure. A second option can perform reasonably under both conditions. A third may be worth considering even if it never wins a single scenario. It can limit the cost of choosing before conditions are known.
+
+### Count journeys that miss a deadline
+
+A service has to deliver a parcel in 20 minutes. Route A takes 12 minutes on nine trips out of ten and 35 minutes on the remaining trip. Route B always takes 18 minutes. A has the shorter mean time, 14.3 minutes. B meets the deadline on every trip in this scenario.
+
+Now count the missed deadlines. A succeeds 90% of the time. If the committee requires at least 95% of trips to arrive on time, only B passes. Changing the deadline to 40 minutes would let both routes pass, so the choice of threshold matters.
+
+For an actual timetable, use observations from the hours and days when the service operates. Include cancelled journeys among failures if the aim is reliable completion. A travel-time average over completed trips can hide the very failures a service standard is meant to detect.
 
 **Worked example** Route A takes 12 minutes normally and 40 during a closure. Route B takes 16 and 21 minutes. If the closure probability is 0.1, weight the normal time by 0.9 and the disrupted time by 0.1. For A that gives 0.9 × 12 + 0.1 × 40 = 14.8 minutes. B averages 16.5 minutes. B has the better worst case.
 
@@ -582,6 +710,22 @@ A gives 10 + 22p and B gives 15 + 5p. They tie at p = 5 ÷ 17 ≈ 0.294. A wins 
 
 </details>
 
+**Challenge** In a trial of 20 scheduled journeys, 17 arrive on time, two arrive late and one is cancelled. What proportion of scheduled journeys met the deadline?
+
+- A. 90%
+- B. 85%
+- C. About 89%
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** Seventeen of the 20 scheduled journeys arrived on time, giving 17 ÷ 20 = 85%. The cancellation is a failure under this definition of service.
+
+- **If you chose A** Eighteen would be the minimum number of successes for 90%. Count only journeys that met the deadline.
+- **If you chose C** This divides by the 19 completed trips. The requested denominator includes the cancelled trip.
+
+</details>
+
 ## 07 · Whose benefit counts?
 
 Aggregate performance can conceal uneven outcomes. Report changes by affected group and geography using suitable privacy safeguards. A weighted average accounts for group size. A worst-group measure highlights a different concern. Invite people to examine whether the chosen categories and travel assumptions reflect their experience.
@@ -603,6 +747,14 @@ A no-loss rule requires every group to have a nonnegative change. It sets a thre
 A building average can hide a long trip for someone using a different entrance or travelling after a gate closes. Check variation within each group. Ask whether the comparison reflects the routes and times people actually use.
 
 When reporting small groups, keep the public results broad enough to protect people. Record the method for reviewing individual access separately. Avoid treating a group mean as a guarantee for each person.
+
+### Inspect a change within a group
+
+A workshop has four users. Their current travel times are 5, 5, 15 and 15 minutes. Under a proposal they would be 3, 3, 10 and 20 minutes, in the same order. The group mean falls from ten to nine minutes. The longest trip increases by five minutes.
+
+Match each proposed journey to its baseline. The savings are 2, 2, 5 and −5 minutes. Three users gain and one loses. A map that colours the workshop by its mean saving of one minute would hide the loss.
+
+Compare the distribution at a threshold of 15 minutes. All four currently meet it. Only three meet it under the proposal. The committee might retain the original site, seek a new path or choose another threshold. These are fictional journeys. Responsible reporting of real journeys needs a privacy review.
 
 **Worked example** Eighty students save three minutes while twenty students lose five. Total saving is 240 − 100 = 140 person-minutes, or 1.4 minutes per student. An average improvement coexists with a substantial loss for one group.
 
@@ -677,6 +829,22 @@ Workshop now breaks even. A saves 270 person-minutes, or 2.7 per person, and mee
 
 </details>
 
+**Challenge** Four users have travel times of 6, 6, 12 and 12 minutes. Their proposed times are 4, 4, 11 and 13. The deadline is 12 minutes inclusive. Which statement is supported?
+
+- A. The mean falls but the share meeting the deadline falls too
+- B. Everyone saves time
+- C. The share meeting the deadline stays at 100%
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** The mean falls from 36 ÷ 4 = 9 to 32 ÷ 4 = 8 minutes. The last user moves beyond the deadline. The share meeting it falls from all four to three out of four.
+
+- **If you chose B** Compare the fourth user’s two journeys. An improvement in the average can coexist with an individual loss.
+- **If you chose C** Check the proposed maximum against the inclusive deadline. The time of 13 minutes exceeds it.
+
+</details>
+
 ## 08 · A reproducible map brief
 
 A decision map should make the evidence traceable. Label place, units, dates, scale and data gaps. Provide a text summary, source credits, transformation steps and enough numbers to reproduce a key claim. Distinguish observations from scenario assumptions. A recommendation should include the conditions under which you would revise it.
@@ -698,6 +866,27 @@ A link to the selector can reproduce the chosen settings. It cannot document why
 ### Write a condition for revision
 
 Identify one test that could overturn the recommendation. A blocked entrance might invalidate a site. A lower cost estimate could change a ranking. Set out the change required and say who would check it. This gives a reader a clear reason to reopen the decision.
+
+### Make the recommendation reproducible in code
+
+Write a test for the sentence “Hall B leads at 60% access weight.” The inputs are the three rows in the selector. Store the eligibility decision beside each site. Compute the score only for eligible rows and return all sites tied for the highest value.
+
+Here the selector inputs have two decimal places and the weight is an integer percentage. Store both in whole units of one hundredth. Multiplying them gives a score in ten-thousandths. This makes exact ties easy to test. With a weight of 60, the highest score is 6,800 units, or 0.68.
+
+Run the example. Change the weight to 20 and predict the two names. Then exclude Hall B and try 60 again. A useful test also includes the case where no site is eligible. An empty result should prompt a review of feasibility.
+
+```js
+const rows = [
+  ['Hall A', 90, 30, true],
+  ['Hall B', 60, 80, true],
+  ['Current site', 40, 85, true]
+]
+const w = 60
+const scores = rows.filter(r => r[3]).map(([name, a, b]) =>
+  [name, w * a + (100 - w) * b])
+const best = Math.max(...scores.map(row => row[1]))
+console.log(scores.filter(row => row[1] === best)) // [['Hall B', 6800]]
+```
 
 **Worked example** A sample caption reads “At 60% access weight, Hall B scores 0.68, ahead of A at 0.66 and the current site at 0.58. A takes the lead above 62.5% if all sites remain eligible. Scores use simulated access and affordability. Recheck the ranking if a field walk reveals a blocked entrance.” Include the three input rows alongside the map.
 
@@ -771,5 +960,21 @@ Include the table, the weighted sum and a saved experiment link with its setting
 
 - **If you chose A** One weighted result per site cannot recover both component values. What would you need to recompute scores at a new weight?
 - **If you chose B** A catchment is helpful context. It does not describe how competing sites trade access against affordability when the weight changes.
+
+</details>
+
+**Challenge** At 20% access weight the calculated scores are 0.42 for A, 0.76 for B and 0.76 for the current site. All sites qualify. What should the test expect?
+
+- A. Only Hall B
+- B. Only the current site
+- C. Hall B and the current site
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** Both have the maximum score of 0.76. Returning both distinguishes a genuine tie from a ranking that depends on input order. A separate policy would be needed to choose between them.
+
+- **If you chose A** This would require a tie-breaking rule favouring Hall B. The stated rule returns every highest-scoring site.
+- **If you chose B** Keeping the current site could be a policy choice. The score comparison itself includes another site at the same value.
 
 </details>
