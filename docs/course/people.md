@@ -24,6 +24,14 @@ A density tells you how a population relates to area. It does not tell you the p
 
 If you have two adjacent regions, combine them by adding the people and adding the areas first. The density of the combined area weights each local density by its area. A small, dense centre can have a large influence on the number of people and a small influence on the land area.
 
+### What density does a typical resident experience?
+
+A town contains two districts, each one square kilometre. The first has 900 residents and the second has 100. The population divided by the whole area gives 500 people per square kilometre. Now pick one resident at random. Which density are they likely to experience in their own district?
+
+Nine out of ten residents live in the denser district. To calculate the mean of their local densities, give 900 people a value of 900 and 100 people a value of 100. Divide the sum by the thousand residents. The result is (900 × 900 + 100 × 100) ÷ 1,000 = 820 people per square kilometre.
+
+This is population-weighted density. It depends on the districts you use. Combine both into one and every resident now gets the same value of 500. The location of every home can stay fixed while the measured neighbourhood density changes.
+
 **Worked example** A town has 18,000 residents in 6 square kilometres, or 3,000 per square kilometre. The surrounding district has 20,000 residents in 100 square kilometres. Dividing 20,000 by 100 gives 200 people per square kilometre. The district has more people overall, yet the town packs fifteen times as many into each square kilometre on average.
 
 **Try it** Draw two grids of ten equal cells. Place 100 residents evenly in the first and put everyone in one cell of the second. Compare mean and maximum density if each cell covers a square kilometre.
@@ -63,7 +71,7 @@ Over all land, Centre has 3,000 residents per km² and Fringe has 375. Over resi
 
 </details>
 
-**2. Combine the districts** Find the whole town's density with both definitions. Check your answer against the simple average of the three all-land densities.
+**2. Combine the districts** Find the whole town’s density with both definitions. Check your answer against the simple average of the three all-land densities.
 
 <details>
 <summary>Check step 2</summary>
@@ -72,7 +80,7 @@ There are 9,000 residents on 20 km², giving 450 per km². Over 2 km² of reside
 
 </details>
 
-**3. Explain a boundary change** The green belt is transferred to another authority. Recalculate the town's all-land density. Write a caption that explains the change without implying that homes became crowded.
+**3. Explain a boundary change** The green belt is transferred to another authority. Recalculate the town’s all-land density. Write a caption that explains the change without implying that homes became crowded.
 
 <details>
 <summary>Check step 3</summary>
@@ -94,6 +102,22 @@ With the same 9,000 people on 10 km², the town now averages 900 residents per k
 
 - **If you chose A** The count stayed fixed, but the area in the denominator changed. This is the old density.
 - **If you chose C** Doubling the area spreads a fixed count over more square kilometres. In which direction should the quotient move?
+
+</details>
+
+**Challenge** Two equal-sized districts have densities of 800 and 200 people per square kilometre. What is the population-weighted mean of the two local densities?
+
+- A. 500 people per square kilometre
+- B. 680 people per square kilometre
+- C. 1,000 people per square kilometre
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** Equal areas make the population ratio 800 to 200. Four fifths of residents experience 800 and one fifth experience 200. The weighted mean is 0.8 × 800 + 0.2 × 200 = 680.
+
+- **If you chose A** This gives each district the same weight. What fraction of residents actually live in the denser one?
+- **If you chose C** Adding the two densities ignores how many residents receive each value. The weighted mean must lie between the two local densities.
 
 </details>
 
@@ -120,6 +144,14 @@ An annual rate can compound. If 1,000 people increase by 10% in a year, you get 
 A household moving from one village to another within a district is a departure for one and an arrival for the other. For the district as a whole it is an internal move. The net district change from that move is zero. The number of moves across the district boundary is also zero.
 
 When you combine small areas, ask if the goal is to count changes of address or crossings of the larger boundary. Adding local counts of arrivals and departures will count an internal move at both ends. An origin–destination table lets you identify which journeys actually cross the outer edge.
+
+### Follow an age group through time
+
+A school district wants to estimate enrolment five years from now. Its total population has barely changed. The number of children entering school can still rise if a large group is about to reach school age. To see that change, follow a cohort, a group born during the same period.
+
+Suppose 240 children are aged 0–4 at the start of a survey. Five years later those who remain are aged 5–9. During those years 18 move out and 30 children of that cohort move in. If there are no deaths, the new count is 252. Children born after the initial survey belong to a younger cohort.
+
+Draw a bar for each five-year age group and move the bars up one step. A population pyramid shows the age structure at a particular time. Comparing two such diagrams can reveal changes that a total hides. Actual enrolment also depends on school boundaries, participation and the ages served.
 
 **Worked example** A region starts with 5,000 residents. It records 60 births, 40 deaths, 300 arrivals and 320 departures. Natural change is +20, net migration −20 and total change zero. Gross migration is 620 moves.
 
@@ -195,6 +227,22 @@ Natural changes cancel and the district gains ten through migration. The ledger 
 
 </details>
 
+**Challenge** Three years ago a town had 80 children aged 7–9. Since then, six children from that cohort left and nine joined it. Assume no deaths. How many members of the cohort are now aged 10–12 in the town?
+
+- A. 77
+- B. 89
+- C. 83
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** Everyone in the original age band is three years older. The cohort gains nine residents and loses six, leaving 80 + 9 − 6 = 83. Births during the interval belong to a different age band.
+
+- **If you chose A** Check the signs of the migration terms. Children who arrive become part of the local cohort.
+- **If you chose B** This includes arrivals. A count of current residents also needs to account for members who moved away.
+
+</details>
+
 ## 03 · Regions and belonging
 
 A formal region groups places by a shared rule such as an administrative boundary. A functional region grows around connections such as commuting, trade or a water supply. A perceived region reflects how people understand a place. These boundaries can overlap. Choosing one determines which relationships a study makes visible.
@@ -218,6 +266,14 @@ Draw an arrow from each origin to its destination. Give the arrow a width for th
 ### Ask residents where a place begins
 
 A perceived region can have a clear centre and an uncertain edge. Ask ten people to draw the area they call downtown. Their outlines may overlap near a square and diverge along the streets leading away from it. Map the number of people including each block. The overlap itself becomes information about how the city is understood.
+
+### Map a border people disagree about
+
+Twelve people draw the edge of a neighbourhood. All include the market. Seven include the railway station and three include the park across the river. Instead of forcing the drawings into one outline, mark each block with the fraction of respondents who included it.
+
+A rule that accepts at least half the responses includes the market and the station. Requiring three quarters leaves only the market among these three places. Show both outlines on the same base map. The band between them represents places where the result is sensitive to the rule.
+
+Look at who took part. A survey at the market might overrepresent people who use it. Try the same question at several sites and let people draw freely before showing them an official boundary. A change in the resulting outline can reflect the sample as well as the geography of belonging.
 
 **Worked example** A rail line carries residents from three municipalities to one employment centre. A study restricted to the centre’s city limits omits many riders. Include municipalities where at least one fifth of employed residents commute to the centre. A town sending 240 of 1,000 workers is now inside. Raise the cutoff to a quarter and it falls outside, even if no one changes their journey.
 
@@ -292,6 +348,22 @@ The second share is 150 ÷ 500 = 30%. Both reach 20%. A map can show overlapping
 
 </details>
 
+**Challenge** Ten residents draw their neighbourhood. Six include a square, five include a bridge and four include a park. Which places meet an inclusive threshold of 50%?
+
+- A. Only the square
+- B. All three places
+- C. The square and the bridge
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The square has 60% support and the bridge has exactly 50%, which qualifies. The park has 40%. These are shares of this sample, so the outline depends on who answered.
+
+- **If you chose A** Five of ten is exactly half. Read the word “inclusive” and check what happens at the cutoff.
+- **If you chose B** Compare each count with five. A place can have some support without reaching the chosen threshold.
+
+</details>
+
 ## 04 · Cities, land use and change
 
 Cities concentrate jobs, services and infrastructure. Accessibility can raise the value of sites near a station, but zoning, history, ownership and affordability shape who benefits. Land cover records what physically covers a site. Land use records what people do there. Similar roofs can conceal very different activities.
@@ -315,6 +387,14 @@ To test that assumption, look for earlier years. A neighbourhood that was alread
 ### Check who stayed
 
 Property records can show that the number of homes increased. They cannot tell you whether earlier residents were able to stay. A survey of housing costs, tenure and movement can help separate the experiences of long-term residents from those of new arrivals. Avoid inferring an individual household's history from the average for the block.
+
+### Measure a city that grows upwards
+
+Two blocks have identical roof maps. Each site covers 1,000 m² and each building occupies 400 m² of ground. One building has two full floors and the other has five. Both cover 40% of their sites. Which one provides more room for people or activities?
+
+For this classroom comparison, add the floor area on every level. The first building has 800 m² and the second has 2,000 m². Divide by the site area to get floor area ratios of 0.8 and 2.0. A ratio greater than one is possible because floors stack above each other.
+
+An aerial view can miss extra floors, basements and changes of use. Check a building register or a street survey before estimating usable floor area. A large floor area can hold a warehouse with few employees or many small flats. Occupancy needs its own evidence.
 
 **Worked example** A warehouse becomes a school without changing its roof. A satellite image may show the same built surface before and after. A register of building uses or a field survey could reveal the conversion.
 
@@ -388,6 +468,22 @@ Look for dated leases, planning permissions or business registrations to see whe
 
 </details>
 
+**Challenge** A 600 m² site contains a building with three full floors of 300 m² each. Under the classroom rule what are the site coverage and floor area ratio?
+
+- A. 50% and 1.5
+- B. 50% and 0.5
+- C. 150% and 1.5
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** The footprint covers 300 ÷ 600 = 50% of the site. Three floors give 900 m², so the floor area ratio is 900 ÷ 600 = 1.5. The roof footprint alone would miss the two extra floors.
+
+- **If you chose B** You found the footprint share. Count all three levels when you calculate the total floor area.
+- **If you chose C** The second number uses all floors. Site coverage concerns the part of the ground under the building.
+
+</details>
+
 ## 05 · Access across a river
 
 Accessibility asks which opportunities people can reach under real constraints. A distance circle may include a clinic across a river with no nearby bridge. A travel-time catchment follows connected paths using a stated mode, timetable and cost. Barriers can affect people differently even when their origins are the same.
@@ -409,6 +505,14 @@ A return journey can take a different amount of time. A bridge may have one-way 
 ### Account for different travellers
 
 A route may be present in a network and unavailable to a particular traveller. Stairs, missing pavements, a fare or a closed gate can change the set of usable paths. Collect information about those restrictions before calculating times. A missing record about a lift deserves an explicit unknown status.
+
+### Count the journeys that work on time
+
+A ferry takes eight minutes to cross a river. A passenger walks five minutes to the quay and four minutes from the far bank to a library. The crossing looks possible in a 25-minute budget. The total without a wait is 17 minutes, leaving eight minutes for boarding.
+
+Suppose the boat leaves every 20 minutes and the passenger arrives at a uniformly random time. A wait of eight minutes or less occurs during the last eight minutes of each departure interval. The chance of arriving within budget is 8 ÷ 20 = 40% in this model. The mean wait is ten minutes.
+
+Now add a timetable. A passenger who can plan to arrive three minutes before departure has a different outcome. A worker who cannot choose their finishing time might still face the full range of waits. Record whose schedule your access map represents.
 
 **Worked example** A station across the river is 400 m away in a straight line. Walking to the bridge, crossing and returning along the opposite bank takes 1.8 km. At 4.5 km per hour the walk takes (1.8 ÷ 4.5) × 60 = 24 minutes, ignoring delays. A 15-minute walking catchment would exclude it.
 
@@ -483,6 +587,22 @@ The lift adds East, giving three reachable clinics. The fastest trip stays West 
 
 </details>
 
+**Challenge** A trip takes 18 minutes without a wait. A bus leaves every 12 minutes and arrivals at the stop are uniformly spread through the interval. What fraction of trips finish within 21 minutes?
+
+- A. 75%
+- B. 25%
+- C. 50%
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The budget leaves three minutes for a wait. Arrivals during the last three minutes of each twelve-minute interval qualify. The fraction is 3 ÷ 12 = 25%, assuming regular departures and no further delays.
+
+- **If you chose A** Nine minutes of the interval give waits longer than the time available. The question asks about journeys that fit the budget.
+- **If you chose C** The mean wait is six minutes, but the time available for waiting is shorter. Compare the allowable wait with the full interval.
+
+</details>
+
 ## 06 · Trade and supply chains
 
 A product links extraction, processing, assembly, distribution and use across places. Maps of trade can show tonnes, monetary value or frequency. These encode different relationships. A large shipment by mass may have modest value, while a small component can be critical to production. A shared port can make separate supply chains dependent on one location.
@@ -504,6 +624,14 @@ A second route helps only if it can handle the goods, has capacity at the requir
 ### Connect the map to production
 
 If each light needs one case, one board and two clips, the maximum number of complete lights is limited by the scarcest part relative to its requirement. Divide each stock by the number needed per light. Round down to complete units and take the smallest result. This connects geographic flows to what happens at the plant.
+
+### Put a clock on a supply route
+
+A bakery uses 40 sacks of flour each day. Its warehouse holds 120 sacks on Monday morning and a truck is due on Tuesday. A landslide closes the road. The map shows a broken connection. The inventory tells the bakery how long it can keep working.
+
+With no deliveries, the bakery can work for three full days. A detour takes two days and delivers 60 sacks at the start of Wednesday. By then 80 have been used, so the delivery raises the stock from 40 to 100. That covers Wednesday and Thursday in full with half a day’s supply left.
+
+Track each delivery at the moment it arrives. Adding every shipment for the week before subtracting demand can conceal a shortage on Tuesday followed by surplus on Friday. A useful map of a supply chain carries dates, quantities and the stock available at each destination.
 
 **Worked example** Two suppliers serve a factory. One ships 80 tonnes a week and the other 20. Both load at the same port. Losing the smaller supplier removes one fifth of mass, but a port closure interrupts both routes. If the smaller load contains a unique part needed for every product, even that smaller loss could stop assembly.
 
@@ -578,6 +706,22 @@ First use 100 units to bring the case count up to 700. Split the remaining 20 ev
 
 </details>
 
+**Challenge** A workshop has 90 parts on Monday morning and uses 30 each day. Its next delivery arrives on Friday morning. With no substitutes, when does it first run out during the working week?
+
+- A. Thursday morning
+- B. Wednesday morning
+- C. Friday morning
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** Monday, Tuesday and Wednesday consume the 90 parts. There is no opening stock on Thursday and the next delivery comes a day later. A weekly total could hide that gap.
+
+- **If you chose B** Count how many complete days the starting stock supports before checking the delivery date.
+- **If you chose C** A delivery on Friday can restore stock. Work through the preceding days to see whether a shortage has already occurred.
+
+</details>
+
 ## 07 · Mapping inequality
 
 A count map can emphasise populous places. A rate divides events by a relevant population or opportunity count. On a choropleth map, where regions are shaded by value, use comparable rates when asking about prevalence. Small denominators can produce unstable rates, and a district average says little about a particular individual.
@@ -599,6 +743,14 @@ For a pair of maps across time, use the same breaks if you want the same colour 
 ### Test a policy with the same data
 
 Before allocating a fixed number of kits, write down the rule and its intended outcome. Giving every kit to the largest count can reduce that backlog quickly. Giving kits to the greatest share can narrow a relative gap. If every kit connects a different waiting household, the city-wide count falls by the number of kits under either rule. The local outcomes can differ.
+
+### When the city improves and every district gets worse
+
+Imagine two districts in a fictional city. In the first year, 10 of 100 households in Hill lack service. In Port the count is 360 of 900. The city rate is 370 of 1,000, or 37%.
+
+In the second year Hill has 99 unserved households out of 900 and Port has 41 out of 100. The local shares rise from 10% to 11% and from 40% to 41%. The city rate falls to 140 out of 1,000, or 14%. More households are now in the district with the lower rate.
+
+This kind of reversal is called Simpson’s paradox. Compare like with like by applying the first year’s district weights to both sets of rates. Using 10% for Hill and 90% for Port, the second year gives 0.1 × 11% + 0.9 × 41% = 38%. That adjusted value answers a question about a fixed population mix.
 
 **Worked example** In the city lab, Harbour has 150 unserved households out of 1,250. Lake has 80 out of 320. Harbour needs 70 more kits than Lake, yet its unserved share is only 150 ÷ 1,250 = 12% compared with Lake’s 25%. Switch Count to Rate and see which tile becomes darkest.
 
@@ -673,6 +825,22 @@ Lake falls to 48 out of 320, or 15%. Pines falls to 44 out of 400, or 11%. Harbo
 
 </details>
 
+**Challenge** A city’s unserved share falls while the share rises in both districts. The two districts cover the entire city. Which change could explain the pattern?
+
+- A. Both districts kept exactly the same share of the city’s households
+- B. The larger population shifted towards the district with the higher rate
+- C. Many more households now belong to the lower-rate district
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The overall rate weights districts by their household counts. Moving enough weight to the lower-rate district can outweigh a small rise in each local rate. Compare the district counts before attributing the fall to a policy.
+
+- **If you chose A** With fixed weights, increases in every local rate would also raise their weighted mean. Check the size of each group in both years.
+- **If you chose B** Giving more weight to the higher rate pushes the overall average upwards. Which shift could pull it down?
+
+</details>
+
 ## 08 · Responsible mapping
 
 Publishing the precise coordinates of homes, movement traces or small groups can reveal identities even after names disappear. Start by asking what decision the map serves and who can be affected. Collect only the information needed, respect consent and consider aggregation or an entirely synthetic example. A blank area may signal missing data rather than absence.
@@ -696,6 +864,14 @@ A reader seeing pale areas may infer that there are few people or few problems. 
 Suppose two published reports give totals for the same group, one with a small subgroup included and one without it. The difference can reveal the withheld count. This is called disclosure by differencing. Check the whole release, including totals, earlier tables and maps, before relying on a hidden cell.
 
 Aggregation can help, but no single group size guarantees privacy. A map can still disclose information when a category is rare or highly predictable. Where the learning goal is practising the method, fictional data let you demonstrate the issue without exposing anyone.
+
+### Make missing responses visible
+
+A survey goes to 100 households in each of two districts. In the first district 80 reply and 40 report a long commute. In the second district 20 reply and ten report one. Both maps show 50% if the denominator is respondents. The evidence about all invited households is very different.
+
+Consider the first district. If none of the missing households has a long commute, the share among all invited households is 40%. If all 20 have long commutes, it is 60%. These are bounds under extreme assumptions. The same exercise in the second district gives a much wider interval, from 10% to 90%.
+
+Write a caption stating who was invited, how many replied and what the percentage describes. Ask whether people with longer journeys had less time to respond. If the counts are sensitive, use a fictional table to explain the method and publish only an appropriately reviewed summary.
 
 **Worked example** A class wants to show how far students commute. Instead of pinning each home, the class can report broad travel-time bands for the entire group and combine sparse categories. Extreme cases can still stand out.
 
@@ -768,5 +944,21 @@ Report that 13 out of 52 respondents, or 25%, reported journeys over 30 minutes.
 
 - **If you chose B** This could be read as evidence from respondents. What opportunity did households have to answer?
 - **If you chose C** Suppression means observations exist but are being withheld. Check whether this survey collected anything there.
+
+</details>
+
+**Challenge** Of 100 invited households, 60 respond and 15 report a long commute. No information is available about the remaining 40. What range of shares is possible among all invited households?
+
+- A. 25% to 65%
+- B. 15% to 40%
+- C. 15% to 55%
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** At least 15 households reported long commutes. At most 15 + 40 = 55 could have them. Dividing by 100 gives the range. No probability model is needed for these bounds.
+
+- **If you chose A** The 25% figure uses respondents as the denominator. Both endpoints need the same denominator of 100 invited households.
+- **If you chose B** The 40 missing responses are the most that could be added to the 15 reports. Include the known cases at both ends.
 
 </details>

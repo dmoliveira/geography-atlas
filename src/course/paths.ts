@@ -209,11 +209,17 @@ export const paths = [
         'National Geographic · Population density',
         'https://education.nationalgeographic.org/resource/population-density/',
       ],
+      ['WorldPop · Population-weighted density', 'https://www.worldpop.org/methods/pwd/'],
+      ['UN · Population by age and sex', 'https://population.un.org/dataportal/about/userguide'],
       [
         'Eurostat · Cities and commuting zones',
         'https://ec.europa.eu/eurostat/web/cities/methodology',
       ],
       ['USGS · Land use and land cover', 'https://pubs.usgs.gov/publication/cir1549/full'],
+      [
+        'UK design guidance · Density and floor area',
+        'https://www.gov.uk/government/publications/national-model-design-code/national-model-design-code-part-2-guidance-notes-html-accessible-version',
+      ],
       [
         'World Bank · Access by public transport',
         'https://thedocs.worldbank.org/en/doc/dec35433d7ba89e18cf01a124bd8d059-0190062021/original/TDI-paper-Decarbonizing-Cities-by-Improving-Public-Transport-and-Managing-Land-Use-and-Traffic-October-2021.pdf#page=7',
