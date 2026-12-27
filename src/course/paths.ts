@@ -470,6 +470,18 @@ export const paths = [
         'https://networkx.org/documentation/stable/reference/algorithms/shortest_paths/dijkstra.html',
       ],
       [
+        'NetworkX · Choosing a shortest-path algorithm',
+        'https://networkx.org/documentation/stable/reference/algorithms/shortest_paths.html',
+      ],
+      [
+        'Goldberg and Harrelson · Landmark bounds',
+        'https://www.microsoft.com/en-us/research/wp-content/uploads/2005/01/soda05.pdf',
+      ],
+      [
+        'NetworkX · Multiple sources',
+        'https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.weighted.multi_source_dijkstra.html',
+      ],
+      [
         'Poole & Mackworth · Consistent heuristics',
         'https://artint.info/3e/html/ArtInt3e.Ch3.S7.html',
       ],

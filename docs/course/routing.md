@@ -24,6 +24,14 @@ Starting at one vertex, mark each outgoing neighbour. Then inspect the unvisited
 
 A path from A to B does not ensure one from B to A. Run the search from both ends before claiming reciprocal access. For a directed network, strong connectivity means every vertex can reach every other vertex.
 
+### Check who can make the return trip
+
+A town has a one-way loop A → B → C → A and a lane from C to D. A driver can reach D from any place on the loop. The driver cannot return from D. Treating the road lines as undirected would put all four places in one group and hide that restriction.
+
+A strongly connected component is a maximal group of vertices with a directed route between every pair in both directions. The loop forms one component. The single destination D forms another. A vertex by itself is reachable from itself by a path with no edges.
+
+To find the component containing A, search along the arrows from A. Then reverse every arrow and repeat the search. The second search finds the vertices that could reach A in the original network. Keep only places that appear in both results. A new lane from D to B would put D in the loop’s component.
+
 **Worked example** Three stops A, B and C have a two-way street between A and B and a one-way street from B to C. The adjacency lists are A → [B], B → [A,C], C → []. A journey from C to A is impossible with these links.
 
 **Try it** Add a one-way lane from C to A. Write each vertex’s possible first moves. Which journeys require two legs now? Draw the result without making the street through C two-way.
@@ -98,6 +106,22 @@ D to C creates a loop between C and D with no route back to A or B. D to A creat
 
 </details>
 
+**Challenge** A directed network has A → B, B → A, B → C and C → D. Which vertices belong to the strongly connected component containing A?
+
+- A. All four
+- B. Only A and B
+- C. A alone
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** A and B have routes in both directions. Both C and D are reachable from A, but neither can return to A. They therefore lie outside its strongly connected component.
+
+- **If you chose A** The outward search finds all four. Reverse the arrows and see which vertices can also reach A.
+- **If you chose C** Check whether the street from B back to A allows a return from the first stop.
+
+</details>
+
 ## 02 · Choosing edge costs
 
 A weight converts a segment into the quantity being minimised. For a constant speed in kilometres per hour, trip minutes equal 60 times distance in kilometres divided by speed. Keep costs additive and comparable. Distance, time and price can favour different paths. A turn penalty may depend on which edge the traveller used to arrive. In that case represent the search state as a pair of junction and incoming edge. Two arrivals at the same junction can have different onward costs.
@@ -119,6 +143,14 @@ If a routing program stores only one best time at the junction, it may discard t
 A scheduled crossing may leave every fifteen minutes. Arriving just before departure and arriving just after can produce very different waits. Record the departure time and calculate arrival times at later edges. A fixed average wait is a modelling assumption. It can be useful for a long-run estimate and poor for a specific journey.
 
 Check whether a link is actually available at the time of travel. A closed street should be excluded. Giving it an extremely large finite cost could allow a program to choose it when all other routes fail.
+
+### Compare arrival times on a timetable
+
+A ferry leaves at 08:00 and 08:20 and takes 12 minutes. A footbridge takes 25 minutes at any time. A passenger who reaches the quay at 07:58 arrives by ferry at 08:12. The bridge would deliver them at 08:23. A second passenger reaches the quay at 08:02. Now the bridge arrives at 08:27 and the next ferry at 08:32.
+
+A journey planner should compare arrival times at the far bank. If a passenger arrives earlier and can wait, they can always take the later passenger’s route. The best possible arrival time cannot get worse simply because they arrived early. This property is called first in, first out, or FIFO.
+
+For a timetable with express and local departures, check more than the next vehicle. An express leaving later can arrive first. If waiting is permitted, choose the earliest reachable arrival among the available services. Record any limit on waiting or transfer time.
 
 **Worked example** One road is 3 km at 30 km per hour. Another is 4 km at 60 km per hour. Their times are six and four minutes respectively. A delay of three minutes on the second road reverses the ranking.
 
@@ -192,6 +224,22 @@ West is ready at minute 6 and catches the departure at 8, arriving at 11. East i
 
 </details>
 
+**Challenge** A passenger reaches a stop at 09:04. A local bus leaves at 09:05 and takes 28 minutes. An express leaves at 09:12 and takes 15 minutes. A walk takes 26 minutes. Which option arrives first?
+
+- A. The local bus at 09:33
+- B. Walking at 09:30
+- C. The express at 09:27
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** Eight minutes of waiting plus 15 minutes of travel gives a 23-minute journey. That beats the 26-minute walk and the local bus, which arrives at 09:33.
+
+- **If you chose A** The local leaves first. Compare its arrival time with the later departure and with walking.
+- **If you chose B** The walking time is correct. Include the express wait and travel time to compare the two arrivals.
+
+</details>
+
 ## 03 · Dijkstra’s shortest path
 
 With nonnegative edge costs, Dijkstra’s algorithm finalises the smallest unsettled tentative distance. Start with zero at the source and infinity elsewhere. To relax an outgoing edge, compare the known distance to its target with the distance through the current vertex. Keep the smaller value and update its predecessor on improvement.
@@ -238,6 +286,14 @@ while (left.length) {
 }
 console.log(dist, via)
 ```
+
+### Test the assumption behind early stopping
+
+A route from S to T costs 4. A second route goes from S to A at cost 6 and from A to T at cost −3. This is an accounting example, where a credit can reduce a total cost. The two-edge route costs only 3.
+
+Dijkstra’s rule would choose T before A because 4 is smaller than 6. Stopping at T gives the wrong answer. The prefix to A costs more than the complete route through it. That is exactly where the proof for nonnegative costs breaks down.
+
+For a directed graph with negative edges, an algorithm such as Bellman–Ford can update labels through repeated passes over the edges. Check for negative cycles. If a traveller can reach a cycle of negative total cost, repeat it and then continue to T, there is no finite minimum cost. For ordinary travel time, a negative edge usually signals a data problem.
 
 **Worked example** In the route planner choose A to F with both crossings open. Trace the search. Settling A gives B a label of 5 and C a label of 2 minutes. Settle C next. Going through C gives B a new label of 2 + 1 = 3. Its predecessor changes from A to C. Settling B as soon as it was first discovered would have locked in the wrong cost.
 
@@ -314,6 +370,22 @@ This particular change makes T cheap enough to be selected after B, but the proo
 
 </details>
 
+**Challenge** S → T costs 5. S → A costs 8. A → T costs −6. There are no other edges. What is the optimum and what does early stopping with Dijkstra return?
+
+- A. The optimum is 2. Early stopping returns 5.
+- B. Both return 2
+- C. Both return 5
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** The indirect cost is 8 − 6 = 2. The initial label of 5 at T is smaller than the label of 8 at A, so a search that stops when T is selected misses the cheaper route.
+
+- **If you chose B** The route calculation is right. Check whether A is expanded before T when the two initial labels are 8 and 5.
+- **If you chose C** The direct route would be chosen first. Add the two costs on the path through A to test whether it is actually optimal.
+
+</details>
+
 ## 04 · Queues and running time
 
 A binary min-heap can find the smallest tentative distance without scanning every vertex. One implementation inserts a fresh entry whenever a label improves. An older entry can still be popped later. Skip stale entries whose cost is greater than the current best label. With V vertices and E directed edges you scan at most E links and insert at most E + 1 queue entries. Each heap operation costs at most order log(E + 2), giving O(V + (E + 1) log(E + 2)) time including initialisation. The six-node lab sorts remaining vertices each turn for clarity.
@@ -335,6 +407,14 @@ To insert an entry, append it and swap it upwards while it is smaller than its p
 An indexed heap can update the position of an existing entry. A simpler implementation inserts a new pair when a distance improves and leaves the old one in the heap. On removal, compare its cost with the current best distance. The old larger entry is stale and can be skipped.
 
 For a full nonnegative search with strict improvements, each outgoing edge is inspected once when its source settles. Each inspection can generate at most one new entry. Counting insertions and removals gives a bound in terms of E, the number of directed edges. Keep array storage, heap storage and the cost of retaining a full trace separate.
+
+### Choose a queue that fits the graph
+
+Imagine a transit map where each link represents one stop. The cost of every link is one. A first-in, first-out queue processes vertices in order of discovery. All vertices one stop from the origin are processed before those two stops away. This breadth-first search gives minimum hop counts without a heap.
+
+Now give the links different journey times. A path with two links at eight minutes each is slower than a path with four links at two minutes each. Processing by number of links would settle a slow route early. Order the queue by total tentative time to solve the new problem.
+
+For a full search using adjacency lists, breadth-first search takes order V + E operations. With a heap that maintains one entry per vertex, Dijkstra takes order (V + E) times log V. A lazy heap can hold more entries. Count the maximum queue size in a trace before estimating memory use.
 
 **Worked example** The queue contains (2,C) and (5,B). Settling C yields (3,B). Pop (3,B) next. If (5,B) appears later, the recorded distance of 3 exposes it as stale. Scanning B again would waste work.
 
@@ -412,6 +492,22 @@ The matrix needs 10,000² × 4 = 400,000,000 bytes. The packed list needs 30,000
 
 </details>
 
+**Challenge** A network has only unit-cost edges. You want the least number of edges from one origin to every reachable vertex. Which method solves this with a simple queue?
+
+- A. A depth-first walk that keeps the first route found
+- B. Breadth-first search with vertices marked on discovery
+- C. A search that always takes the geographically nearest unvisited vertex
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The queue explores each hop distance before the next one. The first discovery of a vertex gives its minimum hop count. Marking it on discovery prevents repeated insertions.
+
+- **If you chose A** A depth-first walk may follow a long branch before inspecting a short alternative. Test it on a graph with a direct edge and a detour.
+- **If you chose C** Physical distance can be small across a river even when many links are needed. The queue must follow network depth.
+
+</details>
+
 ## 05 · A* search and lower bounds
 
 A* orders candidate vertices by the cost already paid g plus an estimate h of the remaining cost. An admissible estimate never exceeds the true minimum remaining cost. Set h at the goal to zero. If the search closes vertices permanently, check consistency on every edge from u to v. The estimate h(u) must be no larger than the edge cost plus h(v). With this rule, g + h cannot fall as you follow a path. Using h = 0 recovers Dijkstra’s ordering.
@@ -433,6 +529,14 @@ Consistency with zero at the goal implies admissibility along any complete route
 ### Compare searches fairly
 
 Record the route and its cost first. Then compare which vertices each method expanded. Use the same graph, edge costs, source, destination and tie rule. An informative lower bound can reduce work. A weak bound can behave much like Dijkstra. If an inconsistent estimate is used, the implementation may need to reopen a vertex whose label improves.
+
+### Build a lower bound from a landmark
+
+A river forces travellers to take long detours. A straight-line estimate can be weak. Choose a landmark L and precompute shortest travel times from it to all vertices in an undirected network. For a current vertex U and target T, compare their two distances from L.
+
+The route from L to U and then on to T cannot be faster than the best route from L to T. Rearranging gives a lower bound on the remaining time from U to T. Exchanging U and T gives the bound in the other direction. Take the absolute difference between the two landmark distances.
+
+Suppose L is 18 minutes from T and 7 minutes from U. At least 11 minutes remain. Another landmark gives a bound of 9 minutes. Keep the larger lower bound. Adding the two could overestimate the remaining time. This method assumes finite distances and symmetric travel times. Recheck the stored distances after the network changes.
 
 **Worked example** Suppose the destination is 6 km away in a straight line and no segment permits more than 60 km per hour. Six minutes is a lower bound on travel time in a model where route distance cannot be shorter than that straight line. At a typical speed of 30 km per hour the estimate becomes twelve minutes. A direct 60 km per hour road would beat that estimate. A typical speed can give an inadmissible heuristic.
 
@@ -506,6 +610,22 @@ B now has priority nine. A comes first at seven and offers T a cost of eight. T 
 
 </details>
 
+**Challenge** In an undirected network a landmark lies 14 minutes from U and 5 minutes from T. What lower bound on travel from U to T follows from those values?
+
+- A. 19 minutes
+- B. 5 minutes
+- C. 9 minutes
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The landmark distances differ by 14 − 5 = 9 minutes. A route from U to T shorter than nine minutes would let U reach the landmark via T in less than 14 minutes, contradicting the given shortest time.
+
+- **If you chose A** Going through the landmark takes 19 minutes and supplies a possible route. A shorter connection might bypass the landmark entirely.
+- **If you chose B** This is the time from the landmark to the target. Compare both distances to find the strongest bound they imply.
+
+</details>
+
 ## 06 · Travel-time catchments
 
 An isochrone connects places with the same minimum travel time from a source. A travel-time catchment includes all places reachable in that much time or less. On a network, compute the shortest time to each vertex and stop expanding beyond the limit. A boundary may cut through an edge. A smoothed polygon is an approximation and may incorrectly include unreachable space across a barrier.
@@ -527,6 +647,14 @@ A fixed wait at an entrance changes the calculation. Subtract the wait before co
 ### From lines to areas
 
 A polygon drawn around reachable streets is a visual approximation. A convex outline can include a river or an enclosed site with no entrances. When counting facilities, locate them on the network and compute their times directly. Document any distance allowed between an address and its access point.
+
+### Find the nearest service for every stop
+
+A town has three libraries and several hundred stops. Running a search from each stop to each library would repeat much of the work. On an undirected network, start one search with all three library labels set to zero. The other vertices begin at infinity.
+
+The smallest tentative label now represents a route from any library. When a label improves, carry the identity of the library that supplied it. The final distance at each stop is the cost to its nearest library. For a directed network, reverse the edges first if the question is how a visitor gets to a library.
+
+An equivalent picture adds a temporary source with zero-cost edges to all three libraries. Remove it from the result. Retain ties when two libraries share the shortest time. A catchment map that colours each stop by one arbitrary winner can hide a choice available to residents.
 
 **Worked example** A traveller reaches junction J in 8 minutes. The next edge takes 6 minutes at uniform speed. A ten-minute budget permits travel through one third of that edge. Omitting every partially reachable edge understates access.
 
@@ -600,6 +728,22 @@ West gives 5 + 6 = 11 minutes. East gives 9 + 4 = 13 minutes. The two-way minimu
 
 </details>
 
+**Challenge** Two libraries are three and seven minutes from a junction. A stop is two minutes beyond the junction, with no other links. What label does a search starting at both libraries assign to the stop?
+
+- A. 12 minutes
+- B. 5 minutes
+- C. 9 minutes
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The junction gets the smaller label of three minutes. Extending that route by two minutes gives five. The second library would require nine minutes.
+
+- **If you chose A** This adds the two approaches to the junction. A traveller needs only one of them to reach a library.
+- **If you chose C** This is the trip using the farther library. Compare the two routes before assigning a final label.
+
+</details>
+
 ## 07 · Bridge closures and resilience
 
 A graph bridge in an undirected network is an edge whose removal increases the number of connected components. A physical bridge might have alternate crossings and fail this mathematical test. Even when all vertices remain connected, losing an edge can impose long detours. Measure changes for more than one origin and destination.
@@ -621,6 +765,14 @@ A cut set disconnects part of the network when its elements are removed together
 ### Count who loses access
 
 Keep unreachable trips separate from finite delays. A mean computed on surviving trips can fall simply because the longest journeys disappeared. Report the number of people affected, the number who lost access and the delay distribution for those still connected.
+
+### Test a closure across the whole network
+
+The route planner contains three vertices on either bank. With both crossings open, travel from A to F takes 12 minutes. Closing the north crossing adds only one minute. A person starting at B and going to D has a different experience. The direct crossing takes four minutes.
+
+When B–D closes, the best remaining route is B–C–E–D. Its cost is 1 + 9 + 3 = 13 minutes. The added time is nine minutes. The map still has one connected component. Looking only at A and F would have greatly understated the disruption for that pair.
+
+Compare each trip with its own baseline and multiply the added time by the number of travellers making it. With 30 daily A–F trips and ten B–D trips, the two groups lose 30 and 90 person-minutes respectively. The smaller group bears most of the added time in this example.
 
 **Worked example** Two neighbourhoods have crossings north and south. Removing the northern bridge changes a commute from 8 to 20 minutes. The ratio is 2.5 and the added time is 12 minutes. The trip is still possible. In the route planner, remove the northern crossing and then both crossings. The pair is a cut set, a group of edges whose removal disconnects the network. Each crossing alone has an alternative.
 
@@ -695,6 +847,22 @@ All 70 journeys become unreachable. Record 70 lost journeys and no finite delay 
 
 </details>
 
+**Challenge** In the open network B–D takes 4 minutes. The north crossing closes and the best remaining trip takes 13 minutes. What is the new time as a multiple of the old time?
+
+- A. 2.25 times
+- B. 3.25 times
+- C. 9 times
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** Divide the new time by the original time. The result is 13 ÷ 4 = 3.25. The added nine minutes correspond to a 225% increase.
+
+- **If you chose A** This is the added time divided by the old time. The requested ratio uses the full new journey in the numerator.
+- **If you chose C** Nine is a difference in minutes. A ratio compares two times by division and has no unit.
+
+</details>
+
 ## 08 · Choosing a facility on a network
 
 A facility planner must choose between, for example, reducing everyone’s total travel time and protecting the most distant user. A weighted median-style objective minimises total travel time across demand. A centre-style objective minimises the longest trip. Compute actual shortest paths in the correct direction, include all demand points and state how unreachable places are treated before comparing sites.
@@ -716,6 +884,14 @@ Think about capacity. The nearest clinic may fill up. An allocation problem with
 ### Test the decision against a new pattern
 
 Demand can change with the time of day, a new housing development or a route closure. Recompute the matrix or the weights to match the scenario. Record which input would have to change to reverse the recommendation. A small difference between the top candidates deserves closer scrutiny.
+
+### Allocate places when the nearest site fills up
+
+Two villages, A and B, send ten visitors each to two clinics. Clinic X can serve ten visitors and Y can serve ten. From A, the times to X and Y are two and four minutes. From B they are three and twelve. Both villages prefer X.
+
+Suppose A takes all of X’s places because it has the shortest individual journey. B must then use Y. The total is 10 × 2 + 10 × 12 = 140 person-minutes. Reverse the allocation. A uses Y and B uses X. The total becomes 10 × 4 + 10 × 3 = 70 person-minutes.
+
+A place at X saves an A visitor two minutes and a B visitor nine. Assigning scarce places where they save more time minimises the total in this two-site example. A different goal could limit the longest journey or reserve places for particular trips. Specify the objective and the capacity of each site.
 
 **Worked example** Nine users live at A and one at B. Site X takes 2 minutes from A and 18 from B. Site Y takes 6 from both. Weighted totals are 9 × 2 + 1 × 18 = 36 and 10 × 6 = 60 person-minutes. X wins on total time while Y wins on the worst trip.
 
@@ -787,5 +963,21 @@ X totals 360 + 18n and Y totals 630 + 7n. Y is strictly cheaper when 11n exceeds
 
 - **If you chose B** That mean is correct for X. Which single traveller’s experience does it hide?
 - **If you chose C** The shortest trip is the best experience at X. The decision rule asks you to protect the person travelling longest.
+
+</details>
+
+**Challenge** Both towns can reach one of two depots. From East the times to X and Y are 4 and 6 minutes. From West they are 5 and 14. A single place remains at X and Y has space for both. Who should get the last place to minimise total travel time?
+
+- A. The East traveller
+- B. Either traveller gives the same total
+- C. The West traveller
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** Sending West to X and East to Y costs 5 + 6 = 11 person-minutes. The other allocation costs 4 + 14 = 18. The place at X saves West nine minutes compared with two for East.
+
+- **If you chose A** East is closer to X. Compare the additional time each person would spend if sent to Y.
+- **If you chose B** Calculate the total for each allocation. One extra minute to X can save a much longer detour elsewhere.
 
 </details>
