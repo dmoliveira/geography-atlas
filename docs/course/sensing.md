@@ -24,6 +24,14 @@ An oblique beam complicates this picture. A measured range is a sloping line fro
 
 A cloud-free photograph can show the outline of a tree crown. A set of laser returns can help estimate height. A field inspection can identify a species. Combine measurements that answer complementary questions and keep track of their dates and footprints.
 
+### When a flooded forest looks bright
+
+A radar image shows dark open water beside bright woodland. A first guess might be that the dark region marks the whole flood. Follow a microwave pulse above a flooded forest. It can reflect from smooth water to a vertical trunk and then back towards the instrument. The return can be strong even where the ground is under water.
+
+This path is called double bounce. Sketch the water and trunk meeting at right angles. Reflect a slanted ray off the water and then off the trunk. In the ideal geometry the second reflection sends it back along the direction it came from. Real trunks, branches and waves complicate the path.
+
+Compare the area with an earlier image acquired in similar conditions. A rise in brightness near the river might be consistent with water under the trees. A change in wind can also roughen open water and increase the return. Check the river stage and the land cover before drawing the flood outline.
+
 **Worked example** To study a cloudy coast at night, a visible camera faces two obstacles. A suitable radar can supply its own illumination and see through many clouds. A dark area in that radar image could be smooth water, shadow or another low-return surface.
 
 **Try it** Choose an instrument for measuring canopy height and another for mapping daytime colour. Identify one potential error for each.
@@ -97,6 +105,22 @@ A branch above the ground would make the estimated base too high and the canopy 
 
 </details>
 
+**Challenge** A radar scene shows dark water in a channel and bright trees on the floodplain. Which interpretation should the mapping team investigate?
+
+- A. Floodwater beneath the trees could contribute to a strong return
+- B. Bright pixels establish that the forest floor is dry
+- C. Every dark pixel identifies flooded land
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** Smooth open water can send a pulse away from the sensor. In a flooded stand, reflection from water and trunks can return more energy. A separate observation of water level would help test the interpretation.
+
+- **If you chose B** A reflected pulse can take more than one path. Sketch what happens when a smooth horizontal surface meets an upright trunk.
+- **If you chose C** A dark signal can also come from a surface facing away from the sensor or a radar shadow. Check the surrounding terrain and the earlier scene.
+
+</details>
+
 ## 02 · Four kinds of resolution
 
 Spatial resolution concerns ground detail. Spectral resolution describes the ability to distinguish wavelengths. Temporal resolution concerns repeat observations. Radiometric resolution describes the instrument’s ability to distinguish signal levels, often related to bit depth. A suitable sensor balances all four against the process under study.
@@ -118,6 +142,14 @@ A digital sensor stores a finite number of levels. Imagine a reflectance range f
 ### Match the observation to the question
 
 For a crop study you might want a time series across the growing season. For a hedgerow survey you might value fine detail on one date. For comparing two types of vegetation, spectral information and calibration may matter most. State what a successful observation would show before selecting a sensor.
+
+### Distinguish the sampling grid from the instrument
+
+A Landsat 8 thermal image can arrive on a 30 m grid. Its thermal bands were measured at 100 m resolution and resampled. Open the image beside a 30 m visible band. The cells line up, which helps with comparing locations. The original measurements still cover different footprints.
+
+Draw a 100 m square over a city block. Several roofs, a street and some trees can fit inside. Relabelling the data on a finer grid cannot tell you which roof produced which part of the signal. A smooth gradient across a few 30 m cells might partly reflect interpolation.
+
+For an area comparison, describe both the native resolution and the output spacing. A hectare contains 10,000 m². That is the area of one 100 m square, but roughly eleven 30 m squares. Eleven output values within that footprint would provide far less independent detail than eleven separate measurements.
 
 **Worked example** A 30 m instrument returning daily can observe the timing of a regional change better than a 2 m instrument returning monthly. The second can separate smaller features. Clouds can reduce the number of usable observations for either sensor.
 
@@ -192,6 +224,22 @@ A still offers three views during the flood. B can supply a detailed outline bef
 
 </details>
 
+**Challenge** A thermal band measured at 100 m resolution is supplied on a 30 m grid. A team wants to identify the hotter of two neighbouring 15 m roofs. What does the grid support?
+
+- A. It resolves each roof because there are more output cells
+- B. It resolves each roof if the image is enlarged again
+- C. It describes a neighbourhood at the original measurement scale
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The original thermal observation can mix several roofs with other surfaces. Separate temperatures for the two roofs would require finer measurements or independent ground data.
+
+- **If you chose A** Compare the width of a roof with the footprint of an original measurement. Extra array entries can be estimates derived from the same observations.
+- **If you chose B** Zooming changes the display size. Look for a source with independent observations at the scale of the roofs.
+
+</details>
+
 ## 03 · Reading spectral signatures
 
 Different materials absorb, reflect and transmit different fractions of incoming energy. Reflectance describes how much of the incoming light a surface reflects. Plot reflectance against wavelength to see a spectral signature. A band records a range of wavelengths. Healthy leaves often absorb much red light and reflect strongly in the near infrared. Clear deep water commonly reflects little near infrared. Shadows, sediment and mixtures complicate any simple rule.
@@ -215,6 +263,14 @@ Band names alone can be misleading. Two instruments may call a band “red” wh
 A display has red, green and blue channels. You can assign near infrared to the red channel and visible red and green to the other two. Vegetation can then appear bright red. The band mapping belongs in the legend.
 
 An image viewer can also stretch each channel separately to make faint contrasts visible. That changes the displayed colours. If you want to compare physical values, inspect the numbers and use a consistent stretch for both images.
+
+### Find open water with a second contrast
+
+Leaves can stand out in near infrared. To look for open water, try a contrast between green light and shortwave infrared. Water often absorbs strongly in the latter band. The modified normalised difference water index, or MNDWI, divides green minus shortwave infrared by their sum. For Landsat 8 or 9, use band 3 for green and band 6 for this shortwave infrared measurement.
+
+For a classroom water sample, green reflectance is 0.12 and shortwave infrared is 0.03. The index is 0.09 ÷ 0.15 = 0.60. A bare surface with green 0.12 and shortwave infrared 0.24 gives −0.12 ÷ 0.36, about −0.33. Both surfaces look equally bright in the green band alone.
+
+A rule that maps positive values as candidate water would include the first sample. Test that rule against observations of wet ground, shaded surfaces and the edges of actual ponds. Mask unusable observations and check for a zero denominator before computing a ratio.
 
 **Worked example** Sample A has red reflectance 0.07 and near-infrared reflectance 0.48. Sample B has 0.04 and 0.02. A is consistent with leafy vegetation and B with a dark surface such as water. That interpretation needs further context.
 
@@ -289,6 +345,22 @@ The fourth values are 8%, 3% and 24%. The near-infrared value is now close to C'
 
 </details>
 
+**Challenge** A pixel has green reflectance 0.18 and shortwave infrared reflectance 0.06. What is its modified water index?
+
+- A. 0.12
+- B. 0.50
+- C. −0.50
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The difference is 0.12 and the sum is 0.24. Dividing gives 0.50. A positive value makes this a candidate for checking against an independent water observation.
+
+- **If you chose A** This is the difference between the reflectances. Divide it by their combined value to obtain the index.
+- **If you chose C** This sign would come from taking shortwave infrared minus green. Check the order of the two bands in the definition.
+
+</details>
+
 ## 04 · Vegetation from two bands
 
 The normalised difference vegetation index, NDVI, compares near-infrared and red reflectance. Subtract red from near infrared and divide by their sum. With nonnegative inputs and a positive sum the result lies between −1 and +1. The ratio reduces sensitivity to shared multiplication of both bands. Offset errors, atmospheric effects and mixtures can remain.
@@ -318,6 +390,14 @@ const nir = reflectance(24000)
 const index = (nir - red) / (nir + red)
 console.log(red, nir, index)
 ```
+
+### See how a small error changes the index
+
+Two pixels have the same NDVI of 0.50. The brighter pixel has near infrared 0.60 and red 0.20. The darker one has 0.06 and 0.02. Their band contrasts have the same proportion. Do we have equal confidence in the two values?
+
+Imagine a red-band error of +0.01 with near infrared unchanged. The brighter index becomes 0.39 ÷ 0.81, about 0.48. The darker one becomes 0.03 ÷ 0.09, about 0.33. The same additive error has a much larger effect when the denominator is small.
+
+To explore a threshold, compute the index with the red reading slightly higher and slightly lower. Keep the observations within a plausible range. If the answers straddle the threshold, flag the pixel for review. This is a sensitivity test. The change you choose is a scenario unless independent data establish an error range.
 
 **Worked example** For a leaf pixel with near infrared 0.60 and red 0.20, NDVI is (0.60 − 0.20) ÷ (0.60 + 0.20) = 0.50. Multiplying both reflectances by a half leaves the same ratio. Two zero inputs give an undefined value.
 
@@ -392,6 +472,22 @@ The correctly decoded pipeline flags A. The raw integer ratio would miss it. B i
 
 </details>
 
+**Challenge** A pixel has near infrared 0.09 and red 0.03. If only the red value rises to 0.04, what happens to its NDVI?
+
+- A. It falls from 0.50 to about 0.38
+- B. It stays at 0.50
+- C. It rises to about 0.62
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** The first ratio is 0.06 ÷ 0.12 = 0.50. The second is 0.05 ÷ 0.13 ≈ 0.38. The red increase makes the numerator smaller and the denominator larger.
+
+- **If you chose B** A common multiplier would cancel in the ratio. Here only one band changed, so check both the difference and the sum.
+- **If you chose C** Increasing red makes the two bands more similar. Which direction should a contrast measure move as their difference shrinks?
+
+</details>
+
 ## 05 · Mixed pixels and scale
 
 One pixel can include several surface types. Under a simple linear area-mixture model the observed reflectance in each band is a weighted sum of the component reflectances. The weights are the covered fractions. Nonlinear indices should usually be computed after mixing the bands if the goal is to predict the sensor reading.
@@ -413,6 +509,14 @@ This estimate relies on knowing the pure component values. If soil moisture chan
 ### Compare two ways to aggregate
 
 When estimating a coarser sensor reading, combine the original bands first. When describing the average of several fine-scale indices, calculate each ratio and then average. The two statistics answer different questions. If both bands have the same combined brightness in every fine cell, the two procedures agree. Otherwise brighter cells have more influence on the ratio of the sums.
+
+### Check whether two materials can explain a pixel
+
+A student has reference spectra for two surfaces. Grass has red 0.10 and near infrared 0.50. Soil has red 0.30 and near infrared 0.30. Draw red on the horizontal axis and near infrared on the vertical axis. Every linear mixture of these surfaces lies somewhere on the straight segment joining the two reference points.
+
+A sample with red 0.20 sits halfway between the two red values. If the model fits, it should have near infrared 0.40. The measured value is 0.32. The observation lies below the segment. No single grass fraction can reproduce both bands exactly.
+
+Look for a third material, shade or reference measurements made under different conditions. Plot several more samples before changing the model. A line of points displaced in the same direction could indicate a calibration issue. One unusual point deserves a closer look at that footprint.
 
 **Worked example** A cell is half grass and half soil. Grass has near infrared 0.6 and red 0.2. Soil has 0.2 and 0.2. The mixed bands are 0.4 and 0.2, yielding NDVI near 0.33. Averaging the separate indices gives 0.25.
 
@@ -487,6 +591,22 @@ Relative to the bare path, red falls by 12 of the possible 20 points. That sugge
 
 </details>
 
+**Challenge** Grass has red 0.10 and near infrared 0.50. Soil has 0.30 in each band. A sample has red 0.15. What near-infrared value fits the two-component linear model?
+
+- A. 0.35
+- B. 0.45
+- C. 0.50
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The red reading is 0.15 below the soil value, three quarters of the full contrast of 0.20. At 75% grass the near infrared is 0.75 × 0.50 + 0.25 × 0.30 = 0.45.
+
+- **If you chose A** That value is a quarter of the way from soil to grass. Use the red band to work out how far the sample has moved from soil.
+- **If you chose C** That is the pure grass signal. The red reading indicates a mixture with some soil.
+
+</details>
+
 ## 06 · Clouds and missing observations
 
 Clouds, cloud shadows and snow can obscure or mimic a surface signal. Quality flags let an analyst mask unreliable observations. A median composite takes the middle valid value over a time window to limit outliers. It can conceal short events, and different output pixels may represent different dates.
@@ -514,6 +634,14 @@ console.log(flags.map(value => (value & reject) === 0))
 ### Retain the time evidence
 
 A median composite can reduce the influence of one unusual reading. If an event lasts for only one day, the same operation may erase the event. Save a count of usable observations and their dates. Where neighbouring cells have different valid dates, a composite map may combine several stages of change.
+
+### Keep the two bands on the same date
+
+A field has two clear observations. On day 1 the red and near-infrared reflectances are 0.20 and 0.30. On day 9 they are 0.10 and 0.60. The indices are 0.20 and about 0.71. A composite that keeps the maximum of each band would combine red from day 1 with near infrared from day 9.
+
+That pair gives (0.60 − 0.20) ÷ (0.60 + 0.20) = 0.50. Neither date had this index. For a picture of peak greenness, calculate a valid index for each date first. Select the highest value and carry along the date and the two bands that produced it.
+
+The winning dates may differ between fields. A map of peak values can be useful for one question and misleading for a comparison on a particular morning. Keep a companion date layer so the reader can see which observations belong together.
 
 **Worked example** A pixel has five NDVI readings of 0.12, 0.50, 0.53, 0.54 and 0.56. If the first is flagged as cloud, the median of the four remaining readings is (0.53 + 0.54) ÷ 2 = 0.535.
 
@@ -590,6 +718,22 @@ The two retained observations cannot resolve the timing of a change on day 12. I
 
 </details>
 
+**Challenge** A pixel has valid indices of 0.25 on day 2 and 0.65 on day 10. A cloudy observation on day 6 has an apparent index of 0.80. Which record belongs in a maximum valid index composite?
+
+- A. 0.80 from day 6
+- B. 0.45 from the two clear dates
+- C. 0.65 from day 10
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** Exclude the cloudy observation, then compare 0.25 with 0.65. Day 10 has the highest usable index. Carry its date and original bands through to the output.
+
+- **If you chose A** The largest number came from an observation flagged as cloudy. Apply the mask before selecting a date.
+- **If you chose B** This is the mean of the clear values. A maximum composite retains a single valid observation.
+
+</details>
+
 ## 07 · Classification and ground truth
 
 A classifier assigns a label to a pixel or object using measured features. Evaluate it with reference samples separate from training. A confusion matrix compares predictions and references. For a chosen class, precision is the fraction of predicted positives that are correct. Recall is the fraction of reference positives found.
@@ -613,6 +757,14 @@ A map can achieve high overall accuracy by labelling everything dry when ponds a
 ### Compare rules at the same sites
 
 Raise a threshold that requires a larger signal for a positive result. The number of predicted positives can only stay the same or fall. Recall cannot increase on a fixed reference set. Precision can move in either direction depending on which predictions disappear. Inspect the changing labels and report the number of valid samples.
+
+### Test a classifier in a place with fewer ponds
+
+A survey of 1,000 cells contains 100 ponds. A rule finds 80% of ponds and flags 10% of dry cells by mistake. That gives 80 hits and 90 false alarms. Precision is 80 ÷ 170, about 47%. A field team would investigate more false alarms than real ponds.
+
+Transfer the rule to a second landscape where half the cells are ponds. Suppose the two conditional rates stay fixed. Now 400 of the 500 ponds are detected and 50 of the 500 dry cells are flagged. Precision rises to about 89%. Recall stays at 80%.
+
+The prevalence of the target changes the meaning of a positive prediction. In practice the detection and false alarm rates may also change with terrain, season or the sensor. Check both the mix of sites and the quality of the rule in the new region.
 
 **Worked example** Field checks identify 60 water sites and 40 dry sites. A map flags 50 sites as water, including 40 real water sites and 10 false alarms. It misses 20 water sites. Of the 50 flags, 40 are right, so precision is 40 ÷ 50 = 80%. Of the 60 water sites, 40 are found, so recall is 40 ÷ 60 ≈ 66.7%.
 
@@ -686,6 +838,22 @@ It correctly rejects all 180 dry sites, so accuracy is 90%. It finds zero of the
 
 </details>
 
+**Challenge** A region has 20 pond cells and 180 dry cells. A rule finds 75% of the ponds and flags 5% of dry cells. What fraction of its positive predictions are correct?
+
+- A. 75%
+- B. 62.5%
+- C. 95%
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The rule finds 15 ponds and flags 9 dry cells. Of 24 positive predictions, 15 are correct. The precision is 15 ÷ 24 = 62.5%.
+
+- **If you chose A** This is the share of real ponds detected. Precision also needs the false alarms among dry cells.
+- **If you chose C** That percentage describes how often the rule correctly leaves dry cells unflagged. Count all flagged cells to answer the question.
+
+</details>
+
 ## 08 · Detecting change responsibly
 
 A difference image can reflect real change, seasonal cycles, shifts in illumination or a small alignment error. Compare calibrated measurements over a common grid, projection, season and quality mask. Overlay stable edges to check registration. Report both the changed area and the area where a comparison was possible.
@@ -707,6 +875,14 @@ A two-date comparison should use the intersection of the two valid masks. Imagin
 ### Look for an independent check
 
 Compare samples of apparent gains and losses with another source, such as a later field survey or finer imagery. Also check places classified as unchanged. Errors can occur in any of the four groups. A map of apparent change is a starting point for investigation.
+
+### Compare two images of a burn scar
+
+A fire can alter vegetation and moisture across a landscape. The normalised burn ratio, or NBR, compares near infrared with a shortwave infrared band. For Landsat 8 and 9 use reflectances from bands 5 and 7. Subtract band 7 from band 5 and divide by their sum.
+
+Consider a teaching pixel. Before the fire the two values are 0.50 and 0.10, giving an NBR of about 0.67. After the fire they are 0.20 and 0.30, giving −0.20. The differenced index dNBR subtracts the later NBR from the earlier one. Here the difference is about +0.87. This convention reverses the subtraction used for the simple change map above.
+
+Check an unburned site with similar vegetation on the same dates. A seasonal change in the comparison area could also affect the ratio. Field observations help interpret how an index change relates to actual effects on vegetation and soil.
 
 **Worked example** A bright rectangular roof on a dark background shifts one pixel east in the second image because of a registration error. Subtract the first image from the second. The east edge gains a bright strip and the west edge loses one. The roof area is unchanged. Look for the same pattern on other fixed buildings.
 
@@ -779,5 +955,21 @@ If all 20 lost trees, the total change is −24 cells. If all 20 gained trees, i
 
 - **If you chose A** Plants can change reflectance, but a repeated directional shift along many fixed edges suggests a geometric issue first.
 - **If you chose B** Uniform brightening would also affect the roof interiors. Consider what could move both opposite edges by the same distance.
+
+</details>
+
+**Challenge** A pixel has NBR 0.40 before a fire and 0.10 afterwards. Using the stated dNBR convention, what should the change layer store?
+
+- A. 0.30
+- B. −0.30
+- C. 0.50
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** The calculation is the earlier value minus the later one, 0.40 − 0.10 = 0.30. That is evidence of a change in the index. Its physical interpretation needs context.
+
+- **If you chose B** This would be the later observation minus the earlier one. Check the order defined for the differenced burn ratio.
+- **If you chose C** Adding the two observations loses the direction of change. Use the difference between the dates.
 
 </details>

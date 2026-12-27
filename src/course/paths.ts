@@ -369,7 +369,21 @@ export const paths = [
         'https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index',
       ],
       ['USGS · Laser ranging', 'https://dmsdata.cr.usgs.gov/lidar-monitoring/what-is-lidar'],
+      [
+        'NASA · Radar observations of flooded forests',
+        'https://science.data.nasa.gov/disasters/data-gallery/uavsar-unet-classified',
+      ],
       ['USGS · Landsat 8 bands and resolution', 'https://www.usgs.gov/landsat-missions/landsat-8'],
+      [
+        'USGS · Thermal band sampling',
+        'https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites',
+      ],
+      ['NASA · Modified water index', 'https://science.data.nasa.gov/disasters/data-gallery/landsat-mndwi'],
+      [
+        'USGS · Normalized Burn Ratio',
+        'https://www.usgs.gov/landsat-missions/landsat-normalized-burn-ratio',
+      ],
+      ['USGS · Differenced burn indices', 'https://burnseverity.cr.usgs.gov/ravg/background-products-applications'],
       [
         'USGS · Landsat scale factors and fill values',
         'https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products',
