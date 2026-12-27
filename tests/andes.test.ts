@@ -7,7 +7,7 @@ import { bandIndex, events, median, thresholds, transect } from '../data/andes.m
 test('the 2015–24 Andes snapshot has unique IDs, source codes and usable coordinates', () => {
   assert.equal(events.length, 185)
   const [plate] = parseBook('land', readFileSync('docs/course/land.md', 'utf8'))
-  const rows = plate.problem!.rows
+  const rows = plate.problem.rows
   assert.equal(rows.length, 4)
   let west = Infinity
   for (const [date, longitude, depth, id] of rows) {

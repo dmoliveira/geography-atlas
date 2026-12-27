@@ -8,14 +8,14 @@ import { ndvi } from '../src/labs/models'
 test('every canopy threshold includes ties and excludes the no-signal row from both scores', () => {
   const chapter = parseBook('sensing', readFileSync('docs/course/sensing.md', 'utf8'))
   const reflectance = (code: string) => Number(code.replace(',', '')) * 0.0000275 - 0.2
-  const indicesByPixel = chapter[3].problem!.rows.map(([, red, nir, status]) =>
+  const indicesByPixel = chapter[3].problem.rows.map(([, red, nir, status]) =>
     status === 'Fill' ? null : ndvi(reflectance(nir), reflectance(red)),
   )
   assert.deepEqual(
     indicesByPixel.map((v) => v?.toFixed(3)),
     ['0.559', '0.000', undefined],
   )
-  const clear = chapter[5].problem!.rows.filter(([, code]) => (Number(code) & 25) === 0)
+  const clear = chapter[5].problem.rows.filter(([, code]) => (Number(code) & 25) === 0)
   assert.deepEqual(
     clear.map(([day]) => day),
     ['1', '25'],

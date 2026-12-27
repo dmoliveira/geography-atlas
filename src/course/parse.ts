@@ -13,7 +13,7 @@ export interface Lesson {
   task: string
   solution: string
   activity: { route: string; title: string; prompt: string; observation: string }
-  problem?: Problem
+  problem: Problem
   question: string
   choices: string[]
   answer: number
@@ -136,8 +136,8 @@ export function parseBook(path: string, source: string): Lesson[] {
       end !== '</details>'
     )
       fail('section layout')
-    const problem = application.length ? readProblem(application, id) : undefined
-    if (Boolean(reading.length) !== Boolean(problem)) fail('incomplete session')
+    if (reading.length < 2) fail('incomplete reading')
+    const problem = readProblem(application, id)
     // Extract an internal route so the chapter links also work on a fork or offline.
     const link = take(explore, '**Explore** ').match(
       /^\[([^\]\n]+)\]\(https:\/\/dmoliveira\.github\.io\/geography-atlas\/#\/(atlas|(?:trip|lab|case)\/[a-z-]+)\) · (.+)$/,
@@ -192,13 +192,10 @@ export function lessonText(l: Lesson) {
     l.activity.title + '.',
     l.activity.prompt,
   ]
-  if (l.problem) {
-    const { title, paragraphs, columns, rows, steps } = l.problem
-    parts.push(title + '.', ...paragraphs)
-    for (const row of rows)
-      parts.push(row.map((cell, i) => columns[i] + ', ' + cell + '.').join(' '))
-    for (const [index, step] of steps.entries())
-      parts.push('Step ' + (index + 1) + '.', step.title + '.', step.prompt)
-  }
+  const { title, paragraphs, columns, rows, steps } = l.problem
+  parts.push(title + '.', ...paragraphs)
+  for (const row of rows) parts.push(row.map((cell, i) => columns[i] + ', ' + cell + '.').join(' '))
+  for (const [index, step] of steps.entries())
+    parts.push('Step ' + (index + 1) + '.', step.title + '.', step.prompt)
   return parts.join(' ')
 }

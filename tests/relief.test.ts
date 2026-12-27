@@ -45,13 +45,13 @@ test('line of sight tests only interior points and preserves the reference frame
   assert.throws(() => sightline([0, NaN, 0], 1))
   const row = heights.slice(at(11, 1), at(12, 1))
   const lessons = parseBook('terrain', readFileSync('docs/course/terrain.md', 'utf8'))
-  for (const [column, x, height] of lessons[6].problem!.rows) {
+  for (const [column, x, height] of lessons[6].problem.rows) {
     const i = Number(column) - 1
     assert.equal(x, (i * spacing).toLocaleString('en-US') + ' m')
     assert.equal(height, row[i] + ' m')
   }
   const steps = neighbours(heights, width, at(11, 13))
-  for (const [direction, height, kind] of lessons[3].problem!.rows) {
+  for (const [direction, height, kind] of lessons[3].problem.rows) {
     const initials = direction.replace(/north|south|east|west/gi, (word) => word[0].toUpperCase())
     const step = steps.find((s) => s.direction === initials)!
     assert.equal(heights[step.next] + ' m', height)

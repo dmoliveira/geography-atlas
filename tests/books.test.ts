@@ -15,6 +15,8 @@ test('chapters have distinct titles, eight stable lesson numbers and complete an
   const titles = new Set<string>()
   const checks = new Set<string>()
   const activities = new Set<string>()
+  const problems = new Set<string>()
+  const prompts = new Set<string>()
   const targets = Object.fromEntries([
     ['atlas', 'World atlas'],
     ...paths.map((p) => ['lab/' + p.id, p.lab]),
@@ -27,6 +29,16 @@ test('chapters have distinct titles, eight stable lesson numbers and complete an
     for (const l of lessons) {
       assert(!titles.has(l.title), l.title)
       assert(!checks.has(l.question), l.question)
+      assert(!problems.has(l.problem.title), l.id)
+      problems.add(l.problem.title)
+      for (const step of l.problem.steps) {
+        assert(!prompts.has(step.prompt), l.id)
+        prompts.add(step.prompt)
+        assert(
+          step.answer.every((p) => p.trim()),
+          l.id,
+        )
+      }
       const { route, title, prompt, observation } = l.activity
       assert.equal(targets[route], title, l.id)
       assert(prompt.length >= 70 && observation.length >= 80, l.id)
@@ -48,6 +60,8 @@ test('chapters have distinct titles, eight stable lesson numbers and complete an
   }
   assert.equal(titles.size, 96)
   assert.equal(activities.size, 192)
+  assert.equal(problems.size, 96)
+  assert.equal(prompts.size, 288)
 })
 test('chapter, workbook and guide links point to existing project files or course pages', () => {
   const routes = new Set([

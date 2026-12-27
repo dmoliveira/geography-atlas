@@ -56,4 +56,7 @@ test('a print copy retains the activity, a clean address and only deliberately o
   await expect(page.locator('.workbench')).not.toBeVisible()
   await expect(page.locator('.task details p')).toBeVisible()
   await expect(page.locator('.mini-lab > details').last()).not.toBeVisible()
+  await expect(page.locator('.investigation table')).toBeVisible()
+  await expect(page.locator('.investigation details').first()).not.toBeVisible()
+  await expect(page.locator('.session-links')).not.toBeVisible()
 })

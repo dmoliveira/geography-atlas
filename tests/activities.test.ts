@@ -71,7 +71,7 @@ test('city and sunlight comparisons can be checked from the saved climate cells 
   assert.deepEqual(names(false), ['Junction', 'Harbour'])
   assert.deepEqual(names(true), ['Pines', 'Lake'])
   checkText('people-07', ...names(false), ...names(true))
-  const table = lessons.find((l) => l.id === 'people-07')!.problem!.rows
+  const table = lessons.find((l) => l.id === 'people-07')!.problem.rows
   const totals = table.map(([name, households, unserved]) => {
     const record = districts.find((d) => d[0] === name)!
     assert.equal(households, record[1].toLocaleString('en-US'))
@@ -91,7 +91,7 @@ test('city and sunlight comparisons can be checked from the saved climate cells 
 test('pixel, site and sample activities distinguish order, missingness and spatial support', () => {
   const ids = (r: number, both: boolean) =>
     sites.flatMap((p, i) => (covered(p, r, both) ? [i + 1] : []))
-  const points = lessons.find((l) => l.id === 'gis-05')!.problem!.rows
+  const points = lessons.find((l) => l.id === 'gis-05')!.problem.rows
   for (const [id, x, y] of points)
     assert.deepEqual([Number.parseInt(x), Number.parseInt(y)], sites[Number(id) - 1])
   assert.deepEqual(ids(245, true), [4])
@@ -134,7 +134,7 @@ test('trip delays and site trade-offs follow the network and project scores', ()
   assert.deepEqual(times('A', 'F'), [12, 13])
   assert.deepEqual(times('B', 'D'), [4, 13])
   assert.deepEqual(times('B', 'E'), [7, 10])
-  const crossings = lessons.find((l) => l.id === 'routing-07')!.problem!.rows
+  const crossings = lessons.find((l) => l.id === 'routing-07')!.problem.rows
   for (const [trip, , open, closed] of crossings) {
     const [a, b] = trip.split(' to ')
     assert.deepEqual([parseInt(open), parseInt(closed)], times(a, b))
@@ -152,7 +152,7 @@ test('trip delays and site trade-offs follow the network and project scores', ()
   )
   const siteTables = lessons.filter((l) => ['design-04', 'design-08'].includes(l.id))
   for (const { problem } of siteTables) {
-    const table = problem!.rows.map(([site, access, affordability]) => [
+    const table = problem.rows.map(([site, access, affordability]) => [
       site,
       Number(access),
       Number(affordability),

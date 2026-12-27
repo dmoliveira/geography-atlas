@@ -11,8 +11,7 @@ function jump(id: string) {
   target.scrollIntoView({ block: 'start' })
 }
 
-export function SessionLinks({ lesson }: { lesson: Lesson }) {
-  if (!lesson.problem) return null
+export function SessionLinks() {
   return (
     <nav className="session-links" aria-label="In this lesson">
       <div>
@@ -48,7 +47,6 @@ export function Reading({ lesson }: { lesson: Lesson }) {
 
 export function Investigation({ lesson }: { lesson: Lesson }) {
   const problem = lesson.problem
-  if (!problem) return null
   return (
     <section
       className="investigation"

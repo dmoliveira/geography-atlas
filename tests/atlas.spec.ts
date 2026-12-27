@@ -70,9 +70,9 @@ test('all 96 lesson routes open with their own exercise, correct answer and no b
       expect(detail.observation).toBe(l.activity.observation)
       expect(detail.reading).toEqual(l.reading.flatMap((s) => s.paragraphs))
       expect(detail.code).toEqual(l.reading.flatMap((s) => (s.code ? [s.code] : [])))
-      expect(detail.cells).toEqual(l.problem?.rows ?? [])
+      expect(detail.cells).toEqual(l.problem.rows)
       expect(detail.steps).toEqual(
-        l.problem?.steps.map(({ prompt, answer }) => ({ prompt, answer, open: false })) ?? [],
+        l.problem.steps.map(({ prompt, answer }) => ({ prompt, answer, open: false })),
       )
       expect(detail.destination).toBe('#/' + l.activity.route)
       detail.links.forEach((k) => found.add(k))

@@ -11,13 +11,13 @@ const close = (x: number, y: number) => assert.ok(Math.abs(x - y) < 1e-7, x + ' 
 
 test('climate cells have 12 months, unique coordinates and repeatable public queries', () => {
   const [seasons, sun] = parseBook('climate', readFileSync('docs/course/climate.md', 'utf8'))
-  for (const [name, january, july] of seasons.problem!.rows) {
+  for (const [name, january, july] of seasons.problem.rows) {
     const temperatures = data.features.find((f) => f.properties.city === name)!.properties
       .temperature_C
     assert.equal(january, temperatures[0].toFixed(2) + '°C')
     assert.equal(july, temperatures[6].toFixed(2) + '°C')
   }
-  for (const [position, elevation, hours] of sun.problem!.rows) {
+  for (const [position, elevation, hours] of sun.problem.rows) {
     const [lat, day] = position.match(/\d+/g)!.map(Number)
     const model = daylight(lat, day)
     assert.equal(Number(elevation.replace('−', '-').slice(0, -1)), Number(model.noon.toFixed(1)))

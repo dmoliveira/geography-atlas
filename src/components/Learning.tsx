@@ -377,7 +377,7 @@ export function LessonPage({ lesson: l }: { lesson: Lesson }) {
               <Printer size={17} />
             </button>
           </div>
-          <SessionLinks lesson={l} />
+          <SessionLinks />
           <p className="concept" id="lesson-reading" tabIndex={-1}>
             {l.concept}
           </p>
