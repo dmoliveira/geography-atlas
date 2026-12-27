@@ -425,6 +425,10 @@ export const paths = [
         'https://geographicdata.science/book/notebooks/06_spatial_autocorrelation.html',
       ],
       [
+        'Esri · Empirical semivariograms',
+        'https://doc.esri.com/en/arcgis-pro/latest/help/analysis/geostatistical-analyst/modeling-a-semivariogram.html',
+      ],
+      [
         'Esri · Inverse-distance weighting',
         'https://pro.arcgis.com/en/pro-app/latest/help/analysis/geostatistical-analyst/how-inverse-distance-weighted-interpolation-works.htm',
       ],

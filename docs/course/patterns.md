@@ -22,6 +22,14 @@ Think about how the team reaches the points. A convenience sample beside roads m
 
 A sample mean is an estimate. More independent visits can reduce random error. Nearby observations can share the same soil, vegetation and weather, so a cluster of visits may give less new information than its count suggests. Compare the map of sampled points with the map of the intended study area.
 
+### When a regular grid matches the landscape
+
+A field has alternating strips of maize and grass, each 10 m wide. A surveyor walks across the strips and samples every 20 m. The first point lands in maize. Every point after that lands in maize too. A neat pattern of visits can give a poor picture of a repeating landscape.
+
+Choose the starting position uniformly within the first 20 m. Half the possible starts lead to maize and half to grass. Averaged over many such surveys, the estimate of the maize share is correct. A single survey still reports either 0% or 100% maize. Adding more points at that same spacing does little to resolve the problem.
+
+Sketch a second design with one random point inside each 20 m interval. Each interval now has a separate draw. Compare this with a grid that samples every 10 m. Check whether the field really has the regular pattern assumed here before trusting the second grid.
+
 **Worked example** A site contains 90 hectares of grass and 10 of wetland. A uniformly random point has probability 0.9 of landing on grass. For ten independent points, the chance of missing the wetland entirely is 0.9¹⁰ ≈ 0.349. Even ten visits leave about a one-in-three chance of missing it. Selecting five locations in each type ensures both are represented but requires area weights for a site-wide average.
 
 **Try it** Mean soil moisture is 20% in grass and 60% in wetland. Compute the area-weighted mean and compare it with a simple mean of the two group means.
@@ -95,6 +103,22 @@ The sampled ninety hectares have an estimated mean of (70 × 20 + 20 × 35) ÷ 9
 
 </details>
 
+**Challenge** A bank alternates between 5 m strips of reeds and 5 m strips of grass. A transect crosses the strips at right angles. Which regular spacing guarantees that successive interior points alternate between covers under this model?
+
+- A. 10 m
+- B. 5 m
+- C. 20 m
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** Each step moves to the same relative position in the next strip. A point in reeds moves into grass and the next returns to reeds. This relies on the stated regular widths and excludes points on boundaries.
+
+- **If you chose A** A move of ten metres completes a whole cycle. Follow a point two metres inside the reed strip through the next three steps.
+- **If you chose C** This crosses two complete cycles and can keep all the observations in the same cover.
+
+</details>
+
 ## 02 · What counts as a neighbour?
 
 Spatial weights encode which pairs of observations can influence a calculation. Rook neighbours share an edge, while queen neighbours can also touch at a corner. Distance bands and nearest-neighbour rules suit points. The choice represents a hypothesis about a process. An island polygon can have no neighbours under a boundary rule.
@@ -116,6 +140,14 @@ With unequal numbers of neighbours, dividing a row by its sum gives each site th
 A boundary cell has fewer neighbours because the study ends there. A district might be isolated because it lies on an island. Record the difference between zero neighbours and an unknown connection. For a row with no links, division by the row sum is undefined.
 
 One option is to leave the lag missing for isolated locations. Another is to define a different connection, such as the nearest port. Changing the weights to avoid an empty row changes the question. Make that choice visible.
+
+### Draw neighbours along a river network
+
+Two gauges on opposite banks are 50 m apart. A third gauge lies three kilometres downstream. Which is a neighbour of the first? For a shared storm, geographic proximity could matter. For material drifting with the current, the downstream route is more informative.
+
+Sketch a fork where streams A and B flow into reach C. Let each letter represent a gauge. To describe upstream influence at C, put A and B in row C of the weights matrix. Under a simple downstream-only model, neither A nor B has C as an upstream neighbour. The matrix is asymmetric.
+
+Now put a fourth gauge D immediately below C. A rule using only the next upstream gauge gives D one neighbour, C. A rule including every upstream gauge gives D three. State whether you want direct links or the whole contributing network. The answer can change both the map and the statistic.
 
 **Worked example** At the centre of a three-by-three square grid there are four rook neighbours and eight queen neighbours. A corner cell has two and three respectively. Use 1 for a neighbour and 0 otherwise. Row standardisation divides each nonempty row of weights by its sum. With rook neighbours, each centre weight becomes ¼ and each corner weight becomes ½. The lab keeps the original binary weights.
 
@@ -191,6 +223,22 @@ A chooses B, B chooses A, C chooses B and D chooses C. The last two links are on
 
 </details>
 
+**Challenge** Streams A and B meet at C, which flows to D. A matrix row describes all upstream gauges that can influence its site. Which row contains A, B and C?
+
+- A. Row C
+- B. Row A
+- C. Row D
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** Both branches reach C and then D, so the full upstream set of D is A, B and C. If the rule used only direct links, D would list C alone.
+
+- **If you chose A** This site has two gauges upstream. A row for upstream links excludes the site itself.
+- **If you chose B** A is a source in this network. Trace the arrows backwards from the site whose row you want to fill.
+
+</details>
+
 ## 03 · A spatial lag
 
 A spatial lag at one site is a weighted sum of values at neighbouring sites. When the weights in a row sum to one and are nonnegative, the lag is a weighted mean. A high local value beside low neighbours can highlight an anomaly. Inspect the data before treating a contrast as an error.
@@ -224,6 +272,20 @@ function lag(pairs) {
   return weight === 0 ? null : total / weight
 }
 console.log(lag([[12, 1], [16, 2], [20, 1]]))
+```
+
+### Follow the same averaging rule twice
+
+Three stations sit on a line in the order A, B, C. A and C each have one neighbour. B has two. Their readings are 6, 12 and 18. Give each neighbour an equal share of its row. The first spatial lag is 12 at A, the mean of 6 and 18 at B, and 12 at C. Every lag is 12.
+
+Change C to 30. The first lag becomes [12, 18, 12]. Apply the same weights to those results. The second lag is [18, 12, 18]. The value at A now reflects both its original reading and the reading at C. A two-step walk from A goes through B and can come back to A.
+
+The program calculates both passes. Replace the inputs with [0, 1, 0] and follow the value through a third pass. This example alternates. Repeated averaging without a contribution from the current site can behave very differently from smoothing that includes it.
+
+```js
+const lag = ([a, b, c]) => [b, (a + c) / 2, b]
+const first = lag([6, 12, 30])
+console.log(first, lag(first)) // [12, 18, 12] [18, 12, 18]
 ```
 
 **Worked example** Four neighbours report 8, 10, 12 and 14 units. With weights of ¼ the lag is (8 + 10 + 12 + 14) ÷ 4 = 11. Using binary weights of 1 instead would give the sum, 44. If the central reading is 25, the local difference is +14. A different neighbourhood definition can change this contrast.
@@ -299,6 +361,22 @@ Measure conditions upwind and try weights that reflect the direction of transpor
 
 </details>
 
+**Challenge** On the same three-station line the readings are [2, 8, 14]. Each site averages its immediate neighbours, excluding itself. What is the value at A after two passes?
+
+- A. 2
+- B. 14
+- C. 8
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The first pass gives [8, 8, 8] because B averages 2 and 14. A receives B’s value on the second pass, so its value remains 8.
+
+- **If you chose A** A two-step path can return to A. It can also reach C through B, so account for both branches.
+- **If you chose B** That is the value at C. A also contributes to B’s first lag, which A receives on the next pass.
+
+</details>
+
 ## 04 · Spatial autocorrelation
 
 Nearby values that resemble one another show positive spatial autocorrelation. Alternation between high and low neighbours suggests negative autocorrelation. To calculate global Moran’s I with the lab’s binary weights, subtract the mean from each of n values. Sum the squared deviations to get S. For each directed neighbour link multiply the two deviations. Sum those products to get P and count the links to get W. Then I = (n ÷ W) × (P ÷ S). A constant grid has S = 0, so I is undefined.
@@ -322,6 +400,14 @@ For a tiny map you can enumerate every distinct arrangement. For a large map use
 ### Interpret the limits
 
 A regional trend can make neighbouring places similar. So can shared measurement errors or a common environmental process. A global index does not locate individual clusters or establish a cause. Look at the map and test alternative neighbourhood definitions.
+
+### Read a Moran scatterplot
+
+Take the deviations from the mean at four sites on a line, [−1, −1, +1, +1]. Give every row of the neighbour matrix a total weight of one. The two ends each have a single neighbour. The middle sites average two neighbours with opposite signs. The lag of the deviations is [−1, 0, 0, +1].
+
+Plot each deviation horizontally and its lag vertically. The first site appears at (−1, −1), the last at (1, 1). The other two sit on the horizontal axis. In the upper-right and lower-left quadrants, the site and its lag share the same sign. In the other two, their signs differ.
+
+Fit a line through zero. Its slope is the sum of deviation times lag divided by the sum of squared deviations. Here that is 2 ÷ 4 = 0.5. With row weights summing to one and no isolated sites, the total weight equals the number of sites, so this slope gives Moran’s I. The lab uses binary weights. Changing the weights changes the result.
 
 **Worked example** Put four sites on a line with neighbour pairs 1–2, 2–3 and 3–4. For values [1,1,3,3] the deviations are [−1,−1,1,1]. The three products are +1, −1, +1. Count both directions, giving W = 6 and P = 2. All four squared deviations equal 1, so S = 4. The result is (4 ÷ 6) × (2 ÷ 4) = ⅓.
 
@@ -395,6 +481,22 @@ The average is (4 × 0 + 2 × (−1)) ÷ 6 = −1/3. Four of six arrangements ar
 
 </details>
 
+**Challenge** A site has a deviation of +4 and its weighted neighbours have a mean deviation of −2. What does its point in a Moran scatterplot tell you?
+
+- A. The site is above average and its neighbourhood is below average
+- B. The site and its neighbours are both above average
+- C. The whole region has negative spatial autocorrelation
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** The point lies at (4, −2) in the lower-right quadrant. The local product is negative. The sign of the global statistic depends on the other sites too.
+
+- **If you chose B** Read the two axes separately. A negative lag of deviations means the neighbourhood average is below the overall mean.
+- **If you chose C** The local product contributes to the global sum. Other sites may have positive products of larger magnitude.
+
+</details>
+
 ## 05 · Interpolation and distance
 
 Interpolation estimates a value between observations. In inverse-distance weighting, or IDW, the influence of each sample decreases with distance raised to a chosen power. Divide by the sum of weights. Handle a query exactly on a measured point explicitly to avoid division by zero. A higher power concentrates influence locally.
@@ -416,6 +518,14 @@ When a target coincides with one station, return its measurement directly. If se
 ### Check a prediction with a hidden station
 
 Hide one measurement, predict it from the others and subtract the prediction from the observation. Repeat for each station. This is leave-one-out validation. A good fit at the original points tells you very little about an exact interpolator. The held-out checks show how well it predicts away from those points.
+
+### Measure how pairs differ with distance
+
+Before choosing an interpolation rule, ask whether nearby gauges tend to agree. Consider four stations on a line one kilometre apart. Their daily rainfall amounts are 10, 12, 14 and 16 mm. Every pair one kilometre apart differs by 2 mm. Every pair two kilometres apart differs by 4 mm.
+
+For each distance, square each pair’s difference, average the squares and divide by two. This gives an empirical semivariance. At one kilometre it is 2 mm². At two kilometres it is 8 mm². At three kilometres the only pair differs by 6 mm, giving 18 mm². Plot these values against distance to make a simple empirical semivariogram.
+
+Notice that the longest distance has only one pair. Also notice the steady increase in rainfall from one end of the line to the other. A broad trend can produce rising differences. In a two-dimensional survey check pairs in different directions, and inspect the map for trends before choosing a model.
 
 **Worked example** Two stations record 10 and 30 mm at distances of 1 and 2 km. At power one, weights are 1 and 0.5. The estimate is (10 + 15) ÷ 1.5 ≈ 16.67 mm. At power two the weights are 1 and 1 ÷ 2² = 0.25. The result is (10 + 7.5) ÷ 1.25 = 14 mm.
 
@@ -490,6 +600,22 @@ Power one gives (2 × 12 + 24) ÷ 3 = 16 mm. Power two gives (4 × 12 + 24) ÷ 5
 
 </details>
 
+**Challenge** At a given separation two pairs of stations have rainfall differences of 2 and 6 mm. What is the empirical semivariance for that separation?
+
+- A. 8 mm²
+- B. 10 mm²
+- C. 20 mm²
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The squared differences are 4 and 36. Their mean is 20, and half of that is 10 mm². The squared unit belongs to the semivariance.
+
+- **If you chose A** Squaring the mean difference loses the variation between pairs. Square each difference before finding their average.
+- **If you chose C** This is the mean squared difference. The semivariance uses half that quantity.
+
+</details>
+
 ## 06 · Changing boundaries, changing results
 
 Aggregating the same observations into different regions can change patterns and correlations. This is the modifiable areal unit problem (MAUP). A scale effect comes from changing group size. A zoning effect arises from redrawing groups at a similar size. A robust analysis tests several reasonable choices and explains the intended decision unit.
@@ -511,6 +637,14 @@ The difference matters when a planner changes district boundaries. A rate based 
 A district with a high share of renters and a high share of bus riders does not establish that its renters use the bus. To answer that question, you need observations linking the two characteristics for the same people. This mistake is called the ecological fallacy.
 
 A comparison across maps can still reveal which decisions depend on the boundaries. If a funding rule selects different places under two reasonable districts, describe that sensitivity to the decision maker.
+
+### What can a district total tell us about an individual?
+
+A district has 100 residents in a classroom survey. Sixty are renters and 50 use the bus. How many people belong to both groups? Start by placing as many bus riders as possible among the 40 people who do not rent. At least ten riders must then be renters.
+
+For the largest possible overlap, put all 50 riders among the 60 renters. The number of renters who ride the bus can be anywhere from ten to 50. Both extremes satisfy the published totals. They imply very different answers to a question about travel among renters.
+
+This is one way to see the ecological fallacy, the temptation to infer individual relationships from group statistics. A map of many districts can show an interesting relationship between two district shares. To study individual behaviour, seek evidence that links the two characteristics for the same people, with an appropriate privacy review.
 
 **Worked example** In a two-by-two grid, the top row has values 2 and 2, the bottom 8 and 8. Grouping by rows produces means of 2 and 8. Grouping by columns produces 5 and 5. Both partitions use two regions with equal area.
 
@@ -586,6 +720,22 @@ Northwest has 40% and Northeast 20%, so both qualify. Southwest and Southeast ea
 
 </details>
 
+**Challenge** A group of 100 people includes 70 cyclists and 60 people who live near a station. What is the smallest possible number who belong to both groups?
+
+- A. 0
+- B. 60
+- C. 30
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** At most 30 of the 60 people living near a station can be non-cyclists. The other 30 must be cyclists. The totals establish this lower bound without identifying particular people.
+
+- **If you chose A** There are only 30 non-cyclists. Try placing all 60 people who live near a station in that group.
+- **If you chose B** This is the largest possible overlap. For the smallest, place as many people as possible outside the cycling group.
+
+</details>
+
 ## 07 · Training and testing across space
 
 A prediction model can look impressive when neighbouring samples share local conditions. A random split may place nearly identical sites in training and testing. Spatial blocking holds out whole areas to test transfer to unfamiliar places. Choose a split that resembles how predictions will be used and fit preprocessing only on training data.
@@ -607,6 +757,14 @@ Fit a scaling rule on training observations and apply the same rule to the test 
 ### Inspect the distance to the training data
 
 A boundary between two blocks can split two nearly identical neighbouring sites. If the target is far from the nearest known observation, a gap between the training and test areas may be appropriate. A larger gap also leaves less training data. Report the distances actually tested and where the errors are largest.
+
+### Give the model a simple rival
+
+A temperature model has a mean absolute error of 2°C in a held-out valley. Is that useful? A simpler model might use the same prediction for every site. Compare both on exactly the same held-out observations before deciding whether the extra inputs help.
+
+Suppose the mean temperature in the training valleys is 15°C. Three held-out readings are 12, 18 and 21°C. A constant prediction of 15°C gives absolute errors of 3, 3 and 6°C, averaging 4°C. The more complex model halves that error in this valley.
+
+Repeat the comparison in each fold. Recompute the simple prediction from the training data for that fold alone. A baseline that uses the held-out valley’s own mean would rely on the measurements you are trying to predict. If you expect a new valley to have a different elevation, also try a baseline based on elevation.
 
 **Worked example** With 100 measurements from ten fields, a random split can put samples from every field in both sets. Holding out two entire fields better tests a claim about predicting in a new field. It may give a larger error and a more relevant estimate.
 
@@ -681,6 +839,22 @@ A new valley supplies no observed temperatures for that mean. Using its test obs
 
 </details>
 
+**Challenge** A model has mean absolute error 2.4°C on new sites. A simple baseline has error 3.0°C on those same sites. What is the reduction relative to the baseline?
+
+- A. 0.6%
+- B. 20%
+- C. 80%
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The error falls by 3.0 − 2.4 = 0.6°C, which is 0.6 ÷ 3.0 = 20% of the baseline error. The result describes these tested sites.
+
+- **If you chose A** The difference is 0.6°C. Divide by the original error to convert that difference into a fraction.
+- **If you chose C** That is the fraction of the baseline error that remains. The reduction is the complementary share.
+
+</details>
+
 ## 08 · Error maps and uncertainty
 
 A residual is an observed value minus a prediction under the convention used here. For mean absolute error (MAE), drop the signs and average. For root mean squared error (RMSE), square each residual, average those squares and take the square root. Both report the original unit. RMSE puts extra weight on large errors. A map of signed residuals can reveal a systematic regional bias even when the average error across the study area is near zero.
@@ -711,6 +885,14 @@ const mae = mean(errors.map(x => Math.abs(x)))
 const rmse = Math.sqrt(mean(errors.map(x => x ** 2)))
 console.log(bias, mae, rmse)
 ```
+
+### Find the places a good average overlooks
+
+A team produces 90% prediction intervals for temperature. In a test of 100 locations, 90 observations fall within their intervals. There are 80 inland locations and 20 on the coast. Every inland observation is covered, but only ten coastal observations are covered.
+
+The overall coverage is 90%. The local rates are 100% inland and 50% near the sea. A user planning field visits near the coast would want to know about the local failures. Map the misses and compare the width of the intervals at both sets of locations.
+
+Next examine the direction of the errors. If all the coastal observations fall below the lower bound, the predictions may be too high there. If the misses occur on both sides, the intervals could be too narrow. These are clues to investigate on fresh data. The counts alone cannot identify the cause.
 
 **Worked example** Errors of −2, −2, +2 and +2 have mean zero and mean absolute error 2. If the negative values cluster along the coast, the model is consistently too high there. Investigate missing coastal processes or sampling differences.
 
@@ -783,5 +965,21 @@ Three observations fall inside, including both coastal values on the lower endpo
 
 - **If you chose A** Try an observed 17°C. What prediction would you subtract from 17 to get −3?
 - **If you chose B** Errors elsewhere might cancel the coastal average in a regional total. Focus on the repeated sign within the coast.
+
+</details>
+
+**Challenge** In a validation set, 9 of 10 mountain observations and 72 of 90 valley observations fall in their intervals. What are the overall and mountain coverage rates?
+
+- A. 85% overall and 90% in the mountains
+- B. 81% overall and 90% in the mountains
+- C. 81% overall and 9% in the mountains
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** There are 9 + 72 = 81 covered observations out of 100. Within the mountains the rate is 9 ÷ 10 = 90%. The small mountain sample gives a less precise estimate.
+
+- **If you chose A** This averages two group percentages equally. The valley contains nine times as many observations as the mountains.
+- **If you chose C** Nine covered mountain observations contribute nine percentage points to the whole sample. For mountain coverage alone, divide by the ten mountain observations.
 
 </details>
