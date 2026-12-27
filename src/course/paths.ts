@@ -377,6 +377,18 @@ export const paths = [
         'Geographic Data Science with Python · Global spatial autocorrelation',
         'https://geographicdata.science/book/notebooks/06_spatial_autocorrelation.html',
       ],
+      [
+        'Esri · Inverse-distance weighting',
+        'https://pro.arcgis.com/en/pro-app/latest/help/analysis/geostatistical-analyst/how-inverse-distance-weighted-interpolation-works.htm',
+      ],
+      [
+        'scikit-learn · Grouped validation',
+        'https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html',
+      ],
+      [
+        'scikit-learn · Avoiding data leakage',
+        'https://scikit-learn.org/stable/common_pitfalls.html',
+      ],
     ],
   },
   {

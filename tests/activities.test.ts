@@ -100,6 +100,15 @@ test('pixel, site and sample activities distinguish order, missingness and spati
   checkText('gis-07', ...[100, 20].map((cell) => gridCoverage(260, cell, true).area / 1e4 + ' ha'))
   checkText('sensing-02', ndvi(60, 21)!.toFixed(3), ndvi(6, 3)!.toFixed(3))
   checkText('sensing-05', ndvi(63, 29)!.toFixed(3))
+  const permutations = []
+  for (let a = 0; a < 4; a++) {
+    for (let b = a + 1; b < 4; b++) {
+      const values = [1, 1, 1, 1]
+      values[a] = values[b] = 3
+      permutations.push(moran(values, false).index)
+    }
+  }
+  assert.deepEqual(permutations, [0, 0, -1, -1, 0, 0])
   for (const cells of [
     [0, 1, 6, 7],
     [0, 5, 30, 35],
