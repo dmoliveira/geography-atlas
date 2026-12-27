@@ -94,7 +94,10 @@ export const paths = [
         'NASA · Meanders of the Juruá',
         'https://science.nasa.gov/earth/earth-observatory/the-many-meanders-of-the-jurua-145819/',
       ],
-      ['USGS · Measuring channel sinuosity', 'https://pubs.usgs.gov/wri/1993/4032/report.pdf#page=10'],
+      [
+        'USGS · Measuring channel sinuosity',
+        'https://pubs.usgs.gov/wri/1993/4032/report.pdf#page=10',
+      ],
       [
         'National Park Service · Lateral and medial moraines',
         'https://www.nps.gov/articles/lateralmedialmoraines.htm',
@@ -266,17 +269,18 @@ export const paths = [
       ],
       ['GPS.gov · Trilateration', 'https://www.gps.gov/trilateration'],
       ['GPS.gov · Accuracy', 'https://www.gps.gov/gps-accuracy'],
-      ['PROJ · Earth-centred coordinates', 'https://proj.org/en/stable/operations/conversions/cart.html'],
+      [
+        'PROJ · Earth-centred coordinates',
+        'https://proj.org/en/stable/operations/conversions/cart.html',
+      ],
       [
         'NOAA · Measuring relative positions',
         'https://www.ngs.noaa.gov/PUBS_LIB/NGSRealTimeUserGuidelines.v2.0.4.pdf#page=60',
       ],
       ['USGS · Survey levelling', 'https://pubs.usgs.gov/tm/11d3/tm11d3.pdf#page=12'],
-      [
-        'NIST · Combining uncertainty',
-        'https://physics.nist.gov/cuu/Uncertainty/combination.html',
-      ],
+      ['NIST · Combining uncertainty', 'https://physics.nist.gov/cuu/Uncertainty/combination.html'],
       ['NGA · WGS 84 parameters', 'https://earth-info.nga.mil/?action=wgs84&dir=wgs84'],
+      ['EPSG 7030 · WGS 84 ellipsoid', 'https://epsg.io/7030-ellipsoid'],
       [
         'PROJ · Geodetic and geocentric latitude',
         'https://proj.org/en/stable/operations/conversions/geoc.html',
@@ -381,12 +385,18 @@ export const paths = [
         'USGS · Thermal band sampling',
         'https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites',
       ],
-      ['NASA · Modified water index', 'https://science.data.nasa.gov/disasters/data-gallery/landsat-mndwi'],
+      [
+        'NASA · Modified water index',
+        'https://science.data.nasa.gov/disasters/data-gallery/landsat-mndwi',
+      ],
       [
         'USGS · Normalized Burn Ratio',
         'https://www.usgs.gov/landsat-missions/landsat-normalized-burn-ratio',
       ],
-      ['USGS · Differenced burn indices', 'https://burnseverity.cr.usgs.gov/ravg/background-products-applications'],
+      [
+        'USGS · Differenced burn indices',
+        'https://burnseverity.cr.usgs.gov/ravg/background-products-applications',
+      ],
       [
         'USGS · Landsat scale factors and fill values',
         'https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products',
@@ -530,8 +540,14 @@ export const paths = [
         'https://grass.osgeo.org/grass-stable/manuals/r.watershed.html',
       ],
       ['GRASS · Visibility', 'https://grass.osgeo.org/grass-stable/manuals/r.viewshed.html'],
-      ['Esri · Breaklines in a triangulated surface', 'https://doc.esri.com/en/arcgis-pro/latest/help/data/tin/tin-editing-basics.html'],
-      ['Esri · Curvature in visibility analysis', 'https://pro.arcgis.com/en/pro-app/3.3/tool-reference/3d-analyst/using-viewshed-and-observer-points-for-visibility-analysis.htm'],
+      [
+        'Esri · Breaklines in a triangulated surface',
+        'https://doc.esri.com/en/arcgis-pro/latest/help/data/tin/tin-editing-basics.html',
+      ],
+      [
+        'Esri · Curvature in visibility analysis',
+        'https://doc.esri.com/en/arcgis-pro/latest/tool-reference/3d-analyst/how-line-of-sight-works.html',
+      ],
       [
         'USGS · From lidar to a terrain model',
         'https://www.usgs.gov/faqs/what-difference-between-lidar-data-and-a-digital-elevation-model-dem',
