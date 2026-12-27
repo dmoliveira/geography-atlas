@@ -174,6 +174,33 @@ test('feedback follows the chosen meaning after review positions rotate', async 
   expect(recordAfter.done).toContain(lesson)
 })
 
+test('a challenge can be practised independently and comes back in the second review', async ({
+  page,
+}) => {
+  await page.goto('./#/' + lesson)
+  await button(page, /scale bar on each map/).click()
+  const before = await record(page)
+  await button(page, 'Try a challenge').click()
+  await button(page, /Enlarge the plan/).click()
+  await expect(page.locator('.feedback p')).toContainText('left out')
+  await button(page, /Mark the crossing/).click()
+  await expect(page.locator('.feedback.yes p')).toContainText('labelled connection')
+  expect(await record(page)).toEqual(before)
+  await button(page, 'Back to quick check').click()
+  await expect(page.locator('.feedback p')).toContainText('converts a drawn length')
+
+  const now = Date.now()
+  const learned = answer(blank(), lesson, true, now - 12 * 86400000)
+  await seed(page, answer(learned, lesson, true, now - 10 * 86400000))
+  await page.goto('./#/review')
+  const options = page.locator('.options button')
+  await expect(options.first()).toContainText('Mark the crossing')
+  await options.first().click()
+  await expect(page.locator('.feedback.yes p')).toContainText('labelled connection')
+  await expect(options.first()).toContainText('Mark the crossing')
+  expect((await record(page)).reviews[lesson].step).toBe(2)
+})
+
 test('an open journal updates when a missed review is due', async ({ page }) => {
   const now = Date.UTC(2026, 3, 15, 12)
   await page.clock.install({ time: now })

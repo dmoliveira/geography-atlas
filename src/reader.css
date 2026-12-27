@@ -450,6 +450,11 @@ input::placeholder {
 .share-panel p {
   font-size: 15px;
 }
+.quiz.panel .between {
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-bottom: 0;
+}
 .quiz.panel .minor {
   font-size: clamp(19px, 1.7vw, 25px);
   line-height: 1.32;

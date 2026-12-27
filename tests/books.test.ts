@@ -29,6 +29,16 @@ test('chapters have distinct titles, eight stable lesson numbers and complete an
     for (const l of lessons) {
       assert(!titles.has(l.title), l.title)
       assert(!checks.has(l.question), l.question)
+      if (l.challenge) {
+        const { question, choices, answer, feedback } = l.challenge
+        assert(question !== l.question && !checks.has(question), l.id)
+        assert(choices[answer] && feedback.length === 3, l.id)
+        assert(
+          feedback.every((note) => note.length >= 24 && !note.includes('**')),
+          l.id,
+        )
+        checks.add(question)
+      }
       assert(!problems.has(l.problem.title), l.id)
       problems.add(l.problem.title)
       for (const step of l.problem.steps) {
@@ -106,6 +116,12 @@ test('refuse malformed answers and unstable numbers', () => {
     book.replace('https://dmoliveira.github.io', 'https://example.org'),
     book.replace('Check your observation', 'Look'),
     book.replace('**Quick check**', ''),
+    book.replace('**Challenge**', '**Quick check**'),
+    book.replace(
+      '- A. Draw a thinner line between the platforms',
+      '- D. Draw a thinner line between the platforms',
+    ),
+    book.replace('**B.** A person needs', '**A.** A person needs'),
     book.replace('- **If you chose A**', '- **If you chose B**'),
     book.replace(/- \*\*If you chose C\*\* [^\n]+/, ''),
     book.replace(/- \*\*If you chose A\*\* [^\n]+/, '- **If you chose A** '),

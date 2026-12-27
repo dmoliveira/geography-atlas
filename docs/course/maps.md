@@ -26,6 +26,14 @@ Trace route A with a finger. It takes you very close to the library. Now follow 
 
 Two lines can cross on paper at a bridge. From above, the road and the railway share a point. A person on the bridge cannot step directly onto a train below. A map of possible journeys needs both the crossing and the information about whether people can change routes there. Trace B or C on the campus map and watch which connections change when the gate moves.
 
+### Make a crowded map legible
+
+A station map needs to show a lift, a staircase and a ticket office packed into a space a few metres wide. If all three symbols overlap, a traveller might find the right building and still take the wrong entrance. Begin by writing the decision the traveller has to make. Someone with a suitcase needs the step-free connection before they need the locations of the shops.
+
+Try a small inset. Draw the whole station on one sheet and mark the crowded corner with a thin rectangle. Enlarge that rectangle beside the main plan. Give the inset its own scale bar and repeat one unmistakable landmark on both drawings. Label each end of the lift so a reader can tell which floors it joins.
+
+Test the map with a partner. Cover the labels and ask them to find the lift, the staircase and a closed door. If they confuse two symbols, change a shape or line pattern. A map that still works in a black-and-white photocopy is much easier to share.
+
 **Worked example** On the campus sketch, a green line is a path, a dotted grey line marks a fence and a square marks a gate. The short path A stops at the fence. With the gate in the east, path B reaches the door in three legs of 120, 70 and 60 m. That makes a 250 m walk. Move the gate west. Which part of your route has to change?
 
 **Try it** Sketch a bus stop south of a fenced library, with a gate to the east. Add two paths, one of which stops at the fence. Mark the entrance and draw a legend for paths, fences, gates and doors. Ask someone to trace the route using only the drawing.
@@ -105,6 +113,22 @@ The shortest recorded walk still available uses the west gate, at 135 m. It incl
 
 </details>
 
+**Challenge** A station plan leaves out the footbridge between two platforms. A passenger sees a blank space where they expected a crossing. Which edit would help them decide whether they can cross?
+
+- A. Draw a thinner line between the platforms
+- B. Mark the crossing and label the floors it connects
+- C. Enlarge the plan until the gap is wider
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** A person needs to know whether the bridge connects their platform to the other one. A labelled connection gives them a route they can trace. The blank area alone could reflect the mapmaker’s choice of detail.
+
+- **If you chose A** A thin line can mean many things. How could a traveller tell whether it represents a route they can use?
+- **If you chose C** Enlarging the same image makes gaps more visible. It cannot recover a feature that was left out.
+
+</details>
+
 ## 02 · Latitude and longitude
 
 Stretch a string around the equator. Latitude measures angular position north or south of that circle, from 0° to 90° in either direction. Lines joining the poles are called meridians. Longitude measures how far east or west you are from the prime meridian near Greenwich, up to 180°. Give south and west a minus sign in signed decimal degrees. Lines of constant latitude are called parallels. They get shorter as you move towards a pole.
@@ -130,6 +154,21 @@ The numbers also carry a clue about precision. Near the equator, one degree of l
 A person may say latitude first. In a GeoJSON point, the first number gives the east–west position and the second gives the north–south position. A quick check is to ask which number can legitimately reach 150°. Only longitude can. When both magnitudes are below 90°, check a known landmark or the expected region as well.
 
 Keep the name of the coordinate system and the order with your data. In this course the globe uses geographic coordinates in decimal degrees. In a local engineering drawing a pair of numbers could instead measure metres from a survey marker. Knowing the units helps you choose the right interpretation before plotting anything.
+
+### Catch a swapped pair before drawing it
+
+A range check can catch a latitude of 113°. What happens when the numbers are 40 and 70? Each is a possible latitude and each is a possible longitude. A point can pass the check and land thousands of kilometres from the field team.
+
+Write down the bounds of the survey area before importing the file. Imagine a survey rectangle from 72° W to 68° W and from 38° N to 42° N. In signed degrees the west edge is −72 and the east edge is −68. The larger number lies farther east, even though both places are west of Greenwich.
+
+The small test below expects longitude first. Swap the two entries in the second row and check whether all three points now lie inside. The bounds include their edges. This is a screening test for this particular rectangle. A point outside it needs a closer look because the survey area itself could be wrong.
+
+```js
+const points = [[-70, 40], [40, -70], [-72, 42]]
+const inSurvey = ([lon, lat]) =>
+  lon >= -72 && lon <= -68 && lat >= 38 && lat <= 42
+console.log(points.map(inSurvey)) // [true, false, true]
+```
 
 **Worked example** An approximate location for Sydney is 33.87° S, 151.21° E. In latitude-first notation that becomes (−33.87, 151.21). GeoJSON stores the same point as [151.21, −33.87]. Always label the order when passing a pair to software.
 
@@ -204,6 +243,22 @@ Subtract the signed values. The difference is 0.25 − (−0.50) = 0.75°, or ab
 
 </details>
 
+**Challenge** A GeoJSON file for the same survey contains [39, −71]. The original card says 39° N, 71° W. Which position belongs in the file?
+
+- A. [−39, 71]
+- B. [39, −71]
+- C. [−71, 39]
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The west longitude becomes −71 and goes first. The north latitude becomes +39 and goes second. Both fall inside the stated rectangle, which is useful evidence that the correction matches the survey.
+
+- **If you chose A** Assign the negative sign to the western coordinate. Which measurement on the card describes east or west?
+- **If you chose B** Both numbers pass the global range check. Plot this pair longitude first and ask which hemisphere its latitude puts it in.
+
+</details>
+
 ## 03 · Direction and bearings
 
 A bearing is an angle measured clockwise from a stated north. In this lesson use true north, the direction towards the geographic North Pole. East is 90°, south 180° and west 270°. The top of a drawing can point in any direction. On local plans with parallel north lines, turn a route around by adding 180° and wrapping past 360°.
@@ -227,6 +282,14 @@ The same idea works in reverse. To find a compass direction for a known true bea
 ### Follow the turns
 
 A heading is measured from north. A turn is measured from your current heading. A walker facing 330° who turns 60° right faces 30°. A walker who then turns 90° left faces 300°. Both calculations cross north. For a return journey on a small flat plan, walk the legs in reverse order, reversing the bearing of each leg.
+
+### How far off course is one degree?
+
+Two people start at the same post and each walks 100 m on a straight line. One heads due north and the other takes a bearing of 1°. Draw their tracks as the two long sides of a very narrow triangle. The wider the angle or the longer the walk, the greater the separation.
+
+To estimate the sideways error, drop a perpendicular from the second walker to the north line. The sine of 1° is about 0.01745. Multiply by 100 m to get about 1.75 m to the east. The walker still covers nearly 100 m towards the north. A distance check by itself can miss the sideways error.
+
+For a drawing that stops at a gate, compare that error with the opening. A two-metre opening centred on the intended line extends only a metre to each side. Even this small angular error could send a walker into the fence. A second landmark near the gate could help them correct course.
 
 **Worked example** For a short straight section with bearing 310°, the return bearing is 310° + 180° = 490°, then 490° − 360° = 130°. Magnetic north, true north and grid north can differ. A field survey records the reference used.
 
@@ -302,6 +365,22 @@ All four sides rotate by the same 10° and opposite legs still cancel. The line 
 
 </details>
 
+**Challenge** A surveyor needs to project a straight line 200 m due north on a local grid. The instrument points 2° west of north. The sine of 2° is about 0.035. Where does the line end relative to the intended north line?
+
+- A. About 7 m west
+- B. About 7 m east
+- C. About 200 m west
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** The sideways component is 200 × sin(2°), about 7 m. The direction follows the side of north on which the ray lies. The instrument points west of the intended line.
+
+- **If you chose B** The magnitude is reasonable. Draw a north arrow and place the ray on the side indicated by the instrument reading.
+- **If you chose C** The full distance is the length of the sloping side of the triangle. The sideways component comes from the short side perpendicular to north.
+
+</details>
+
 ## 04 · Scale and ground distance
 
 A scale of 1 in 25,000, often printed as 1∶25,000, means one unit on a printed map represents 25,000 of the same unit on the ground. A large-scale map such as 1 in 5,000 shows a smaller area in greater detail than a small-scale map such as 1 in 1,000,000 at the same paper size. Measure a curved route in short pieces and keep the units visible.
@@ -325,6 +404,14 @@ Imagine a footpath 2 m wide. At 1 in 5,000 its width on paper is 0.4 mm. At 1 in
 A scale bar works because it stretches with the map. If a 1 km bar measures 4 cm on the original and 2 cm on a reduced copy, a route twice as long as the bar still covers 2 km. A written fraction copied unchanged now gives the wrong answer.
 
 A phone screen can change scale with every pinch. A printed scale label in a screenshot may describe the original view. Measure against a bar in the same image. If the image was stretched in just one direction, even that bar will only work reliably along its own axis.
+
+### From a square on paper to a field
+
+A map shows a rectangular garden 3 cm long and 2 cm wide. Its scale is 1 in 5,000. The question is how much grass the grounds team will have to cover. Start with the two lengths. Each centimetre stands for 50 m, so the sides are 150 m and 100 m. Their product is 15,000 square metres, or 1.5 hectares.
+
+Now work from the paper area. There are six square centimetres on the sheet. A single square centimetre stands for a square with two 50 m sides, or 2,500 square metres. Six of those give the same answer. An area calculation needs the length conversion twice.
+
+You can estimate the area of a curved garden by laying a grid over it. Count complete squares and estimate the fractions around the rim. Repeat with a finer grid. Record the cell size and the rule for partial squares so another person can compare their estimate.
 
 **Worked example** At 1 in 25,000, 4 cm represents 100,000 cm. Divide by 100 for metres and by 1,000 again for kilometres. The result is 1 km horizontally. A steep trail can be longer than its plan view.
 
@@ -400,6 +487,22 @@ One millimetre represents 20 m. If all three errors have the same sign, the tota
 
 </details>
 
+**Challenge** A square garden covers 4 cm² on a 1 in 10,000 plan. One hectare is 10,000 m². What ground area does the garden occupy?
+
+- A. 0.04 hectares
+- B. 4 hectares
+- C. 40 hectares
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** Each centimetre represents 100 m. Each square centimetre therefore represents 100 × 100 = 10,000 m². Four such squares cover 40,000 m², which is four hectares.
+
+- **If you chose A** Look at the units first. A centimetre represents 100 metres here. How many square metres fit inside a square of that width?
+- **If you chose C** Check the conversion by measuring a side. A four-square-centimetre square has sides of two centimetres each.
+
+</details>
+
 ## 05 · Contours and relief
 
 A contour connects points of equal elevation relative to a stated height reference. Neighbouring standard contours differ by the contour interval. Closely spaced lines mark a steep slope when the map scale and interval are constant. Widely spaced lines mark gentler terrain. A closed loop can enclose a summit or a depression, so inspect the labels and any inward ticks.
@@ -423,6 +526,14 @@ Try drawing three nested V shapes with their tips pointing north. Give the north
 Lay a strip of paper between two places and mark every contour crossing, including repeated crossings of the same line. On a graph, put horizontal distance along the bottom and height up the side. Transfer the marks to the graph and connect them. This profile makes a descent between two climbs visible.
 
 If 1 cm represents 100 m horizontally but just 20 m vertically, the profile stretches relief by a factor of five. A gentle hill can look dramatic. Calculate the grade with ground units before comparing two drawings.
+
+### Count every climb on a walk
+
+A trail starts at 100 m, climbs to 160 m, dips to 120 m and ends at 180 m. The end is 80 m higher than the start. A walker who wants to estimate the work involved in climbing needs a different quantity, the total ascent.
+
+Read the profile from left to right. The first climb adds 60 m. The descent contributes nothing to ascent. The last climb adds another 60 m. That gives 120 m of ascent and 40 m of descent. Subtract descent from ascent to recover the 80 m net change. This check can catch a missed descent or a reversed pair of elevations.
+
+Try walking the same profile backwards on paper. The former descents become climbs. The two directions have different totals. A contour map that misses small undulations can underestimate both totals, so write down how closely you sampled the path.
 
 **Worked example** A path crosses contours labelled 200, 220, 240 and 260 m over 600 horizontal metres. There are three intervals. The net grade is 60 ÷ 600 = 0.10, or 10%. A path that dips between crossings may involve more climbing.
 
@@ -499,6 +610,22 @@ Between 300 and 500 m the trail now climbs 10 m and drops 30 m. Total recorded a
 
 </details>
 
+**Challenge** A route passes heights of 90, 130, 110 and 145 m in order. What is the total ascent along that profile as drawn?
+
+- A. 55 m
+- B. 95 m
+- C. 75 m
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The two climbs contribute 40 m and 35 m. The descent is 20 m. As a check, 75 − 20 = 55 m, which matches the net rise from 90 to 145 m.
+
+- **If you chose A** This is the difference between the endpoints. Include the climb needed to regain the height lost in the middle.
+- **If you chose B** This counts all the vertical movement. Identify the downhill part and leave it out of the ascent total.
+
+</details>
+
 ## 06 · Why projections distort
 
 Peel an orange and try to flatten the skin. A map projection faces a similar problem. It converts a curved surface to a plane, changing some combination of area, shape, distance and direction. Equal-area projections preserve area ratios. A conformal projection preserves local angles. Look at the meridians. They meet at the poles on a globe. If a map draws them as parallel lines with fixed spacing, an east–west stretch of land near a pole must expand to fill the gap.
@@ -522,6 +649,14 @@ Now try drawing the poles. At 90°, the length of a parallel shrinks to zero. To
 ### Ask what the colours measure
 
 If a map colours countries by population, a larger shape can attract more attention even when it has fewer residents. Check the legend for whether the colours mean counts or people per square kilometre. Then ask how the projection affects the amount of ink devoted to each country. Changing the projection can improve the area comparison while leaving the values in the data table untouched.
+
+### Put the question at the centre
+
+Imagine a radio operator who wants to know how far each station is from a single base. On an azimuthal equidistant map centred on that base, the distance from the centre to any point has the same scale. The direction from the centre also gives the initial bearing on the globe. Distance rings around the operator now tell a useful story.
+
+Draw two stations on the same ring, one due north and one due east of the centre. They are equally far from the operator. Could you measure the distance between the stations with the same scale bar? The line joining them misses the centre. The projection promises a distance along the radial lines, so the shortcut is unreliable.
+
+Change the question to a list of distances between many pairs. You could recalculate on the globe or centre a fresh projection on each origin. Label the centre on every map so a reader knows which measurements the scale supports.
 
 **Worked example** At 60° north a parallel is half as long as the equator. Mercator draws both across the full map width, doubling the local east–west scale there. To preserve angles it also doubles the north–south scale. A small ground square then covers 2 × 2 = 4 times the map area of its equatorial twin. On a sphere the local length multiplier is 1 ÷ cos(latitude).
 
@@ -596,6 +731,22 @@ Equal-area mapping gives a fair visual comparison of plot areas. It can still ch
 
 </details>
 
+**Challenge** A distance map centred on Quito places two towns 600 km from the centre. What follows from the projection alone?
+
+- A. Both towns are equally far from Quito
+- B. The towns are 1,200 km apart
+- C. The towns occupy equal areas
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** A radial distance on an azimuthal equidistant map measures separation from its centre. The towns could be close together or widely separated along the ring, so their mutual distance needs another calculation.
+
+- **If you chose B** Adding the radii assumes a particular arrangement. Try putting the towns next to each other on the same ring.
+- **If you chose C** Equal distance rings locate points relative to a centre. To compare the size of the towns, you need their boundaries and a suitable area calculation.
+
+</details>
+
 ## 07 · Longitude, time and the date line
 
 Earth turns about 360° relative to the Sun in 24 hours. That gives a useful mean solar-time estimate of four minutes per degree. Places farther east generally reach solar noon earlier. Civil time is a social convention. Boundaries bend around regions and governments can change their clocks. For schedules store an instant and the named time zone.
@@ -621,6 +772,14 @@ The International Date Line follows a separate convention. Its route bends aroun
 For a meeting or a field log, first convert local times to Coordinated Universal Time, abbreviated UTC. An offset of UTC+03 means the local clock is three hours ahead. Subtract three hours to recover the instant. Then add the destination offset, carrying the date across midnight if needed.
 
 A named time zone carries rules about when the offset changes. A fixed offset records the difference at one instant. When comparing a year's worth of observations, keep the local date, the zone and the original UTC times. Otherwise a repeated clock hour can make two readings look like duplicates.
+
+### Make sense of a repeated clock reading
+
+A recorder stores 01:30 twice during a night when the clocks go back. A spreadsheet that removes duplicate local times may throw away a valid observation. Imagine that the first reading carries an offset of UTC+02 and the second carries UTC+01. In each case subtract the offset to recover the instant.
+
+On 25 October, 01:30 at UTC+02 is 23:30 UTC on 24 October. The same clock reading at UTC+01 is 00:30 UTC on 25 October. The two records are an hour apart. If the recorder keeps only a local timestamp, their correct order can be impossible to recover from the timestamp alone.
+
+A useful field log retains the original offset, the place and the converted time. Sort by the converted time, then group by local date when a question specifically concerns local days. These operations answer different questions.
 
 **Worked example** Two towns on 15° E and 45° E differ by 30° of longitude. At mean solar noon in the western town, the eastern solar clock is 30 × 4 = 120 minutes ahead. It reads 2 pm. Their legal clocks could still agree.
 
@@ -695,6 +854,22 @@ Monday 10:40 at UTC−11 is Monday 21:40 UTC. The wait is 25 minutes. Keep a ful
 
 </details>
 
+**Challenge** Two records read 01:10 on 6 April. One carries UTC+11 and the other UTC+10. Which came first?
+
+- A. The record at UTC+10, by one hour
+- B. The record at UTC+11, by one hour
+- C. They describe the same instant
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** Subtracting 11 hours gives 14:10 UTC on 5 April. Subtracting ten gives 15:10 on that date. The local clock shows the same digits at two instants separated by an hour.
+
+- **If you chose A** Work backwards from 01:10 twice. Subtracting a larger positive offset moves the instant farther back.
+- **If you chose C** Matching local clock values can hide a change of offset. Compare the two UTC dates and times before merging records.
+
+</details>
+
 ## 08 · Distance on a globe
 
 On a sphere the shortest surface path between two non-opposite points follows the shorter arc of a great circle. Imagine cutting the sphere with a plane through its centre and both points. The edge of that cut is the circle. A straight ruler line on a flat map can follow a longer route. At opposite points there are many equally short arcs.
@@ -720,6 +895,23 @@ For two points on the same meridian you can subtract latitudes to get the angle.
 The lab uses the haversine formula. First convert the latitudes and the two coordinate differences to radians. Square the sine of half the latitude difference. Add the square of the sine of half the longitude difference, multiplied by the cosine of each latitude. Call that sum a.
 
 The central angle is twice the inverse sine of √a. The value of a lies between zero and one. In code, a tiny rounding error can push it just beyond that range. The lab limits the value before taking the square root and inverse sine. Test with two identical points, a quarter turn along the equator and opposite points. Those should give zero, a quarter circumference and a half circumference respectively.
+
+### Find a halfway point on the curved route
+
+A map programmer wants to put a marker halfway along an arc. Averaging two latitudes and two longitudes can put the marker on the wrong side of the world. The average of 179° E and 179° W is zero, even though the two meridians are neighbours across the map seam.
+
+For a route with both endpoints on the same northern parallel, imagine rotating the globe so their longitudes are equally spaced around zero. Represent each point by a unit vector from Earth’s centre. Their eastward components cancel. The north component of their average is sin(latitude) and the component in the equatorial plane along the middle meridian is cos(latitude) × cos(half the longitude gap).
+
+Those two components give the direction of the halfway point. The function atan2 returns its angle above the equatorial plane. Try a latitude of 60° and a gap of 90°. The marker sits at about 67.8° N. The code uses radians internally and assumes the two points are distinct and less than half a turn apart in longitude.
+
+```js
+const radians = Math.PI / 180
+const latitude = 60 * radians
+const halfGap = 45 * radians
+const north = Math.sin(latitude)
+const along = Math.cos(latitude) * Math.cos(halfGap)
+console.log((Math.atan2(north, along) / radians).toFixed(1)) // 67.8
+```
 
 **Worked example** A one-degree arc along a meridian has length 6,371 × π ÷ 180 ≈ 111.2 km using a spherical Earth of radius 6,371 km. A degree along the parallel at 60° latitude covers only about 55.6 km because that parallel has half the equatorial radius.
 
@@ -791,5 +983,21 @@ The first term is zero. The second is 0.5 × 0.5 × 0.5 = 0.125. Twice the inver
 
 - **If you chose B** A parallel maintains latitude. Only the equator is also a great circle. Compare your parallel estimate with the globe reading.
 - **If you chose C** Sketch the two endpoints on the northern half of the globe. The short arc between them moves closer to that pole midway.
+
+</details>
+
+**Challenge** Two points lie on the equator at 175° E and 175° W. Where is the midpoint of their shorter great-circle arc?
+
+- A. 0° latitude, 0° longitude
+- B. 5° N, 180° longitude
+- C. 0° latitude, 180° longitude
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The equator is a great circle. The short arc crosses the antimeridian and extends for ten degrees. Five degrees from either endpoint puts the marker at 180° on the equator.
+
+- **If you chose A** A simple arithmetic average puts you halfway along the long arc. Trace the ten-degree gap across the seam instead.
+- **If you chose B** Half the longitude gap is five degrees. Which coordinate changes while you move along the equator?
 
 </details>

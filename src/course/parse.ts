@@ -2,7 +2,14 @@ type Reading = { title: string; paragraphs: string[]; code?: string; language?: 
 type Step = { title: string; prompt: string; answer: string[] }
 type Problem = Reading & { columns: string[]; rows: string[][]; steps: Step[] }
 
-export interface Lesson {
+type Question = {
+  question: string
+  choices: string[]
+  answer: number
+  feedback: string[]
+}
+
+export interface Lesson extends Question {
   id: string
   path: string
   number: number
@@ -14,10 +21,7 @@ export interface Lesson {
   solution: string
   activity: { route: string; title: string; prompt: string; observation: string }
   problem: Problem
-  question: string
-  choices: string[]
-  answer: number
-  feedback: string[]
+  challenge?: Question
 }
 
 function readSections(blocks: string[], id: string) {
@@ -93,6 +97,42 @@ function readProblem(blocks: string[], id: string): Problem {
   return { ...intro[0], columns, rows, steps }
 }
 
+function readQuestion(blocks: string[], label: string, id: string): Question {
+  const fail = (): never => {
+    throw Error(id + ' has an invalid ' + label)
+  }
+  const [prompt, options, explain, reasoning, alternatives, end] = blocks
+  const prefix = '**' + label + '** '
+  if (
+    blocks.length !== 6 ||
+    !prompt.startsWith(prefix) ||
+    !prompt.slice(prefix.length).trim() ||
+    explain !== '<details>\n<summary>Answer and reasoning</summary>' ||
+    end !== '</details>'
+  )
+    return fail()
+
+  const choices = options.split('\n').map((line, i) => {
+    const option = '- ' + 'ABC'[i] + '. '
+    if (!line.startsWith(option) || !line.slice(option.length).trim()) return fail()
+    return line.slice(option.length).trim()
+  })
+  if (choices.length !== 3 || new Set(choices).size !== 3) fail()
+  const answer = 'ABC'.indexOf(reasoning[2])
+  const hints = alternatives.split('\n')
+  if (answer < 0 || hints.length !== 2) fail()
+  // Key feedback by the source choice, independent of the order shown in review.
+  const feedback = choices.map((_, i) => {
+    const letter = 'ABC'[i]
+    const prefix = i === answer ? '**' + letter + '.** ' : '- **If you chose ' + letter + '** '
+    const text = i === answer ? reasoning : hints.shift()!
+    if (!text.startsWith(prefix) || !text.slice(prefix.length).trim()) return fail()
+    return text.slice(prefix.length).trim()
+  })
+  if (new Set(feedback).size !== 3) fail()
+  return { question: prompt.slice(prefix.length).trim(), choices, answer, feedback }
+}
+
 // Keep the original books usable in a GitHub reader as well as in the app.
 export function parseBook(path: string, source: string): Lesson[] {
   const [heading, ...sections] = source.trim().replace(/\r\n/g, '\n').split(/^## /m)
@@ -124,16 +164,11 @@ export function parseBook(path: string, source: string): Lesson[] {
       finishObservation,
       ...application
     ] = fields.slice(exampleIndex, quizIndex)
-    const [question, answers, explain, reasoning, alternatives, end, ...extra] =
-      fields.slice(quizIndex)
     if (
-      extra.length ||
       compare !== '<details>\n<summary>Compare your approach</summary>' ||
       close !== '</details>' ||
       observe !== '<details>\n<summary>Check your observation</summary>' ||
-      finishObservation !== '</details>' ||
-      explain !== '<details>\n<summary>Answer and reasoning</summary>' ||
-      end !== '</details>'
+      finishObservation !== '</details>'
     )
       fail('section layout')
     if (reading.length < 2) fail('incomplete reading')
@@ -144,19 +179,9 @@ export function parseBook(path: string, source: string): Lesson[] {
     )
     if (!link || !observation?.trim()) return fail('activity')
     const [, title, route, prompt] = link
-    const choices = answers.split('\n').map((line, i) => take(line, '- ' + 'ABC'[i] + '. '))
-    if (choices.length !== 3 || new Set(choices).size !== 3) fail('option list')
-    const answer = 'ABC'.indexOf(reasoning[2])
-    if (answer < 0) return fail('answer letter')
-    const hints = alternatives.split('\n')
-    if (hints.length !== 2) fail('alternative explanations')
-    // Key messages by the source choice, never the letters shown in a rotated review.
-    const feedback = choices.map((_, i) =>
-      i === answer
-        ? take(reasoning, '**' + 'ABC'[answer] + '.** ')
-        : take(hints.shift()!, '- **If you chose ' + 'ABC'[i] + '** '),
-    )
-    if (new Set(feedback).size !== 3) fail('duplicate feedback')
+    const check = readQuestion(fields.slice(quizIndex, quizIndex + 6), 'Quick check', id)
+    const extra = fields.slice(quizIndex + 6)
+    const challenge = extra.length ? readQuestion(extra, 'Challenge', id) : undefined
     return {
       id,
       path,
@@ -169,10 +194,8 @@ export function parseBook(path: string, source: string): Lesson[] {
       solution,
       activity: { route, title, prompt, observation },
       problem,
-      question: take(question, '**Quick check** '),
-      choices,
-      answer,
-      feedback,
+      ...check,
+      challenge,
     }
   })
 }

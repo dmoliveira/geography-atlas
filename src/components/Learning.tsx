@@ -195,12 +195,19 @@ export function PathPage({ path: p }: { path: Path }) {
 
 export function Quiz({ lesson: l, review = false }: { lesson: Lesson; review?: boolean }) {
   const { book, update } = useJournal()
-  const [chosen, setChosen] = useState<number | null>(null)
   const key = 'lesson/' + l.id
-  const passed = chosen === l.answer
   const schedule = book.reviews[key]
+  // Choose once per review. Updating the schedule after an answer must not
+  // change the question or move the choices under the learner's pointer.
+  const [alternate] = useState(() => review && (schedule?.step ?? 0) % 2 === 1)
   const [rotation] = useState(() => (review ? 1 + ((book.attempts[key] ?? 0) % 2) : 0))
-  const options = l.choices.map((name, i) => ({ name, i }))
+  const [practice, setPractice] = useState(false)
+  const [recorded, setRecorded] = useState<number | null>(null)
+  const [extra, setExtra] = useState<number | null>(null)
+  const check = (practice || alternate) && l.challenge ? l.challenge : l
+  const chosen = practice ? extra : recorded
+  const passed = chosen === check.answer
+  const options = check.choices.map((name, i) => ({ name, i }))
   if (rotation) options.push(...options.splice(0, rotation))
   return (
     <section
@@ -208,11 +215,20 @@ export function Quiz({ lesson: l, review = false }: { lesson: Lesson; review?: b
       id={review ? undefined : 'lesson-check'}
       tabIndex={review ? undefined : -1}
     >
-      <span className="kicker flex">
-        <CircleHelp size={17} />
-        {review ? 'Recall' : 'Quick check'}
-      </span>
-      <h2 className="minor">{l.question}</h2>
+      <div className="between">
+        <span className="kicker flex">
+          <CircleHelp size={17} />
+          {review ? 'Recall' : practice ? 'Challenge' : 'Quick check'}
+        </span>
+        {!review && l.challenge && (
+          <button className="textlink" onClick={() => setPractice(!practice)}>
+            {practice ? 'Back to quick check' : 'Try a challenge'}
+          </button>
+        )}
+      </div>
+      <h2 className="minor" aria-live="polite">
+        {check.question}
+      </h2>
       <div className="options">
         {options.map(({ name, i }, position) => (
           <button
@@ -222,8 +238,11 @@ export function Quiz({ lesson: l, review = false }: { lesson: Lesson; review?: b
             className={chosen === i ? (passed ? 'right' : 'wrong') : ''}
             onClick={() => {
               if (chosen === i) return
-              setChosen(i)
-              update((s) => answer(s, key, i === l.answer))
+              if (practice) setExtra(i)
+              else {
+                setRecorded(i)
+                update((s) => answer(s, key, i === check.answer))
+              }
             }}
           >
             <span>{String.fromCharCode(65 + position)}</span>
@@ -237,11 +256,13 @@ export function Quiz({ lesson: l, review = false }: { lesson: Lesson; review?: b
           <div className={passed ? 'feedback yes' : 'feedback'} aria-atomic="true">
             <strong>
               {passed
-                ? 'Correct. ' + (review ? 'Review recorded.' : 'Lesson complete.')
+                ? practice
+                  ? 'Correct.'
+                  : 'Correct. ' + (review ? 'Review recorded.' : 'Lesson complete.')
                 : 'Try another answer.'}
             </strong>
-            <p>{l.feedback[chosen]}</p>
-            {passed && schedule && (
+            <p>{check.feedback[chosen]}</p>
+            {passed && !practice && schedule && (
               <small>
                 {schedule.retry ? (
                   'Try again at ' +
@@ -264,7 +285,7 @@ export function Quiz({ lesson: l, review = false }: { lesson: Lesson; review?: b
           </div>
         )}
       </div>
-      {chosen === null && !review && book.done.includes(key) && (
+      {chosen === null && !review && !practice && book.done.includes(key) && (
         <div className="flex meta">
           <BadgeCheck size={18} /> Completed · Answer again for practice.
         </div>

@@ -76,16 +76,20 @@ test('all 96 lesson routes open with their own exercise, correct answer and no b
       )
       expect(detail.destination).toBe('#/' + l.activity.route)
       detail.links.forEach((k) => found.add(k))
-      // Exercise both mistakes and the answer on all 96 routes. Native click
-      // through the DOM keeps this exhaustive pass independent of scroll timings.
-      for (const i of [(l.answer + 1) % 3, (l.answer + 2) % 3, l.answer]) {
-        await page
-          .locator('.options button')
-          .nth(i)
-          .evaluate((button: HTMLButtonElement) => button.click())
-        await expect(page.locator('.feedback p')).toHaveText(l.feedback[i])
+      // Exercise every choice without scrolling through each lesson.
+      for (const check of [l, l.challenge]) {
+        if (!check) continue
+        if (check === l.challenge)
+          await button(page, 'Try a challenge').evaluate((el: HTMLButtonElement) => el.click())
+        await expect(page.locator('.quiz h2')).toHaveText(check.question)
+        for (const i of [(check.answer + 1) % 3, (check.answer + 2) % 3, check.answer]) {
+          const option = page.locator('.options button').nth(i)
+          await expect(option).toContainText(check.choices[i])
+          await option.evaluate((el: HTMLButtonElement) => el.click())
+          await expect(page.locator('.feedback p')).toHaveText(check.feedback[i])
+        }
+        await expect(page.locator('.feedback.yes')).toContainText(check.feedback[check.answer])
       }
-      await expect(page.locator('.feedback.yes')).toContainText(l.feedback[l.answer])
     }
   }
   await page.goto('./#/progress')
