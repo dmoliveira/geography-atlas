@@ -26,6 +26,14 @@ At a transform boundary the dominant motion is sideways. A line of shallow earth
 
 A section is a side view through a region. For an earthquake, plot the starting point of rupture below the surface. The surface point directly above it is the epicentre. In the Andes study, longitude runs across the page and depth increases downwards. The section combines earthquakes across five degrees of latitude. Two marks can overlap there even when the epicentres are far apart.
 
+### Check the Andes pattern in two slices
+
+The course’s USGS sample covers 185 earthquakes of reported magnitude 5 or greater from 2015 through 2024. The west, centre and east strips combine events across five degrees of latitude. A pattern that looks convincing in the combined section could arise if the events on the west and east sides came from different parts of the mountain chain.
+
+Split the sample at 22.5° S and sort the depths within each strip. In the northern half the three medians are about 24.6, 109.8 and 225.2 km from west to east. In the southern half they are about 45.5, 102.3 and 188.8 km. The order survives the split. The numbers change.
+
+Check how much evidence sits behind those six values. The western group contains 23 events in the north and just seven in the south. In that smaller group the fourth shallowest event supplies the median. A few new observations could move it substantially. Each median describes a group of reported depths, with uncertainty in the locations and in the depth measurements.
+
 **Worked example** Along the Andes, oceanic lithosphere of the Nazca Plate descends beneath South America. A trench offshore, a volcanic arc inland and a band of progressively deeper earthquakes form a linked set of clues.
 
 **Try it** Draw a section from ocean to continent. Place earthquakes at depths of 15, 80 and 160 km, going inland in that order. Sketch a possible plate surface and list one observation that might contradict it.
@@ -100,6 +108,22 @@ The fourth event lies farther inland yet only 8 km deep. In the full catalogue t
 
 </details>
 
+**Challenge** The seven depths in a strip are 10, 15, 20, 35, 50, 55 and 70 km. A revised catalogue changes 70 to 90 km. What happens to the median?
+
+- A. It rises by 20 km
+- B. It remains 35 km
+- C. It rises to 42.5 km
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The fourth of seven observations is the median. The revision affects the largest depth and leaves the fourth unchanged. The range increases, so a stable median can hide a change at one end of the sample.
+
+- **If you chose A** The largest depth rose by 20 km. Locate the middle observation in the ordered list before and after that revision.
+- **If you chose C** Averaging the two central observations is useful for an even sample size. Count the observations with a depth below and above the fourth entry.
+
+</details>
+
 ## 02 · Weathering, erosion and time
 
 A fractured rock can crumble without moving. Weathering breaks down material in place through physical or chemical processes. Erosion removes material, and transport carries it elsewhere. Deposition occurs as material accumulates. The balance of these processes can vary over a few metres, giving a river a bare rock wall on one bank and a sandy beach on the other.
@@ -125,6 +149,14 @@ A deposit is a temporary store. A later flood can cut into the same sand and car
 A repeated measurement needs a fixed reference and a time interval. Suppose a rock face moves back 12 mm in six years. The mean retreat is 2 mm per year. If the first five years showed no change and a single fall removed 12 mm in the sixth, the same mean would describe a very different process.
 
 Before claiming a rate, ask whether the change is larger than the uncertainty of the measurements. Two photographs taken from different positions can make the same rock look wider or narrower. A marked scale or a surveyed reference makes the comparison stronger.
+
+### Follow the missing rock into a spring
+
+A stream disappears into a hollow on a limestone plateau. Down the valley, a spring brings clear water back to the surface. Where could the rock have gone if the water carries very little visible grit?
+
+Rainwater picks up carbon dioxide from the air and soil. The resulting weak acid can dissolve some of the minerals in limestone. Fractures widen as water passes through them. Over time a landscape of enclosed depressions, underground drainage and caves can develop. Geographers call this terrain karst.
+
+Some material leaves in solution. A water sample can contain dissolved calcium even when it looks clear. Compare water entering and leaving the plateau over the same period. To estimate the rate of removal, measure the amount flowing as well as the concentration. Rain, other rock types and groundwater entering from outside the area can all affect that comparison.
 
 **Worked example** Water dissolving limestone along a crack is chemical weathering. A current sweeping fragments out of the crack illustrates removal. A sand layer building on the channel bed records deposition.
 
@@ -198,6 +230,22 @@ Smaller fragments usually offer more exposed surface, so they could dissolve fas
 
 </details>
 
+**Challenge** Two springs carry the same concentration of dissolved material. Spring A delivers 5 litres per second and B delivers 15. If both flows stay steady, which carries more dissolved mass per hour?
+
+- A. They carry equal mass
+- B. Spring A carries three times as much
+- C. Spring B carries three times as much
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** At equal concentration, the flow of dissolved material is proportional to the water flow. Spring B delivers 15 ÷ 5 = 3 times as much water and therefore three times as much dissolved material.
+
+- **If you chose A** Concentration tells you how much material is in a litre. How many litres pass each sampling point in an hour?
+- **If you chose B** The same amount travels in each litre. Check which spring delivers more litres in the same time.
+
+</details>
+
 ## 03 · Watersheds and divides
 
 A watershed is all the land draining to a chosen outlet. Trace the high ground around that outlet to find a surface-water divide. On a topographic map, contours crossing a stream often form a V pointing uphill. Moving the outlet downstream can add entire tributary basins. Groundwater and artificial drains sometimes cross a surface divide.
@@ -221,6 +269,14 @@ Timing matters too. Two equal volumes can reach a gauge over very different peri
 ### Follow a drain underneath the ridge
 
 A road culvert can pass water through an embankment. A tunnel can send it across a surface divide. In limestone, underground routes can connect places that appear separate on a contour map. State which kind of watershed you mapped. If your question concerns water quality, include artificial and underground connections in the investigation.
+
+### Read a storm from a stream gauge
+
+A hydrograph plots flow against time. A gauge might record cubic metres per second, often called discharge. Imagine a stream carrying 2 m³ each second before rain arrives. It rises to 10 m³ per second and falls back to 2. The difference at the highest point is 8 m³ per second above the earlier flow.
+
+Draw the rise and fall as straight lines covering two hours in total. The extra water lies in a triangle above the starting flow. Its width is 7,200 seconds and its height is 8 m³ per second. Half the product gives 28,800 m³ of extra water. Using the peak for the entire period would double this estimate.
+
+A real hydrograph has a more complicated shape. You can estimate the volume by adding the areas of narrow strips between readings. Record how you estimated the underlying flow. Water that was already moving through soil or rock before the rain can contribute to the peak.
 
 **Worked example** A tributary is a stream that flows into a larger one. The point where streams meet is a confluence. Picture two hillsides delivering water to streams A and B. The streams join just above a town. An outlet on A excludes the land draining only to B. An outlet below the junction includes both contributing areas.
 
@@ -295,6 +351,22 @@ West now receives 8,000 m³ and East 10,000 m³. The town still receives 21,000 
 
 </details>
 
+**Challenge** Two streams have triangular peaks of equal height above their starting flows. The first peak lasts one hour and the second lasts three. How do the extra volumes compare?
+
+- A. The second is three times the first
+- B. The first is three times the second
+- C. They are equal
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** Volume is the area between the hydrograph and the starting flow. Both triangles have the same height. Tripling the time across the base triples the area, even though the peak discharges are equal.
+
+- **If you chose B** The short event might rise faster. Draw the two triangles and compare the amount of space each covers above the starting flow.
+- **If you chose C** The instantaneous maximum is shared. Integrate the discharge over the whole event to compare volumes.
+
+</details>
+
 ## 04 · Rivers that move sideways
 
 At many bends, fast near-bank flow erodes the outer bank while sand and gravel accumulate on the inner bank as a point bar. Curving flow also drives secondary circulation across the channel. Over years a bend can migrate. A shortcut across a narrow neck may eventually leave an isolated oxbow lake.
@@ -318,6 +390,14 @@ A braided river has several channels that split around bars and rejoin. An islan
 ### Measure the same feature twice
 
 Choose a line across the bend from a stable point on land. Measure where each bank crosses that line. Keep the same line for all dates. A wet edge on a low-water day may lie far from the top of the bank. Mark exactly which edge you used and compare images taken at similar river stages.
+
+### Measure how far a river wanders
+
+On a map of the Juruá, choose two crossing lines on the floodplain. Measure the river along the centre of the channel between them. Then follow the broad direction of the valley floor between the same lines. Dividing the channel length by the valley length gives a measure of sinuosity. Record how you traced that second line, especially where the valley itself bends.
+
+For a classroom reach, the channel is 18 km long and the valley distance is 12 km. The ratio is 1.5. A shortcut removes a loop, leaving 13.2 km of active channel. The ratio falls to 1.1. Both measurements use the same endpoints and tracing detail.
+
+If the water surface falls 6 m between the two lines, the average fall per kilometre along the old channel is about 0.33 m. Along the shorter path it would be about 0.45 m if the total fall stayed constant. A new survey would be needed to see how the water levels actually changed.
 
 **Worked example** A surveyed outer bank moves 12 metres between two aerial surveys six years apart. Its mean displacement rate is 2 m per year. One large event could account for most of that movement. Before dividing, align the two images to fixed points away from the channel. A shift of the whole image could imitate bank movement.
 
@@ -392,6 +472,22 @@ Subtract 3 m from both 2024 edges. They become 42 and 86 m. The corrected midpoi
 
 </details>
 
+**Challenge** A team traces 21 km of channel along a valley distance of 14 km. What does a sinuosity of 1.5 mean here?
+
+- A. The channel is 1.5 km longer than the valley
+- B. The channel is 50% longer than the valley path
+- C. The channel is 150% longer than the valley path
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The excess is 21 − 14 = 7 km. That is half of 14 km, so the channel length is 150% of the valley distance. The ratio describes a particular reach and tracing method.
+
+- **If you chose A** A length divided by a length gives a ratio. Use subtraction if you want the difference in kilometres.
+- **If you chose C** A length equal to the valley distance would already give 100%. Subtract that starting share to find the excess.
+
+</details>
+
 ## 05 · Ice and U-shaped valleys
 
 Thick glacial ice slowly deforms under its own weight and may slide over its bed. Rock debris at the base abrades bedrock, and plucking removes blocks. Ice can widen and deepen a valley along much of its cross section. After retreat, a relatively small stream can occupy the broad floor between steep sides. A U-shaped profile is a clue to investigate.
@@ -415,6 +511,14 @@ Look for evidence at several scales. A broad trough suggests a regional history.
 ### What would a profile hide?
 
 A flat floor can be a surface of sediment lying above a much deeper bedrock hollow. A lake can occupy a hollow after ice retreats. If you measure only the present surface you may underestimate earlier erosion. Compare the profile with outcrops and, where available, measurements of sediment thickness.
+
+### Read a former ice margin
+
+Imagine walking up a valley towards a glacier. A low ridge of boulders arcs across the valley floor. Farther up, a second ridge makes a similar arc. Such a ridge of debris left by a glacier is called a moraine. One that formed across the front of the ice can mark a former position of the glacier’s end.
+
+Now look up the valley walls. Long ridges of debris that run along the sides can mark former ice margins. Two glaciers that join can bring their inner ridges together, leaving a dark band down the middle of the combined ice. Trace the band upstream to see where the two flows meet.
+
+Two cross-valley ridges could record pauses during retreat. They could also reflect a retreat followed by a short advance. Their spacing alone gives no dates. Find evidence that one deposit cuts across another, or compare the ridges with dated photographs before calculating a rate of retreat.
 
 **Worked example** A tributary glacier may erode less deeply than the main trunk. When the ice retreats, the side valley ends high above the main floor. A stream leaving this hanging valley may plunge over the lip into the main valley. Bird Woman Falls in Glacier National Park, Montana, is one example.
 
@@ -490,6 +594,22 @@ Search for scratched bedrock and deposits that could be till. Check whether the 
 
 </details>
 
+**Challenge** A dark strip of debris starts where two glaciers meet and runs down the middle of the combined glacier. Which explanation fits its position?
+
+- A. A ridge left across the valley by a former glacier front
+- B. Debris from only the outside edge of the joined glacier
+- C. A band formed where two side margins met
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** Material carried along the neighbouring sides of the two glaciers can join into a medial moraine. The combined ice carries the band away from the junction along the middle of the glacier.
+
+- **If you chose A** A former front would mark an edge across the path of the ice. Follow this strip along its length and locate its starting point.
+- **If you chose B** Compare the outside margin with the centre of the combined flow. Which two edges come into contact at the junction?
+
+</details>
+
 ## 06 · Deltas and sediment budgets
 
 At a river mouth, spreading flow can lose the ability to carry sediment. Deposits build bars, and the river may split into branches called distributaries. Waves, tides and currents also remove material. A delta grows outward where delivery and retention outpace losses and the creation of new space as the land sinks or sea level rises. Sinking of the land is called subsidence.
@@ -515,6 +635,14 @@ Think of an annual budget as a change in a bank balance. An increase of three mi
 A deposit includes solid grains and spaces between grains. Use bulk density, the mass of dry material divided by the volume of the whole deposit. A million tonnes at 1.25 tonnes per cubic metre occupies 800,000 m³. Spread it over 100 km², or 100 million m², and the average thickness is 0.008 m, or 8 mm.
 
 A rising sea or sinking land can make water deeper even when sediment accumulates. Compare the rate of buildup with the rise in water level relative to land. The answer depends on where the deposit forms and how much it compacts.
+
+### Turn a cloudy water sample into a sediment load
+
+A sample from a river contains 250 milligrams of suspended sediment per litre. How much sediment passes the sampling station? A second measurement gives the water discharge. At 20 m³ per second, 20,000 litres pass each second. Multiplying by the concentration gives 5,000,000 milligrams per second, or 5 kg per second.
+
+If that rate held for a day, the river would carry 5 × 86,400 = 432,000 kg of suspended material past the station. That is 432 tonnes. A flood lasting only a few hours can change the estimate sharply. A good survey samples a range of water levels and checks whether concentrations near the surface represent the whole cross section.
+
+Some grains roll or bounce along the riverbed. A suspended sample misses that part of the load. The USGS study of rivers entering Puget Sound makes this distinction important when comparing totals from different rivers.
 
 **Worked example** Over one year a model delta receives 12 million tonnes of sediment and exports 9 million. Storage rises by 3 million tonnes. Converting that mass into surface height requires information about deposit density, area and compaction.
 
@@ -589,6 +717,22 @@ To offset 7 million tonnes of export, the main river must deliver 7 − 2 = 5 mi
 
 </details>
 
+**Challenge** A river carries 100 mg of suspended sediment per litre at a discharge of 30 m³ per second. Assume a representative sample. What suspended mass passes the station each second?
+
+- A. 3 kg
+- B. 0.003 kg
+- C. 3,000 kg
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** Convert 30 m³ to 30,000 litres. At 100 mg per litre that is 3,000,000 mg per second. There are one million milligrams in a kilogram, giving 3 kg per second.
+
+- **If you chose B** Check whether you treated a cubic metre as one litre. Each cubic metre contains a thousand litres.
+- **If you chose C** That is the numerical value in grams. How many grams make one kilogram?
+
+</details>
+
 ## 07 · Coasts, waves and sediment
 
 Waves approaching obliquely can move sand along a coast. Water runs up the beach at an angle and drains back more directly downslope. The repeated movement contributes to longshore transport. A groyne is a barrier built out from the shore. Sand trapped on the side facing the incoming drift is then missing from the supply farther along the coast. Seasonal reversals complicate observations.
@@ -612,6 +756,14 @@ Draw a box around the two beaches and the structure. Sediment moved between the 
 A gentle beach has a large horizontal change in waterline for a small change in water level. On a straight slope that rises by 1 m over 20 m, a half-metre rise in the tide moves the waterline about 10 m inland. That can imitate erosion in a pair of unmatched photographs.
 
 Use a fixed starting point on land and measure across the beach at right angles to the shoreline. A series of heights gives a beach profile. Compare the area above a common reference level in the two profiles. That provides more evidence about sand storage than the waterline alone.
+
+### Estimate beach volume from profile lines
+
+A team measures sand thickness at three marks, 10 m apart across a beach. Relative to the previous survey the changes are 0 m, +0.4 m and 0 m. Draw those values above a horizontal line. Connecting them gives a triangle 20 m wide and 0.4 m high.
+
+The area between the two profiles is 20 × 0.4 ÷ 2 = 4 m². If the same change extended along 50 m of coast, the estimated gain would be 200 m³. That estimate assumes the profile represents the entire stretch. A beach can gain sand near the middle and lose it at both ends.
+
+To test the assumption, measure a second profile 50 m alongshore. If the gain there is only 2 m², interpolate between the two areas. Their average is 3 m², giving 150 m³ for the strip. The two measurements support a different estimate from the single line.
 
 **Worked example** On a beach with net drift to the east, sand tends to accumulate against the west side of a new groyne. A narrowing beach to the east could reflect reduced sediment supply, but a recent storm is another explanation.
 
@@ -686,6 +838,22 @@ A 0.3 m rise on this slope gives 0.3 × 20 = 6 m of waterline movement. The tide
 
 </details>
 
+**Challenge** Two profiles 40 m apart show cross-sectional changes of +3 m² and −1 m². Assume a linear change between them. What is the estimated net change in the strip?
+
+- A. A gain of 80 m³
+- B. A gain of 40 m³
+- C. A gain of 160 m³
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The mean signed change is (3 − 1) ÷ 2 = 1 m². Over 40 m that gives a net gain of 40 m³. Part of the strip lost sand even though the total rose.
+
+- **If you chose A** The difference between the areas describes how the change varies alongshore. Find the signed average before multiplying by the length.
+- **If you chose C** The negative observation represents a loss. Keep its sign and average the two cross-sectional changes.
+
+</details>
+
 ## 08 · Geographic risk and exposure
 
 A hazard is a potentially damaging process. Exposure describes what lies in its reach. Vulnerability describes how susceptible exposed people and assets are to harm. A map of past flood extent says little about who could recover quickly. Preserve these layers separately so a reader can see what each measure represents and what remains unknown.
@@ -709,6 +877,14 @@ When you draw a risk map, name the outcome. Damage to equipment, people unable t
 ### What does a probability describe?
 
 A chance of one in a hundred in a given year describes an annual probability. It does not schedule an event once every century. If the annual probability stayed at 1% and years were independent, the chance of at least one event in ten years would be 1 − 0.99¹⁰, about 9.6%. A changing landscape or climate could alter those assumptions.
+
+### Map a service that fails beyond the footprint
+
+A fictional town has a clinic on high ground. The mapped flood area misses the building, but covers a bridge used by residents on the opposite bank. In one scenario the bridge is closed. The clinic can remain open while some residents lose their usual route.
+
+Draw a second map showing the roads and crossings. Mark a route from each neighbourhood to the clinic. Remove the bridge and try again. A household with a longer alternative route has a delay. One with no remaining connection has lost access in this model. Keep these outcomes in different columns.
+
+A service map needs a time of day and a travel mode. A footbridge might remain available to walkers while a bus route is interrupted. Counting the number of homes inside the flood outline would miss that difference. Report which crossings you assumed were usable and what would change your conclusion.
 
 **Worked example** Two districts each contain 100 buildings inside an illustrative flood footprint. One district has 200 buildings overall, the other 2,000. Their exposed counts match, yet the fractions are 50% and 5%. Neither percentage predicts damage on its own.
 
@@ -780,5 +956,21 @@ Hill has the highest share of exposed homes with low floors in this particular s
 
 - **If you chose A** The same numerator can give very different percentages. Find each district’s total building count first.
 - **If you chose B** Depth, building design, values and event likelihood affect losses. A footprint and a count cannot supply those inputs.
+
+</details>
+
+**Challenge** In this classroom town the clinic and all homes lie outside the flood area. A closed bridge is the only road connection to 40 homes. What can the road model show?
+
+- A. No household is affected because every home is dry
+- B. The clinic itself must close
+- C. Those 40 homes lose their road connection to the clinic
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** With the only road crossing removed, none of those routes reaches the clinic. The model can identify this interruption. It needs additional information to describe other modes of travel or the effects on health.
+
+- **If you chose A** A footprint identifies buildings in the mapped area. Trace the routes from homes outside it and check for crossings within it.
+- **If you chose B** A broken route tells you about access from one place. What evidence would you need about staff and operations inside the clinic?
 
 </details>

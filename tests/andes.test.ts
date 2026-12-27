@@ -8,6 +8,19 @@ test('the 2015–24 Andes snapshot has unique IDs, source codes and usable coord
   assert.equal(events.length, 185)
   const [plate] = parseBook('land', readFileSync('docs/course/land.md', 'utf8'))
   const rows = plate.problem.rows
+  const reading = plate.reading.map((s) => s.paragraphs.join(' ')).join(' ')
+  for (const north of [true, false]) {
+    const half = events.filter((e) => (e.latitude >= -22.5) === north)
+    const groups = [0, 1, 2].map((i) =>
+      half.filter((e) => bandIndex(e.longitude) === i).map((e) => e.depth),
+    )
+    assert.deepEqual(
+      groups.map((group) => group.length),
+      north ? [23, 66, 12] : [7, 31, 46],
+    )
+    const depths = groups.map((group) => median(group)!.toFixed(1))
+    assert(reading.includes(depths.slice(0, 2).join(', ') + ' and ' + depths[2] + ' km'))
+  }
   assert.equal(rows.length, 4)
   let west = Infinity
   for (const [date, longitude, depth, id] of rows) {

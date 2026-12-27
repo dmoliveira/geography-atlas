@@ -79,6 +79,10 @@ export const paths = [
       ['USGS · This Dynamic Earth', 'https://pubs.usgs.gov/gip/dynamic/tectonic.html'],
       ['USGS · Plate motions', 'https://pubs.usgs.gov/gip/dynamic/understanding.html'],
       [
+        'USGS · Groundwater in karst landscapes',
+        'https://pubs.usgs.gov/circ/circ1139/htdocs/natural_processes_of_ground.htm',
+      ],
+      [
         'National Park Service · Weathering and erosion',
         'https://www.nps.gov/articles/000/weathering-erosion.htm',
       ],
@@ -90,6 +94,12 @@ export const paths = [
         'NASA · Meanders of the Juruá',
         'https://science.nasa.gov/earth/earth-observatory/the-many-meanders-of-the-jurua-145819/',
       ],
+      ['USGS · Measuring channel sinuosity', 'https://pubs.usgs.gov/wri/1993/4032/report.pdf#page=10'],
+      [
+        'National Park Service · Lateral and medial moraines',
+        'https://www.nps.gov/articles/lateralmedialmoraines.htm',
+      ],
+      ['USGS · Sediment loads entering Puget Sound', 'https://pubs.usgs.gov/fs/2011/3083/'],
       [
         'NSIDC · Glacier movement and retreat',
         'https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers',
