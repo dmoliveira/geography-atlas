@@ -91,6 +91,9 @@ test('city and sunlight comparisons can be checked from the saved climate cells 
 test('pixel, site and sample activities distinguish order, missingness and spatial support', () => {
   const ids = (r: number, both: boolean) =>
     sites.flatMap((p, i) => (covered(p, r, both) ? [i + 1] : []))
+  const points = lessons.find((l) => l.id === 'gis-05')!.problem!.rows
+  for (const [id, x, y] of points)
+    assert.deepEqual([Number.parseInt(x), Number.parseInt(y)], sites[Number(id) - 1])
   assert.deepEqual(ids(245, true), [4])
   assert.deepEqual(ids(250, true), [4, 5])
   assert.deepEqual(ids(250, false), [2, 3, 4, 5, 6, 7])

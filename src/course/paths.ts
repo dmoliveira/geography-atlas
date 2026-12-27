@@ -293,6 +293,11 @@ export const paths = [
         'https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/raster_data.html',
       ],
       ['IETF · GeoJSON specification', 'https://www.rfc-editor.org/rfc/rfc7946.html'],
+      [
+        'PROJ · Coordinate axis order',
+        'https://proj.org/en/stable/faq.html#why-is-the-axis-ordering-in-proj-not-consistent',
+      ],
+      ['GDAL · Raster resampling', 'https://gdal.org/en/stable/programs/gdalwarp.html'],
     ],
   },
   {

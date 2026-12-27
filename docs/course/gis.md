@@ -4,6 +4,26 @@
 
 A geographic information system links location with attributes and operations. A feature model represents distinct objects such as bridges, roads and parcels. A field model treats a quantity such as elevation as varying across space. The choice depends on the question. You can represent a river as a centreline for routing or a polygon for estimating surface area.
 
+### Decide what one record means
+
+A map of street lamps can have one point per lamp. A maintenance register can have one row per inspection. A single lamp might appear five times in that register. If you count the rows after joining both files, you could report five lamps where only one exists.
+
+Give each lamp a stable identifier. Store its location and type once. In the inspection table, record that identifier, the inspection date and the result. A key lets a program connect the two tables even when two lamps share a street name. A count of distinct lamp IDs answers the inventory question. A count of inspection rows answers the workload question.
+
+A feature can also be a line or a polygon. A line can follow a pipe through several bends. A polygon can outline a service area. Ask whether your survey needs the location of a feature, its extent, its connections or all three. Representing a park by its entrance alone would hide most of its area.
+
+### Describe a quantity between features
+
+A field assigns a value to a location. Elevation, air temperature and light intensity can be treated as fields. A measurement at one place tells you about the field there. To estimate values between measurements, you need assumptions about how the quantity varies.
+
+A surface can be stored as a grid, a set of samples or an equation. A grid cell may describe the average over a square or the value at its centre. Those definitions can disagree on a steep hillside. Include the meaning of the value and the area it represents in the data description.
+
+### Record what is missing
+
+A lamp with a measured output of zero is different from a lamp that nobody tested. A missing inspection result is different again from an asset with no inspection record at all. Decide how each state is represented before calculating averages or mapping failures.
+
+Dates matter when combining layers. A new lamp may appear in the inventory after the most recent night survey. Comparing the two datasets as though they describe the same moment can create a false gap.
+
 **Worked example** For a campus inventory, record a lamp as a point with a stable identifier and installation date. A map of illumination needs brightness estimates across the surrounding ground. Counting lamps and measuring illumination answer different questions.
 
 **Try it** Design layers for a cycleway study. Decide how to represent path geometry, repair stations and surface temperature. Give each layer an attribute and a unit where appropriate.
@@ -21,6 +41,44 @@ Use connected lines with lengths in metres, station points with pump availabilit
 <summary>Check your observation</summary>
 
 The source is a point. Ordered flow steps can form a line. Height is a field sampled on the grid. Estimating height between samples requires an interpolation rule, even where a line crosses them.
+
+</details>
+
+### An inventory and a light survey
+
+A campus has three lamps. The maintenance team inspects them at different times. The brightness readings below are invented measurements at ground level beside each lamp, in lux. A dash in the last row means no reading was taken.
+
+| Lamp ID | Date | Brightness |
+| --- | --- | --- |
+| L1 | 1 May | 12 lux |
+| L2 | 1 May | 0 lux |
+| L1 | 3 May | 18 lux |
+| L3 | 3 May | — |
+
+**1. Define the records** How many lamp features, inspection rows and measured values are present? Choose keys for the inventory and for the inspection table.
+
+<details>
+<summary>Check step 1</summary>
+
+There are three distinct lamps, four inspections and three measured values. The inventory can use the lamp ID. The pair of lamp ID and date identifies each inspection here. If a team visits a lamp twice in one day, it needs a more precise timestamp or a separate visit ID.
+
+</details>
+
+**2. Choose the right denominator** Calculate the mean of all readings. Then calculate the mean using only the latest visit to each lamp and omitting missing measurements. Why do the answers differ?
+
+<details>
+<summary>Check step 2</summary>
+
+The three readings average (12 + 0 + 18) ÷ 3 = 10 lux. The latest measurements are 18 for L1 and zero for L2. Their mean is 9 lux. L3 is unknown. The first calculation weights every reading equally. The second gives one vote to each lamp with a reading at its latest visit.
+
+</details>
+
+**3. Design a field layer** Can you use the latest readings to claim that every path between the lamps receives 9 lux? Sketch a way to collect evidence at the places that matter to walkers.
+
+<details>
+<summary>Check step 3</summary>
+
+Mark points along the paths, including between lamps, at turns and behind obstructions. Measure at a consistent height and time under comparable conditions. Map the samples and show where estimates are interpolated. The current table gives two usable values from different dates at the lamps. It leaves the paths between them unsampled.
 
 </details>
 
@@ -44,6 +102,26 @@ The source is a point. Ordered flow steps can form a line. Height is a field sam
 
 Points mark locations, lines represent paths and polygons enclose areas. Topology describes relationships such as touching, containment and connectivity. Two roads can cross in a drawing while an overpass keeps them disconnected. Conversely, a tiny drafting gap can prevent a routing algorithm from following a real junction.
 
+### Draw the shape, then describe the connection
+
+A line on a map can contain many vertices. A vertex is a point used to shape the line. A node in a routing graph represents a place where a journey can begin, end or change direction. A bend in a cycle path may need an extra vertex without creating a junction.
+
+Imagine tracing a road and a railway through a crossing. If the road passes over the tracks, the two lines can intersect in a flat drawing. A routing program needs to know whether a transfer is possible. The level of each feature and the rules at the crossing help resolve the question.
+
+For polygons, topology describes which areas share an edge, which touch at a corner and which overlap. Two neighbourhoods that meet at a point may count as neighbours for a statistical study. They may still have no street connecting them at that point.
+
+### Understand the cost of snapping
+
+A drawing tool can join two endpoints when they lie within a chosen distance. This operation is called snapping. Select the tolerance in the units of the layer. A tolerance of 0.05 m means five centimetres. A tolerance of 0.05 degrees would cover a much larger distance.
+
+Test both missed connections and false connections. A close pair on the same level can be a drafting error. An equally close pair where two paths end on different platforms can be intentional. Use a rule about the physical relationship as well as the coordinates.
+
+### Check the network after editing
+
+Trace a route through each intended connection. Count the number of disconnected parts before and after editing. A drop in that number could indicate a successful repair or an accidental shortcut across a barrier.
+
+For district polygons, compare shared boundaries and check for narrow gaps or overlaps. A polygon can have valid rings yet fit badly with its neighbour. Geometry checks on individual shapes and topology checks across a layer answer different questions.
+
 **Worked example** Two paths end at (10, 5) and (10.02, 5) in metres. Snapping moves nearby points onto a shared position. Their 0.02 m gap is small enough for a 0.05 m snapping tolerance to join them. Applying the same correction across an entire city could merge separate features where the drawing is more precise.
 
 **Try it** Sketch an overpass and a four-way junction. List the connections a routing graph should allow at each. Describe evidence you would use to distinguish them in a dataset.
@@ -61,6 +139,44 @@ An overpass permits travel along each level with no transition unless a ramp exi
 <summary>Check your observation</summary>
 
 The shortest chain has two steps, for example via Peru or Colombia. A proximity rule could introduce connections across water or gaps. A shared-edge rule still depends on the boundaries represented in this map.
+
+</details>
+
+### Four candidate junctions
+
+A cycle map has four pairs of endpoints on a local metre grid. A field team has checked the physical situation at each pair. The proposed automatic snapping rule joins every pair at or below 0.05 m.
+
+| Pair | Gap | Survey finding |
+| --- | --- | --- |
+| A | 0.02 m | Same junction |
+| B | 0.01 m | Bridge above road |
+| C | 0.06 m | Same junction |
+| D | 0.05 m | Fence between paths |
+
+**1. Apply the rule** Which pairs would be joined? Identify the intended connection missed and the unwanted connections introduced.
+
+<details>
+<summary>Check step 1</summary>
+
+A, B and D qualify. C lies just outside the tolerance. The rule correctly joins A, falsely joins B and D and misses C. Including the equality case changes what happens at D.
+
+</details>
+
+**2. Try a different threshold** Could any distance threshold join both genuine junctions without joining either false one? Explain with the ordering of the gaps.
+
+<details>
+<summary>Check step 2</summary>
+
+To join C the threshold has to reach at least 0.06 m. That includes both smaller false gaps. Even joining A alone by distance would also select B. A useful rule must include evidence about level and barriers or allow a person to review the candidates.
+
+</details>
+
+**3. Write acceptance checks** Propose a small set of routing tests for the repaired data. Include a test that would catch a shortcut at the bridge.
+
+<details>
+<summary>Check step 3</summary>
+
+Check that the two approaches at A share a node and that the same is true at C. Confirm there is no direct transition between levels at B or through the fence at D. Test the local adjacency or allowed turns. A longer route connecting the same destinations elsewhere should remain possible.
 
 </details>
 
@@ -84,6 +200,26 @@ The shortest chain has two steps, for example via Peru or Colombia. A proximity 
 
 A raster divides space into rows and columns. Each cell stores a value such as elevation or a land-cover code. Resolution describes its footprint. Smaller cells can capture finer details from adequate observations but cost more memory. A missing value needs a separate marker so zero can remain a valid measurement.
 
+### From a ground position to a cell
+
+Picture a grid drawn over a field. The upper-left corner has a known coordinate. Columns count to the right and rows count downwards. If the cells are 10 m wide, a point 27 m east of the left edge lies in column 2 when numbering starts at zero. It is in the third cell across.
+
+A useful convention gives the left and upper edges to each cell and excludes its right and lower edges. A point exactly 30 m from the left edge then belongs to column 3. A point on the outer right edge lies outside the grid. This half-open rule prevents counting a point twice.
+
+For a grid with a fixed number of columns, a program can store one row after another in a flat array. The index is row × number of columns + column. The first element of row 1 comes immediately after the last element of row 0. Check both bounds before computing an index.
+
+### Read the cell value
+
+A land-cover code of 3 might mean woodland. The difference between codes 3 and 2 has no physical magnitude. An elevation of 3 m has a unit and can be compared directly with 2 m. A raster can also store a fraction, such as the share of a cell under tree cover. The value type determines which operations make sense.
+
+A cell marked as missing is outside the measured support of the calculation. Zero can be a genuine rainfall, elevation or cover value. If you replace missing data with zero and then average the grid, you may bias the result downwards. Carry a mask or a documented missing code.
+
+### Estimate the cost of a finer grid
+
+Halving cell width doubles both the number of columns and the number of rows. Four times as many values must be stored and processed. More bands multiply the cost again. Compression and file headers change the size on disk. Raw byte counts tell you how large the values would be when unpacked.
+
+A finer display can show smaller squares without adding detail to the original measurements. To resolve a narrow footpath, check whether the instrument and the sampling method can actually distinguish it from its surroundings.
+
 **Worked example** A 1 km square divided into 10 m cells contains 100 rows by 100 columns, or 10,000 cells. At 5 m resolution there are 40,000. A single four-byte band then needs 160,000 bytes before compression and metadata.
 
 **Try it** Estimate the raw storage for three two-byte bands covering a 2 km square with 10 m cells. What happens if cell width triples over a large fixed region?
@@ -101,6 +237,43 @@ There are 200 × 200 cells and six bytes per cell, giving 240,000 bytes. Triplin
 <summary>Check your observation</summary>
 
 The estimates are 0, 2 and 1.92 ha, against about 2.044 ha. The 50 m result is closest here. Moving the sample centres changes which of them fall inside the narrow lens.
+
+</details>
+
+### A grid of rainfall readings
+
+A fictional raster has four columns and three rows. Every cell covers 10 m by 10 m. The upper-left corner is the origin. The entries are rainfall depths in millimetres. A dash means no measurement. Start counting rows and columns at zero.
+
+| Row | First two cells | Last two cells |
+| --- | --- | --- |
+| 0 | 0, 2 | 4, 6 |
+| 1 | 2, — | 6, 8 |
+| 2 | 4, 6 | 8, 9 |
+
+**1. Locate two samples** Find the cell and flat array index at 20 m east and 15 m down. Then try a point 40 m east and 15 m down. Use the half-open rule.
+
+<details>
+<summary>Check step 1</summary>
+
+The first point is in column 2 and row 1. Its index is 1 × 4 + 2 = 6, giving a reading of 6 mm. The second point lies on the outer right edge. It is outside. Using column 4 without a bounds check would incorrectly select the first value of the next row.
+
+</details>
+
+**2. Calculate a mean** Find the mean depth over measured cells only. How far would it change if the missing value were filled with zero?
+
+<details>
+<summary>Check step 2</summary>
+
+The eleven observed values sum to 55 mm. The mean is 5 mm. Filling the gap with zero gives 55 ÷ 12 ≈ 4.58 mm, about 0.42 mm lower. The recorded zero in the first cell belongs in both calculations.
+
+</details>
+
+**3. Change the grid** Estimate the storage for one two-byte band. If each cell becomes four cells at 5 m resolution, how many bytes are needed? Can you claim that the new grid has more independent observations?
+
+<details>
+<summary>Check step 3</summary>
+
+The original band needs 12 × 2 = 24 bytes. The finer grid has eight columns and six rows, or 48 cells. It needs 96 bytes. Copying the old values creates four copies per original footprint. Only new measurements could establish how rainfall varied within each original cell.
 
 </details>
 
@@ -124,6 +297,26 @@ The estimates are 0, 2 and 1.92 ha, against about 2.044 ha. The 50 m result is c
 
 A coordinate reference system (CRS) tells software how coordinate numbers relate to Earth. A geographic system generally uses angles. A projected system uses plane coordinates in linear units. Assigning a missing definition tells software how to interpret existing numbers. Reprojecting computes new numbers for a target system. Choosing the wrong operation can move a layer far from its true location.
 
+### Interpret the numbers before drawing anything
+
+A coordinate reference system specifies the axes, their units and how positions relate to Earth. A projected system also specifies a way to flatten the reference surface. A grid of eastings and northings can be convenient for local measurements. The same numbers can represent a distant location in a different grid.
+
+A false easting is a deliberate offset added to projected coordinates. It can keep values positive in a region. Seeing a coordinate near 500,000 m therefore tells you very little about the distance from Greenwich. You need the projection and its origin.
+
+Read the source metadata and inspect several values. Check whether the first coordinate is longitude, latitude, easting or an image column. GeoJSON uses longitude first. Some geographic coordinate definitions specify latitude first, and software may expose axes in different orders. Consult the format and the software interface together.
+
+### Assign a definition or transform the data?
+
+When the source is known but its label is missing, assign the verified source definition. The numbers stay the same. When you need a different target system, transform the coordinates. The numbers change while the intended location stays fixed.
+
+Keep a copy of the original values. A misplaced layer can still look convincing if the wrong definition happens to put it near the right place. Compare known coordinates at several locations. A single matching point could hide a rotation, shift or scale error elsewhere.
+
+### Choose a projection for the task
+
+For local length calculations, select a suitable projected CRS with small distortion across the area of interest. For comparisons of regional area, consider an equal-area projection. A distance measured on a world map in metres can still suffer large distortion. Units alone cannot guarantee accuracy.
+
+Record the source and target systems and any transformation used. Where the ground is moving, also record the coordinate epoch. Another person should be able to retrace the chain of decisions.
+
 **Worked example** A GPS file contains longitude 151.21 and latitude −33.87 in degrees. Labelling both as metres would place the point close to the target grid origin. First declare the known source correctly, then transform into a suitable local projection for distance calculations.
 
 **Try it** A road layer and a satellite image fail to line up. Write a troubleshooting sequence that preserves both originals. Include an independent check.
@@ -141,6 +334,43 @@ Inspect coordinates, units, axis order, datum and metadata before any transforma
 <summary>Check your observation</summary>
 
 The CSV puts longitude before latitude, both in degrees. London is near −0.13°, 51.51°. Check the coordinate reference information with the provider before projecting. A unit label alone does not specify a datum.
+
+</details>
+
+### A layer that lands in the wrong place
+
+A field team records locations around a reference at 10° E, 60° N. The file has lost its column labels. For this short classroom exercise use 55.6 km per degree of longitude and 111.2 km per degree of latitude. Local offsets are measured from the reference, east and north positive.
+
+| Mark | First value | Second value |
+| --- | --- | --- |
+| Origin | 10.000 | 60.000 |
+| Gate | 10.010 | 60.000 |
+| Well | 10.000 | 60.005 |
+
+**1. Diagnose the axis order** Compare both interpretations of the Origin pair with the known location. Would a check of valid angle ranges catch a swap?
+
+<details>
+<summary>Check step 1</summary>
+
+The first value is longitude and the second is latitude. Swapping them gives 60° E, 10° N. Both values are legal in both orders. The known origin supports the correct interpretation. Confirm the actual datum from the field record before assigning a CRS.
+
+</details>
+
+**2. Build a local estimate** Find the east and north offsets of Gate and Well in metres. Compare the two ground distances with the apparent differences in degrees.
+
+<details>
+<summary>Check step 2</summary>
+
+Gate is about 0.010 × 55.6 = 0.556 km east. Well is about 0.005 × 111.2 = 0.556 km north. Each lies roughly 556 m from the origin. A calculation that treated the two axes as equally scaled would make Gate look twice as far away.
+
+</details>
+
+**3. Check a proposed repair** A colleague simply relabels the file as a local metre grid. What distances would that produce? State a safer workflow.
+
+<details>
+<summary>Check step 3</summary>
+
+The differences would be 0.010 m and 0.005 m, about a centimetre and half a centimetre. Restore the verified geographic definition, then transform a copy to the chosen projected CRS. Check the positions and distances against independent marks. The local estimates above provide a rough sanity check.
 
 </details>
 
@@ -164,6 +394,36 @@ The CSV puts longitude before latitude, both in degrees. London is near −0.13�
 
 A buffer represents locations within a chosen distance of a feature. For points on a plane this gives circles. Buffers around lines can represent corridors. Use an appropriate distance metric and units. A radius measured in plan view is useful for screening, although barriers or slopes can make actual travel much longer.
 
+### Choose what “near” means
+
+A point buffer on a flat map includes every location no farther than a chosen radius. A line buffer includes points close to any part of a line. A polygon buffer can extend beyond the boundary of an area. When you build one, state whether the original area is included and which side of a boundary matters.
+
+A walking buffer might use travel time along streets. A noise study might begin with horizontal distance from a road and then consider barriers. A radio coverage study might need terrain and obstructions. A circle describes a distance rule. It cannot supply the missing physical or network information.
+
+For a flat point test, subtract the centre coordinates from the sample coordinates. Square both differences and add them. Compare that sum with the squared radius. For a nonnegative radius this gives the same decision as taking a square root. A sample exactly at the radius needs an explicit boundary policy.
+
+### Keep the overlap visible
+
+Two devices can both reach one sample. The union asks whether at least one device reaches it. The intersection asks whether both do. A third question asks which samples are reached by exactly one. Keep the two individual results long enough to answer all three.
+
+For continuous areas, add the two individual areas and subtract the shared area once to compute the union. If the study is restricted to a rectangle, clip both buffers to that same rectangle first. Otherwise the sum can include areas outside the study.
+
+### Count samples with a small program
+
+The program below checks one point against the two sensors in the lab. The coordinates use metres from the upper-left corner. Predict the two results at a radius of 250 m. Then change only the radius to 249 m.
+
+```js
+const centres = [[300, 300], [700, 300]]
+const point = [500, 150]
+const radius = 250
+const hits = centres.map(([x, y]) => {
+  const dx = point[0] - x
+  const dy = point[1] - y
+  return dx ** 2 + dy ** 2 <= radius ** 2
+})
+console.log(hits, hits.some(Boolean), hits.every(Boolean))
+```
+
 **Worked example** A point 300 m east and 400 m north of a sensor is exactly 500 m away on a flat grid. A rule including distances up to and including 500 m selects it. A strict less-than test excludes the boundary.
 
 **Try it** In the lab choose Overlap and a 200 m radius. The sensors are at (300, 300) and (700, 300) metres from the upper left. Which sample can belong to both circles? Estimate the area in common before checking the grid. Repeat at 250 m for sample 5 at (500, 150). Compare 20 m and 100 m cells. Does a zero grid estimate always mean zero overlap?
@@ -181,6 +441,44 @@ At 200 m the circles touch at sample 4, (500, 300). One point qualifies, yet it 
 <summary>Check your observation</summary>
 
 Sample 5 lies at (500, 150). Each offset has components of 200 m and 150 m in magnitude. Its distance is exactly 250 m to both centres and this lab includes the boundary.
+
+</details>
+
+### Two sensors at the edge of coverage
+
+Use the two lab centres at (300, 300) and (700, 300) m. Assume both have an inclusive radius of 250 m. Here are four of the eight sampling points in the lab. Give results for these four only.
+
+| Sample | East | Down |
+| --- | --- | --- |
+| 3 | 320 m | 240 m |
+| 4 | 500 m | 300 m |
+| 5 | 500 m | 150 m |
+| 8 | 880 m | 540 m |
+
+**1. Classify the points** For each sample, find the distance to the nearer sensor. Decide whether it is covered by neither, one or both.
+
+<details>
+<summary>Check step 1</summary>
+
+Sample 3 is √(20² + 60²) ≈ 63.25 m from the first sensor and over 380 m from the second. Sample 4 is 200 m from both. Sample 5 is 250 m from both. Sample 8 is 300 m from the second sensor and farther from the first. The coverage counts are one, two, two and zero.
+
+</details>
+
+**2. Change the boundary rule** Recalculate the union and intersection counts with a strict distance test. Which result is sensitive to equality?
+
+<details>
+<summary>Check step 2</summary>
+
+With an inclusive boundary the union has three points and the intersection has two. With a strict test, sample 5 drops out of both. The counts fall to two and one. A boundary choice can change point counts while leaving the area of a circle unchanged.
+
+</details>
+
+**3. Find the smallest radius** For the inclusive rule, how large must both radii be to reach all four samples at least once? Would that also give every sample two sensors?
+
+<details>
+<summary>Check step 3</summary>
+
+The farthest nearest-sensor distance is 300 m, at sample 8. That radius covers all four at least once. Sample 3 is still more than 380 m from the second sensor. Sample 8 is 580 m east and 240 m down from the first. A rule requiring two sensors needs the larger of the two distances for every sample.
 
 </details>
 
@@ -204,6 +502,24 @@ Sample 5 lies at (500, 150). Each offset has components of 200 m and 150 m in ma
 
 Overlay can cut geometry into new pieces. A spatial join associates records according to a spatial relationship. A point-in-polygon join can assign schools to districts without cutting a school. Intersect a road line with each district polygon to get the portions inside each area. Intersect it with boundary lines alone and a simple crossing yields a point. Check whether the desired relationship permits multiple matches.
 
+### Ask what one output row should mean
+
+A spatial join can attach a district label to each observation. If each observation belongs to one district, the result can keep one row per observation. If two districts meet at a shared boundary and both include it, one observation can generate two rows.
+
+A left join keeps the input records that have no match and marks the missing attributes. An inner join returns only matches. To audit coverage, retaining unmatched records can be essential. Otherwise a missing district may look like a missing observation.
+
+Count rows, distinct observation IDs and unmatched IDs separately. With one observation matching twice and another matching nothing, the output of an inner join can have the same number of rows as the input. The matching counts would hide the two problems.
+
+### Split geometry when measuring parts
+
+A road line can cross several district polygons. A join can say which districts it touches, while the original length remains attached to each resulting record. To measure the length inside each district, intersect the road with the polygons and compute the length of each piece.
+
+The distinction also matters for area. If a parcel crosses a district boundary, split the geometry before adding up land area. A count attached to the entire parcel needs a separate decision. Allocating residents by area assumes they are spread evenly across that parcel.
+
+### Check conservation and boundaries
+
+When disjoint districts cover the whole study area, the sum of the pieces should recover the original length or area within a stated tolerance. Gaps can produce a shortfall. Overlapping districts can produce excess. A road on a shared edge may appear in both polygons even if their interiors do not overlap. Give that road an explicit allocation rule.
+
 **Worked example** A road crosses two districts. Joining its entire 8 km length to both would yield 16 km if summed. Split at the boundary and measure each resulting part. If the parts are 3 km and 5 km, their sum recovers the original. For a road running along the shared boundary, both polygons can include the same length. Decide who gets that segment before adding totals.
 
 **Try it** Three monitoring sites sit inside zone A and a fourth lies on the shared boundary of A and B. Define a counting rule and predict the total number of matches.
@@ -221,6 +537,44 @@ Strict interior membership produces three matches. Including the shared boundary
 <summary>Check your observation</summary>
 
 Six samples appear in at least one circle, including two in both. Those two each contribute an extra row. The join has eight rows but six distinct sample IDs.
+
+</details>
+
+### A bus route across a district line
+
+A route consists of four consecutive segments on a metre grid. North and South cover the full study area. The boundary segment follows their shared edge. The class measures the lengths below in kilometres.
+
+| Segment | Length | Location |
+| --- | --- | --- |
+| A | 2.0 km | North interior |
+| B | 1.5 km | Shared edge |
+| C | 3.0 km | South interior |
+| D | 0.5 km | North interior |
+
+**1. Audit a join** A join includes every segment that lies within or along a district. How many rows result? What total length would a naive sum produce?
+
+<details>
+<summary>Check step 1</summary>
+
+A, C and D each yield one row. B yields two. The five rows sum to 2 + 1.5 + 1.5 + 3 + 0.5 = 8.5 km. The original route is 7 km long. The extra 1.5 km is the shared edge.
+
+</details>
+
+**2. Compare two reporting rules** Allocate half the shared length to each district. Then give it entirely to North. Calculate the district totals for both rules.
+
+<details>
+<summary>Check step 2</summary>
+
+With equal sharing, North gets 2.5 + 0.75 = 3.25 km and South gets 3 + 0.75 = 3.75 km. Assigning the edge to North gives 4 km and 3 km respectively. Both rules preserve 7 km. A maintenance agreement could determine which reflects responsibility.
+
+</details>
+
+**3. Make a reproducible audit** Which identifiers and measures would you keep in an allocation table? How could a check on the total pass even when one segment is missing?
+
+<details>
+<summary>Check step 3</summary>
+
+Keep the original segment ID, district ID, measured length, allocation fraction and allocated length. Check the fractions for every segment and compare unique IDs with the source. Omitting one segment and counting another of the same length twice would preserve the grand total while assigning the wrong roads.
 
 </details>
 
@@ -244,6 +598,24 @@ Six samples appear in at least one circle, including two in both. Those two each
 
 Moving a raster onto a new grid requires estimates at new cell centres. Nearest neighbour copies the closest old value and preserves category codes. Bilinear interpolation first blends two values along each of two rows, then blends the two row results. It can smooth a continuous field but create meaningless categories. Changing grid spacing does not create new observations.
 
+### Why grids need to line up
+
+Two rasters can cover the same area and have the same cell size but different origins. Shift one by half a cell and its centres fall on the edges of the other. Subtracting corresponding array entries would compare different ground locations.
+
+Before combining rasters, check the coordinate system, cell size, origin, extent and missing values. Choose a target grid. For each target centre, locate the corresponding position in the source. This backwards lookup gives each output cell a clear sampling question.
+
+Nearest neighbour selects the closest source centre. It keeps the original codes. When distances tie, specify which centre wins. For a categorical map this avoids inventing intermediate classes. A very small feature can still disappear when none of the chosen centres represents it.
+
+### Interpolate between four centres
+
+Let x be the fraction of the distance from left to right and y the fraction from top to bottom. Both lie between zero and one. For a target a quarter of the way across a row, multiply the left value by 0.75 and the right value by 0.25. Repeat for the second row and blend the two results using y.
+
+This bilinear estimate gives greater weight to nearer corners. If all four values are equal, the estimate must reproduce that value. If a value is missing, decide whether to report a gap or use a method that handles partial support. Filling a missing corner with zero can create an artificial dip.
+
+### Preserve the right quantity
+
+Imagine four old cells combining into one new cell. If they contain household counts, the new value should preserve the sum when the cells fit exactly. If they contain equal-area temperature averages, a mean may be appropriate. If they store land-cover classes, you might choose the most frequent class or record each class's area fraction.
+
 **Worked example** Four surrounding temperatures are 12, 14, 18 and 20°C. Arrange 12 and 14 along the top, 18 and 20 along the bottom. At each row midpoint you get 13 and 19. Halfway between those results, (13 + 19) ÷ 2 = 16°C. If the numbers are soil types, the value 16 may have no defined meaning.
 
 **Try it** Compare a 30 m land-cover raster and a 30 m elevation raster resampled to 10 m cells. Recommend a method for each and name a remaining limitation.
@@ -261,6 +633,42 @@ Use nearest neighbour for land-cover codes. Bilinear interpolation is often suit
 <summary>Check your observation</summary>
 
 Copying labels preserves the original 4 ha. Testing the new centres gives 2.88 ha. Replicating a categorical grid and sampling the original geometry again answer different questions.
+
+</details>
+
+### A temperature grid shifted eastward
+
+The four source centres below form a square with sides of 100 m. They carry synthetic temperatures in °C. The target centre lies 25 m east and 75 m south of the northwest corner. Assume a north-up grid.
+
+| Source row | West | East |
+| --- | --- | --- |
+| North | 10°C | 18°C |
+| South | 14°C | 22°C |
+
+**1. Find the nearest value** Sketch the target. Which corner wins with nearest neighbour? How far is it from that corner?
+
+<details>
+<summary>Check step 1</summary>
+
+The target is 25 m east and 25 m north of the southwest centre. That is the nearest one. Its value is 14°C. The distance is √(25² + 25²) ≈ 35.36 m.
+
+</details>
+
+**2. Blend the four values** Use a horizontal fraction of 0.25 and a vertical fraction of 0.75. Find the two row estimates and the bilinear result. Use the range of the source values to check your answer.
+
+<details>
+<summary>Check step 2</summary>
+
+The north row gives 0.75 × 10 + 0.25 × 18 = 12°C. The south row gives 0.75 × 14 + 0.25 × 22 = 16°C. Blending them gives 0.25 × 12 + 0.75 × 16 = 15°C. It lies between 10°C and 22°C, as expected for nonnegative weights summing to one.
+
+</details>
+
+**3. Change the interpretation** Suppose these four numbers are counts in four adjacent cells. A new cell covers all four footprints. What value preserves the total? Why would the earlier interpolation be misleading?
+
+<details>
+<summary>Check step 3</summary>
+
+The new cell should contain 10 + 18 + 14 + 22 = 64. The interpolated 15 describes a value at a point. It would discard most of the count. If the target split old cells, you would need a rule for allocating their counts, such as an explicit assumption about how people are distributed inside them.
 
 </details>
 
@@ -284,6 +692,35 @@ Copying labels preserves the original 4 ha. Testing the new centres gives 2.88 h
 
 GeoJSON represents geographic objects in text. A Feature combines geometry with properties. A FeatureCollection groups features. Standard GeoJSON uses WGS 84 longitude then latitude in decimal degrees. A third coordinate, if present, gives height in metres relative to the WGS 84 ellipsoid. A polygon ring must close by repeating its first position and have at least four positions. Validate the shape as well as the syntax.
 
+### Read the hierarchy
+
+Open a GeoJSON file and find the outer type. A FeatureCollection has a features array. Each Feature can have an ID, a geometry and properties. A Point stores one position. A LineString stores an ordered list of positions. A Polygon stores a list of rings, each a list of positions.
+
+A field called temperature belongs in properties with its unit documented. A geometry describes where the measurement belongs. Keep the identifier stable when a measurement changes. A station named after a nearby village can keep its identity even if its label is translated.
+
+For a polygon, the first ring outlines the exterior and any additional rings describe holes. Repeat the first position at the end. Under the GeoJSON standard, the exterior follows a counterclockwise order and holes run clockwise. A closed ring can still cross itself or have zero area.
+
+### Validate the meaning as well as the syntax
+
+A JSON reader can accept a point with an impossible latitude. Check the outer type, the geometry, coordinate count, numeric ranges and expected region. A valid coordinate pair may still be a swapped pair. Verify the position against a known place.
+
+A line crossing the antimeridian needs care. A program may interpret a segment from 179° E to 179° W as crossing almost the whole map. The GeoJSON specification recommends cutting a crossing at the antimeridian so that individual parts avoid the seam.
+
+### Make a small collection in JavaScript
+
+This example builds a station record and prints its JSON. Change the longitude to an impossible value and run it again. The output is still syntactically valid. That is why a geographic check belongs after parsing.
+
+```js
+const station = {
+  type: "Feature",
+  id: 7,
+  geometry: {type: "Point", coordinates: [145, -36]},
+  properties: {rain_mm: 12}
+}
+const layer = {type: "FeatureCollection", features: [station]}
+console.log(JSON.stringify(layer))
+```
+
 **Worked example** A point geometry can be written as {"type":"Point","coordinates":[-3,52]}. The first coordinate lies west of Greenwich and the second north of the equator.
 
 **Try it** Write a point at 36° S, 145° E as a GeoJSON geometry. Then turn it into a Feature with an integer station ID. Check that each key and string uses double quotes.
@@ -301,6 +738,43 @@ A complete record is {"type":"Feature","id":7,"geometry":{"type":"Point","coordi
 <summary>Check your observation</summary>
 
 The london feature is a Point with coordinates [−0.13, 51.51] and a monthly temperature array. Swapping the values still passes a range test. Compare against a known city extent or plot a reference point.
+
+</details>
+
+### A layer for an island survey
+
+A survey covers an area between 16° and 18° S, near the 180° meridian. The three team records list coordinates in longitude-first order. Each row is a candidate for a GeoJSON point. The survey area is within 3° of the meridian on either side.
+
+| Record | First value | Second value |
+| --- | --- | --- |
+| A | 179 | −17 |
+| B | −179 | −17 |
+| C | −17 | 178 |
+
+**1. Check the records** Which pairs are legal in their stated order? A paper field card confirms that C used latitude first. Write the corrected GeoJSON positions for all three.
+
+<details>
+<summary>Check step 1</summary>
+
+A and B are legal and lie on opposite sides of the antimeridian. C has an impossible latitude of 178°. With the card confirming the order, the positions are [179, −17], [−179, −17] and [178, −17]. All lie within the stated survey bounds.
+
+</details>
+
+**2. Draw a short crossing** The surveyor wants a line along the parallel from A to B. Give the coordinates of two line parts that avoid crossing the antimeridian within a part.
+
+<details>
+<summary>Check step 2</summary>
+
+Use [[179, −17], [180, −17]] and [[−180, −17], [−179, −17]]. The two seam positions represent the same place. A MultiLineString can store both parts together. The intended eastward span is two degrees. The unsplit numerical difference is −358°.
+
+</details>
+
+**3. Audit the export** A reader sees one line across the entire world. Which fields and assumptions should you check before changing the data?
+
+<details>
+<summary>Check step 3</summary>
+
+Inspect the geometry type and the order of the positions. For a MultiLineString, each part has its own array of positions inside the outer coordinates array. Check whether the renderer wraps longitudes and whether the export preserves the split. Compare the drawn route with the island study bounds and retain the original records.
 
 </details>
 
