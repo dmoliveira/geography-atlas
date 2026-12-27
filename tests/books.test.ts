@@ -96,6 +96,9 @@ test('refuse malformed answers and unstable numbers', () => {
     book.replace(/- \*\*If you chose C\*\* [^\n]+/, ''),
     book.replace(/- \*\*If you chose A\*\* [^\n]+/, '- **If you chose A** '),
     book.replace('</details>', ''),
+    book.replace('| Stop | Fence | 40 m | No opening |', '| Stop | Fence | 40 m |'),
+    book.replace('Check step 2', 'Check step 3'),
+    book.replace('**2. Give directions**', '**1. Give directions**'),
   ])
     assert.throws(() => parseBook('maps', broken))
   assert.equal(parseBook('maps', book.replaceAll('\n', '\r\n'))[0].id, 'maps-01')

@@ -1,17 +1,80 @@
+type Reading = { title: string; paragraphs: string[] }
+type Step = { title: string; prompt: string; answer: string[] }
+type Problem = Reading & { columns: string[]; rows: string[][]; steps: Step[] }
+
 export interface Lesson {
   id: string
   path: string
   number: number
   title: string
   concept: string
+  reading: Reading[]
   example: string
   task: string
   solution: string
   activity: { route: string; title: string; prompt: string; observation: string }
+  problem?: Problem
   question: string
   choices: string[]
   answer: number
   feedback: string[]
+}
+
+function readSections(blocks: string[], id: string) {
+  const sections: Reading[] = []
+  for (const block of blocks) {
+    if (block.startsWith('### ') && block.length > 4 && !block.includes('\n')) {
+      sections.push({ title: block.slice(4), paragraphs: [] })
+    } else if (sections.length && !block.includes('\n') && !/^(?:###|\||<|\*\*\d)/.test(block)) {
+      sections.at(-1)!.paragraphs.push(block)
+    } else throw Error(id + ' has an invalid reading section')
+  }
+  if (sections.some((s) => !s.paragraphs.length)) throw Error(id + ' has an empty section')
+  return sections
+}
+
+function readProblem(blocks: string[], id: string): Problem {
+  const fail = (field: string): never => {
+    throw Error(id + ' has an invalid problem ' + field)
+  }
+  const table = blocks.findIndex((s) => s.startsWith('| '))
+  const intro = readSections(blocks.slice(0, table), id)
+  if (intro.length !== 1 || table < 2) return fail('introduction')
+  const [columns, separator, ...rows] = blocks[table].split('\n').map((line) => {
+    if (!line.startsWith('|') || !line.endsWith('|')) return fail('table')
+    const cells = line
+      .slice(1, -1)
+      .split('|')
+      .map((s) => s.trim())
+    if (cells.some((s) => !s)) return fail('table cell')
+    return cells
+  })
+  if (
+    columns.length < 2 ||
+    columns.length > 4 ||
+    rows.length < 2 ||
+    !separator?.every((s) => /^-{3,}$/.test(s)) ||
+    [separator, ...rows].some((r) => r.length !== columns.length)
+  )
+    return fail('table layout')
+  const steps: Step[] = []
+  let i = table + 1
+  while (i < blocks.length) {
+    const n = steps.length + 1
+    const prompt = blocks[i++].match(/^\*\*(\d)\. ([^*]+)\*\* (.+)$/)
+    if (
+      prompt?.[1] !== String(n) ||
+      blocks[i++] !== '<details>\n<summary>Check step ' + n + '</summary>'
+    )
+      return fail('step ' + n)
+    const end = blocks.indexOf('</details>', i)
+    if (end <= i || blocks.slice(i, end).some((block) => block.startsWith('<')))
+      return fail('solution ' + n)
+    steps.push({ title: prompt[2], prompt: prompt[3], answer: blocks.slice(i, end) })
+    i = end + 1
+  }
+  if (steps.length !== 3) return fail('steps')
+  return { ...intro[0], columns, rows, steps }
 }
 
 // Keep the original books usable in a GitHub reader as well as in the app.
@@ -20,10 +83,20 @@ export function parseBook(path: string, source: string): Lesson[] {
   if (!/^# [^\n]+$/.test(heading.trim()) || !sections.length)
     throw Error('Missing chapter title or lessons in ' + path)
   return sections.map((section, index) => {
-    const fields = section.trim().split(/\n\s*\n/)
+    const [head, concept, ...fields] = section.trim().split(/\n\s*\n/)
+    const id = path + '-' + String(index + 1).padStart(2, '0')
+    const fail = (field: string): never => {
+      throw Error(id + ' has an invalid ' + field)
+    }
+    const take = (value: string, prefix: string) =>
+      value?.startsWith(prefix) && value.slice(prefix.length).trim()
+        ? value.slice(prefix.length).trim()
+        : fail(prefix)
+    const exampleIndex = fields.findIndex((s) => s.startsWith('**Worked example** '))
+    const quizIndex = fields.findIndex((s) => s.startsWith('**Quick check** '))
+    if (!concept || exampleIndex < 0 || quizIndex < exampleIndex + 9) return fail('section layout')
+    const reading = readSections(fields.slice(0, exampleIndex), id)
     const [
-      head,
-      concept,
       example,
       task,
       compare,
@@ -33,23 +106,12 @@ export function parseBook(path: string, source: string): Lesson[] {
       observe,
       observation,
       finishObservation,
-      question,
-      answers,
-      explain,
-      reasoning,
-      alternatives,
-      end,
-    ] = fields
-    const id = path + '-' + String(index + 1).padStart(2, '0')
-    const fail = (field: string): never => {
-      throw Error(id + ' has an invalid ' + field)
-    }
-    const take = (value: string, prefix: string) =>
-      value?.startsWith(prefix) && value.slice(prefix.length).trim()
-        ? value.slice(prefix.length).trim()
-        : fail(prefix)
+      ...application
+    ] = fields.slice(exampleIndex, quizIndex)
+    const [question, answers, explain, reasoning, alternatives, end, ...extra] =
+      fields.slice(quizIndex)
     if (
-      fields.length !== 17 ||
+      extra.length ||
       compare !== '<details>\n<summary>Compare your approach</summary>' ||
       close !== '</details>' ||
       observe !== '<details>\n<summary>Check your observation</summary>' ||
@@ -58,6 +120,8 @@ export function parseBook(path: string, source: string): Lesson[] {
       end !== '</details>'
     )
       fail('section layout')
+    const problem = application.length ? readProblem(application, id) : undefined
+    if (Boolean(reading.length) !== Boolean(problem)) fail('incomplete session')
     // Extract an internal route so the chapter links also work on a fork or offline.
     const link = take(explore, '**Explore** ').match(
       /^\[([^\]\n]+)\]\(https:\/\/dmoliveira\.github\.io\/geography-atlas\/#\/(atlas|(?:trip|lab|case)\/[a-z-]+)\) · (.+)$/,
@@ -67,7 +131,7 @@ export function parseBook(path: string, source: string): Lesson[] {
     const choices = answers.split('\n').map((line, i) => take(line, '- ' + 'ABC'[i] + '. '))
     if (choices.length !== 3 || new Set(choices).size !== 3) fail('option list')
     const answer = 'ABC'.indexOf(reasoning[2])
-    if (answer < 0) fail('answer letter')
+    if (answer < 0) return fail('answer letter')
     const hints = alternatives.split('\n')
     if (hints.length !== 2) fail('alternative explanations')
     // Key messages by the source choice, never the letters shown in a rotated review.
@@ -83,14 +147,42 @@ export function parseBook(path: string, source: string): Lesson[] {
       number: index + 1,
       title: take(head, id.slice(-2) + ' · '),
       concept,
+      reading,
       example: take(example, '**Worked example** '),
       task: take(task, '**Try it** '),
       solution,
       activity: { route, title, prompt, observation },
+      problem,
       question: take(question, '**Quick check** '),
       choices,
       answer,
       feedback,
     }
   })
+}
+
+// The narrated text and search results stop before each hidden solution.
+// Speak every table cell with its column heading so rows make sense without sight.
+export function lessonText(l: Lesson) {
+  const parts = [
+    l.title,
+    l.concept,
+    ...l.reading.flatMap((s) => [s.title + '.', ...s.paragraphs]),
+    'Worked example.',
+    l.example,
+    'Try it.',
+    l.task,
+    'Explore.',
+    l.activity.title + '.',
+    l.activity.prompt,
+  ]
+  if (l.problem) {
+    const { title, paragraphs, columns, rows, steps } = l.problem
+    parts.push(title + '.', ...paragraphs)
+    for (const row of rows)
+      parts.push(row.map((cell, i) => columns[i] + ', ' + cell + '.').join(' '))
+    for (const [index, step] of steps.entries())
+      parts.push('Step ' + (index + 1) + '.', step.title + '.', step.prompt)
+  }
+  return parts.join(' ')
 }

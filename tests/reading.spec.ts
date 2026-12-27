@@ -63,7 +63,7 @@ test('read-aloud controls prefer a local voice, respect speed, stop on navigatio
   ])
   const spoken = await page.evaluate(() => {
     const state = window.testVoice
-    for (let i = 0; i < 100; i++) {
+    for (let i = 0; i < 300; i++) {
       const before = state.read.length
       state.end()
       if (state.read.length === before) break
@@ -72,6 +72,10 @@ test('read-aloud controls prefer a local voice, respect speed, stop on navigatio
   })
   expect(spoken[0]).toContain('Reading your first map')
   expect(spoken.join(' ')).toContain('Try it.')
+  expect(spoken.join(' ')).toContain('The question behind the map.')
+  expect(spoken.join(' ')).toContain('From, Stop. To, Fence. Length, 40 m.')
+  expect(spoken.join(' ')).toContain('Revise the map.')
+  expect(spoken.join(' ')).not.toContain('The shortest recorded walk')
   expect(spoken.join(' ')).not.toContain('PRIVATE RECORD')
   expect(spoken.every((s) => s.length < 160)).toBe(true)
   await button('Listen').click()

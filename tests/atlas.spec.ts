@@ -49,6 +49,15 @@ test('all 96 lesson routes open with their own exercise, correct answer and no b
         exercise: document.querySelector('.task p')?.textContent,
         activity: document.querySelector('.mini-lab > p')?.textContent,
         observation: document.querySelector('.mini-lab details p')?.textContent,
+        reading: [...document.querySelectorAll('.reading-section p')].map((p) => p.textContent),
+        cells: [...document.querySelectorAll('.investigation tbody tr')].map((tr) =>
+          [...tr.children].map((td) => td.textContent),
+        ),
+        steps: [...document.querySelectorAll('.investigation li')].map((li) => ({
+          prompt: li.querySelector('p')?.textContent,
+          answer: [...li.querySelectorAll('details p')].map((p) => p.textContent),
+          open: li.querySelector('details')?.open,
+        })),
         destination: document.querySelector('.mini-lab a')?.getAttribute('href'),
         links: [...document.querySelectorAll<HTMLAnchorElement>('a[href^="#/"]')].map((a) =>
           a.hash.slice(2),
@@ -58,6 +67,11 @@ test('all 96 lesson routes open with their own exercise, correct answer and no b
       expect(detail.exercise).toBe(l.task)
       expect(detail.activity).toBe(l.activity.prompt)
       expect(detail.observation).toBe(l.activity.observation)
+      expect(detail.reading).toEqual(l.reading.flatMap((s) => s.paragraphs))
+      expect(detail.cells).toEqual(l.problem?.rows ?? [])
+      expect(detail.steps).toEqual(
+        l.problem?.steps.map(({ prompt, answer }) => ({ prompt, answer, open: false })) ?? [],
+      )
       expect(detail.destination).toBe('#/' + l.activity.route)
       detail.links.forEach((k) => found.add(k))
       // Exercise both mistakes and the answer on all 96 routes. Native click

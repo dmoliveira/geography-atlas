@@ -7,14 +7,26 @@ function chunks(text: string) {
     .replace(/−/g, ' minus ')
     .replace(/÷/g, ' divided by ')
     .replace(/×/g, ' times ')
+    .replace(/°/g, ' degrees ')
+    .replace(/²/g, ' squared ')
+    .replace(/³/g, ' cubed ')
+    .replace(/→/g, ' to ')
+    .replace(/≈/g, ' approximately ')
+    .replace(/∶/g, ' to ')
+    .replace(/≥/g, ' at least ')
+    .replace(/≤/g, ' at most ')
     .split(/(?<=[.?!])\s+/)) {
-    for (const word of s.split(/\s+/)) {
-      if (!list.length || list.at(-1)!.length + word.length > 155) list.push(word)
-      else list[list.length - 1] += ' ' + word
+    let line = ''
+    for (const word of s.trim().split(/\s+/)) {
+      if (line && line.length + word.length + 1 > 155) {
+        list.push(line)
+        line = ''
+      }
+      line = line ? line + ' ' + word : word
     }
-    list.push('')
+    if (line) list.push(line)
   }
-  return list.filter(Boolean)
+  return list
 }
 export function Listen({ text, label = 'Listen' }: { text: string; label?: string }) {
   const supported =

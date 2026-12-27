@@ -147,7 +147,11 @@ export function Note({
   const { book, update, volatile } = useJournal()
   const value = book.notes[id] ?? ''
   return (
-    <section className="note panel">
+    <section
+      className="note panel"
+      id={id.startsWith('lesson/') ? 'lesson-notes' : undefined}
+      tabIndex={id.startsWith('lesson/') ? -1 : undefined}
+    >
       <label htmlFor={'note-' + id} className="strong flex">
         <NotebookPen size={20} /> Field notes
       </label>

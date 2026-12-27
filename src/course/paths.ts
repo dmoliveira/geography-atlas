@@ -30,6 +30,17 @@ export const paths = [
         'USGS · Map projections',
         'https://www.usgs.gov/faqs/how-are-different-map-projections-used',
       ],
+      [
+        'USGS · Topographic symbols',
+        'https://www.usgs.gov/ngp-standards-and-specifications/us-topo-cartographic-specifications-map-symbol-guide',
+      ],
+      ['NOAA · Magnetic declination', 'https://www.ncei.noaa.gov/products/magnetic-declination'],
+      ['US Naval Observatory · Solar and civil time', 'https://aa.usno.navy.mil/faq/eqtime'],
+      ['IANA · Time zone data', 'https://www.iana.org/time-zones'],
+      [
+        'IETF · Geographic coordinates in GeoJSON',
+        'https://www.rfc-editor.org/rfc/rfc7946.html#section-3.1.1',
+      ],
     ],
   },
   {

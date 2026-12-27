@@ -34,6 +34,7 @@ import {
   type Lesson,
 } from '../course'
 import { normal } from '../course/terms'
+import { lessonText } from '../course/parse'
 import { trips } from '../course/trips'
 import { landmarks } from '../course/places'
 import { skills, skillIds } from '../practice/skills'
@@ -80,7 +81,7 @@ const entries: Item[] = [
     id: 'lesson/' + l.id,
     title: l.title,
     label: findPath(l.path)!.title,
-    detail: [l.concept, l.example, l.task, l.activity.prompt, l.question].join(' '),
+    detail: lessonText(l) + ' ' + l.question,
   })),
   ...paths.flatMap((p) => [
     {
@@ -154,6 +155,10 @@ const entries: Item[] = [
   },
 ]
 const lookup = new Map(entries.map((item) => [item.id, item]))
+// The chapters are static. Index the reading once, before the first search.
+const searchable = new Map(
+  entries.map((item) => [item.id, normal(item.title + ' ' + item.label + ' ' + item.detail)]),
+)
 function Links({
   items,
   remove = false,
@@ -238,7 +243,9 @@ export function SearchDialog({ close }: { close: () => void }) {
         }))
         .filter(({ item }) =>
           terms.every((term) =>
-            normal(item.title + ' ' + item.label + ' ' + item.detail).includes(term),
+            (
+              searchable.get(item.id) ?? normal(item.title + ' ' + item.label + ' ' + item.detail)
+            ).includes(term),
           ),
         )
         .sort((a, b) => b.score - a.score)

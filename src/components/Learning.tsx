@@ -37,6 +37,8 @@ import { answer, completion, setComplete, toggle } from '../progress'
 import { Bar, ButtonLink, Crumbs, Intro, MetaTime, PublicLink, Sources, Status } from './Shared'
 import { useJournal, Note, Save, CopyLink } from './Notebook'
 import { Listen } from './Listen'
+import { SessionLinks, Reading, Investigation } from './Investigation'
+import { lessonText } from '../course/parse'
 import { LessonGlossary } from './Glossary'
 import { Campus } from './Campus'
 import { skills, skillFor, practiceFor } from '../practice/skills'
@@ -201,7 +203,11 @@ export function Quiz({ lesson: l, review = false }: { lesson: Lesson; review?: b
   const options = l.choices.map((name, i) => ({ name, i }))
   if (rotation) options.push(...options.splice(0, rotation))
   return (
-    <section className="quiz panel">
+    <section
+      className="quiz panel"
+      id={review ? undefined : 'lesson-check'}
+      tabIndex={review ? undefined : -1}
+    >
       <span className="kicker flex">
         <CircleHelp size={17} />
         {review ? 'Recall' : 'Quick check'}
@@ -279,7 +285,12 @@ function Activity({ activity }: Pick<Lesson, 'activity'>) {
           ? 'Regional study · USGS'
           : 'Climate study · NASA'
   return (
-    <section className="mini-lab panel" aria-label="Explore the lesson">
+    <section
+      className="mini-lab panel"
+      id="lesson-activity"
+      tabIndex={-1}
+      aria-label="Explore the lesson"
+    >
       {lab ? (
         <div className="between">
           <span className="kicker flex">
@@ -339,17 +350,6 @@ export function LessonPage({ lesson: l }: { lesson: Lesson }) {
   useEffect(() => {
     if (book.last !== key) update((s) => ({ ...s, last: key }))
   }, [key])
-  const speech = [
-    l.title,
-    l.concept,
-    'Worked example.',
-    l.example,
-    'Try it.',
-    l.task,
-    'Explore.',
-    l.activity.title + '.',
-    l.activity.prompt,
-  ].join(' ')
   return (
     <div className="wrap sub-page">
       <Crumbs
@@ -365,7 +365,7 @@ export function LessonPage({ lesson: l }: { lesson: Lesson }) {
           </span>
           <h1>{l.title}</h1>
           <div className="reader-actions">
-            <Listen text={speech} />
+            <Listen text={lessonText(l)} />
             <LessonGlossary lesson={l} />
             <Save id={key} name={l.title} compact={false} />
             <button
@@ -377,8 +377,12 @@ export function LessonPage({ lesson: l }: { lesson: Lesson }) {
               <Printer size={17} />
             </button>
           </div>
-          <p className="concept">{l.concept}</p>
+          <SessionLinks lesson={l} />
+          <p className="concept" id="lesson-reading" tabIndex={-1}>
+            {l.concept}
+          </p>
           {l.id === 'maps-01' && <Campus />}
+          <Reading lesson={l} />
           <div className="example">
             <span className="kicker flex">
               <Lightbulb size={18} />
@@ -386,7 +390,7 @@ export function LessonPage({ lesson: l }: { lesson: Lesson }) {
             </span>
             <p>{l.example}</p>
           </div>
-          <section className="task">
+          <section className="task" id="lesson-exercise" tabIndex={-1}>
             <h2 className="flex">
               <PencilLine size={24} /> Try it
             </h2>
@@ -404,6 +408,7 @@ export function LessonPage({ lesson: l }: { lesson: Lesson }) {
             )}
           </section>
           <Activity activity={l.activity} />
+          <Investigation lesson={l} />
           <Note id={key} prompt="Write a prediction, calculation or observation…" />
           <Quiz lesson={l} />
           <div className="between foot-actions">

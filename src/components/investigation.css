@@ -1,0 +1,183 @@
+.session-links,
+.session-links > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.session-links {
+  gap: 8px 28px;
+  border-block: 1px solid var(--line);
+  margin: 0 0 26px;
+  padding: 9px 0;
+}
+.session-links > div {
+  gap: 5px 14px;
+}
+.session-links span {
+  font: 500 12px/1.5 var(--mono);
+  color: var(--soft);
+}
+.session-links button {
+  font-size: 15px;
+  font-weight: 630;
+  color: var(--green);
+  padding-block: 9px;
+  text-decoration: underline;
+  text-decoration-color: #abc0b3;
+  text-underline-offset: 4px;
+}
+.session-links button:hover {
+  text-decoration-color: currentColor;
+}
+.prose [id^='lesson-'][tabindex='-1'] {
+  scroll-margin-top: 22px;
+}
+.prose [id^='lesson-']:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 5px;
+}
+.prose .reading-section h2 {
+  font-size: clamp(24px, 2vw, 30px);
+  line-height: 1.18;
+}
+.reading-section p,
+.investigation p {
+  margin-top: 0.78em;
+}
+.prose .investigation {
+  margin-top: 42px;
+  padding-top: 20px;
+  border-top: 3px solid var(--green);
+}
+.investigation .between {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.investigation h2 {
+  margin-top: 12px;
+}
+.problem-data {
+  overflow-x: auto;
+  margin: 22px 0;
+}
+.investigation table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92em;
+  line-height: 1.4;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+}
+.investigation th,
+.investigation td {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.investigation thead th {
+  background: var(--deep);
+  color: white;
+  font-weight: 590;
+}
+.investigation tbody th {
+  font-weight: 640;
+}
+.investigation tbody tr:nth-child(odd) {
+  background: #eff4ee;
+}
+.investigation ol {
+  list-style: decimal;
+  padding-left: 1.55em;
+  margin: 28px 0;
+}
+.investigation li::marker {
+  color: var(--green);
+  font-weight: 680;
+}
+.investigation li + li {
+  margin-top: 25px;
+}
+.investigation h3 {
+  font-size: 1.12em;
+}
+.investigation li p {
+  margin-top: 7px;
+}
+.prose .investigation details {
+  margin: 10px 0 0;
+  padding: 4px 0 4px 14px;
+  border: 0;
+  border-left: 2px solid #b9d3c4;
+}
+.investigation details[open] {
+  padding-bottom: 12px;
+}
+@media (max-width: 680px) {
+  .session-links {
+    gap: 2px;
+  }
+  .session-links > div {
+    width: 100%;
+    gap: 3px 10px;
+  }
+  .session-links button {
+    font-size: 14px;
+  }
+  .investigation table {
+    font-size: 13px;
+  }
+  .investigation th,
+  .investigation td {
+    padding: 9px 6px;
+  }
+}
+@media print {
+  .session-links,
+  .investigation button,
+  .investigation details:not([open]) {
+    display: none;
+  }
+  .prose .reading-section h2,
+  .prose .investigation h2 {
+    font-size: 17pt;
+    break-after: avoid;
+  }
+  .prose .reading-section,
+  .prose .investigation {
+    margin-top: 15pt;
+  }
+  .prose .investigation h3 {
+    font-size: 13pt;
+    break-after: avoid;
+  }
+  .problem-data {
+    overflow: visible;
+    margin-block: 8pt;
+    break-inside: avoid;
+  }
+  .investigation table {
+    break-inside: avoid;
+    font-size: 10.5pt;
+  }
+  .investigation thead th {
+    background: white;
+    color: black;
+    border-bottom: 1pt solid black;
+  }
+  .investigation th,
+  .investigation td {
+    padding: 4pt 6pt;
+  }
+  .investigation li {
+    break-inside: avoid;
+    font-size: 12pt;
+  }
+  .investigation li + li {
+    margin-top: 10pt;
+  }
+  .prose p {
+    orphans: 3;
+    widows: 3;
+  }
+}

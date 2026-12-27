@@ -223,6 +223,18 @@ test('filter, change landscape, restore position with Back and navigate by keybo
   await expect(heading(page, 'Latitude and longitude')).toBeVisible()
   await button(page, 'Run experiment here').click()
   await expect(page.locator('.prose .world')).toBeVisible()
+  await page.locator('.session-links').getByRole('button', { name: 'Apply' }).click()
+  const problem = page.locator('.investigation')
+  await expect(problem).toBeFocused()
+  await expect(problem.locator('details p').first()).toBeHidden()
+  await problem.getByText('Check step 1', { exact: true }).click()
+  await expect(problem.locator('details p').first()).toContainText('Orchard alone')
+  await expect(problem.locator('details p').nth(1)).toBeHidden()
+  await expect(page.locator('.prose .world')).toBeVisible()
+  expect((await record(page)).done).toEqual([])
+  await page.keyboard.press('/')
+  await search.fill('misplaced rain gauge')
+  await expect(page.locator('.quick-row').first()).toContainText('Latitude and longitude')
 })
 
 test('project steps gate completion and changes are reflected in other tabs', async ({
