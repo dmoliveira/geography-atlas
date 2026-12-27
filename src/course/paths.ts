@@ -77,6 +77,28 @@ export const paths = [
       ],
       ['NSIDC · Glacial troughs', 'https://nsidc.org/learn/cryosphere-glossary/glacial-trough'],
       ['USGS · This Dynamic Earth', 'https://pubs.usgs.gov/gip/dynamic/tectonic.html'],
+      ['USGS · Plate motions', 'https://pubs.usgs.gov/gip/dynamic/understanding.html'],
+      [
+        'National Park Service · Weathering and erosion',
+        'https://www.nps.gov/articles/000/weathering-erosion.htm',
+      ],
+      [
+        'USGS · Watersheds and divides',
+        'https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins',
+      ],
+      [
+        'NASA · Meanders of the Juruá',
+        'https://science.nasa.gov/earth/earth-observatory/the-many-meanders-of-the-jurua-145819/',
+      ],
+      [
+        'NSIDC · Glacier movement and retreat',
+        'https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers',
+      ],
+      [
+        'USGS · Rivers and delta sediment',
+        'https://pubs.usgs.gov/of/2003/of03-337/rivers-deltas.html',
+      ],
+      ['UNDRR · Disaster risk', 'https://www.undrr.org/terminology/disaster-risk'],
       [
         'USGS · What is hydrology?',
         'https://www.usgs.gov/water-science-school/science/what-hydrology',

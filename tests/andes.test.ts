@@ -1,9 +1,32 @@
 import { test } from 'node:test'
+import { readFileSync } from 'node:fs'
+import { parseBook } from '../src/course/parse'
 import assert from 'node:assert/strict'
 import { bandIndex, events, median, thresholds, transect } from '../data/andes.mjs'
 
 test('the 2015–24 Andes snapshot has unique IDs, source codes and usable coordinates', () => {
   assert.equal(events.length, 185)
+  const [plate] = parseBook('land', readFileSync('docs/course/land.md', 'utf8'))
+  const rows = plate.problem!.rows
+  assert.equal(rows.length, 4)
+  let west = Infinity
+  for (const [date, longitude, depth, id] of rows) {
+    const event = events.find((e) => e.id === id)!
+    assert(Math.abs(event.latitude + 23) < 0.4)
+    assert(-event.longitude < west)
+    west = -event.longitude
+    assert.equal(longitude, west.toFixed(2) + '° W')
+    assert.equal(depth, event.depth + ' km')
+    assert.equal(
+      date,
+      new Date(event.time).toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }),
+    )
+  }
   assert.equal(new Set(events.map((e) => e.id)).size, events.length)
   for (const e of events) {
     assert.match(e.id, /^[a-z0-9]+$/)
