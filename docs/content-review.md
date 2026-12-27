@@ -21,7 +21,9 @@ This review covers the [12 chapters](course/), the 96 exercises and quick checks
 
 ## How feedback works
 
-The first exercise asks for a construction, prediction or calculation. **Compare your approach** gives a worked response. A second, different activity points to a specific experiment, map, study or field trip. **Check your observation** gives an expected result or a way to evaluate an open-ended answer.
+The first session develops the concept in short sections, then asks for a construction, prediction or calculation. **Compare your approach** gives a worked response. The second session starts with a specific experiment, map, study or field trip. **Check your observation** gives an expected result or a way to evaluate an open-ended answer.
+
+Each of the 96 lessons then uses a new dataset for a three-part application. Students can check each step before continuing. Examples include an [earthquake section](https://dmoliveira.github.io/geography-atlas/#/lesson/land-01), [a wetland sampling plan](https://dmoliveira.github.io/geography-atlas/#/lesson/patterns-01) and [a campus design review](https://dmoliveira.github.io/geography-atlas/#/lesson/design-08). A table labelled as a classroom example uses constructed inputs. The data notes and chapter readings identify observations and model outputs.
 
 Every quick check has three choices. Feedback is attached to the meaning of the chosen option. The source contains 96 explanations for correct answers and 192 hints for other choices. The review queue changes the display order. Bookmarks, notes and progress retain their original lesson IDs.
 
@@ -29,7 +31,7 @@ The [glossary](glossary.md) is an alternative entry point for technical vocabula
 
 ## What the checks establish
 
-- [Chapter checks](../tests/books.test.ts) and [glossary checks](../tests/glossary.test.ts) verify numbering, destinations, distinct prompts, examples and feedback. The [browser suite](../tests/atlas.spec.ts) visits all 96 pages and selects every answer.
+- [Chapter checks](../tests/books.test.ts) and [glossary checks](../tests/glossary.test.ts) verify numbering, destinations, distinct prompts, examples and feedback. The chapter check requires a complete application in every lesson, with 288 distinct prompts and worked answers. The [browser suite](../tests/atlas.spec.ts) visits all 96 pages and selects every answer.
 - [Worked examples](../tests/course-examples.test.ts) and [activity checks](../tests/activities.test.ts) reproduce selected calculations. The [terrain checks](../tests/relief.test.ts) compare all 841 contributing sets with forward traces and check sight lines across all 29 rows.
 - The [earthquake study](../data/andes.md) uses a dated catalogue extract. The [climate study](../data/README.md) uses regional monthly estimates. Each documents the data source, units, operations and limits.
 - The street network, districts, spectral samples, terrain, search points and site scores are teaching examples. A model run demonstrates its own assumptions. Applying a result to a real site would require independent observations and local review.

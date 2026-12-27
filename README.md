@@ -44,7 +44,11 @@ The quickest open route takes 12 minutes along A → C → B → D → E → F. 
 
 ## 🎓 A course in 12 paths
 
-Each nine-week path has **eight lessons, one interactive lab and a project**. In weeks 1–8, work through one example, attempt the exercise and test a prediction. Each of the **96 lessons** has its own investigation. The quick check explains the option you chose and lets you try again. Use week 9 to make and revise a project. Four paths a year give you 108 study weeks. You can jump to any topic at any time.
+Each nine-week path has **eight lessons, one interactive lab and a project**. Study a lesson in two sessions. The first develops the idea through a guided reading, a worked example and a problem to try. The second starts with a map, experiment or field trip and gives you a new set of evidence to work through.
+
+The **96 lessons** include **288 application steps**. Check the reasoning for each step when you are ready. The final quick check schedules later review. Use week 9 to make and revise a project. Four paths a year give you 108 study weeks.
+
+Try [a map for a library visitor](https://dmoliveira.github.io/geography-atlas/#/lesson/maps-01), [a vegetation index from satellite data](https://dmoliveira.github.io/geography-atlas/#/lesson/sensing-04) or [a shortest-path algorithm](https://dmoliveira.github.io/geography-atlas/#/lesson/routing-03). Choose **Apply** to reach the problem directly. The technical lessons include runnable JavaScript and SQLite examples.
 
 | Year | Path | Interactive lab | Week 9 project |
 | --- | --- | --- | --- |

@@ -2,6 +2,14 @@
 
 Use a single lab for an afternoon, pick one nine-week path for a short course, or follow the [108-week plan](https://dmoliveira.github.io/geography-atlas/#/plan) at your own pace. Learners can read, listen, draw and calculate without creating an account. GitHub is optional for sharing.
 
+## One lesson in two sessions
+
+In the first session, read the explanation together. Pause at a calculation or a sketch and ask learners to predict the next step. Give them time to work through **Try it** before opening **Compare your approach**. The reading gives the terms, assumptions and units needed to attempt the problem.
+
+In the second session, choose **Explore** to reach the experiment. Ask each learner to note a prediction, one change to the settings and an observation. Then choose **Apply**. Every lesson includes a table and three linked questions. The first establishes a result, the next tests it and the last asks for a decision or a limit. Open each answer independently. The quick check records course progress.
+
+A beginner can draw the [library route](https://dmoliveira.github.io/geography-atlas/#/lesson/maps-01) and revise it when a gate closes. A programmer can trace [Dijkstra’s algorithm](https://dmoliveira.github.io/geography-atlas/#/lesson/routing-03) and run the example in Node.js. An engineering group can use the [drainage exercise](https://dmoliveira.github.io/geography-atlas/#/lesson/survey-04) to evaluate whether uncertainty in two heights could reverse a proposed slope.
+
 ## A first class in 50 minutes
 
 | Minutes | What the learner does | What to look for |
@@ -34,7 +42,7 @@ Open [Beneath the Andes](https://dmoliveira.github.io/geography-atlas/#/case/and
 
 Open **Glossary** within any lesson. The current term comes first, followed by the rest of the path. A search looks across the course. Press Escape to return to the lesson. For a warm-up, choose a path in the [full glossary](https://dmoliveira.github.io/geography-atlas/#/glossary) and start a round. Only the first response to each term contributes to the round score. Let a partner explain a correction in their own words.
 
-For a paper activity, open **Print lesson**. The print view includes the investigation, its online address and room to write a prediction if the notes are empty. Expand **Compare your approach** or **Check your observation** before printing a version with worked answers. Use a fresh browser profile for a handout. Existing field notes and quiz feedback can appear on a personal printout.
+For a paper activity, open **Print lesson**. The print view includes the reading, the investigation, its online address, the application table and room to write a prediction if the notes are empty. Expand **Compare your approach**, **Check your observation** and the three step answers before printing an instructor copy. Use a fresh browser profile for a handout. Existing field notes and quiz feedback can appear on a personal printout.
 
 ## A nine-week path
 

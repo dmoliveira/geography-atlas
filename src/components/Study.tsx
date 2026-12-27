@@ -804,15 +804,13 @@ export function Plan() {
         <div className="panel">
           <h2 className="minor">A week in two sessions</h2>
           <p>
-            <b>Session one · 20–30 minutes.</b> Read or listen, repeat the calculation with the
-            example hidden, then try the exercise. Write a prediction before you reveal the worked
-            answer.
+            <b>Session one · 20–30 minutes.</b> Read or listen. Work through the example, then use
+            Try it to solve a new problem. Compare your approach with the worked answer.
           </p>
           <p>
-            <b>Session two · 30–60 minutes.</b> Change one lab setting. Export a run, sketch a graph
-            or explain the result to a peer. Revisit questions in your review queue. Work on the
-            term project for an extra session if needed. The optional climate study can extend the
-            final project each year.
+            <b>Session two · 30–60 minutes.</b> Choose Explore to test a prediction. Then use Apply
+            to work through three questions with a new set of data. Check each step, write a field
+            note and finish the quick check. Revisit questions in your review queue.
           </p>
           <p>
             At the end of each year, compare your four project briefs. Keep one unchanged as
