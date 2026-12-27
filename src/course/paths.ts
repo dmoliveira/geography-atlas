@@ -328,6 +328,8 @@ export const paths = [
         'PROJ · Coordinate axis order',
         'https://proj.org/en/stable/faq.html#why-is-the-axis-ordering-in-proj-not-consistent',
       ],
+      ['PROJ · UTM zones', 'https://proj.org/en/stable/operations/projections/utm.html'],
+      ['PostGIS · Buffer end styles', 'https://postgis.net/docs/ST_Buffer.html'],
       ['GDAL · Raster resampling', 'https://gdal.org/en/stable/programs/gdalwarp.html'],
     ],
   },

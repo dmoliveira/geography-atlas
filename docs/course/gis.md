@@ -24,6 +24,14 @@ A lamp with a measured output of zero is different from a lamp that nobody teste
 
 Dates matter when combining layers. A new lamp may appear in the inventory after the most recent night survey. Comparing the two datasets as though they describe the same moment can create a false gap.
 
+### Ask what the map showed last year
+
+A walking survey records the same footbridge on three visits. It was open on 1 March, closed for repairs on 20 March and open again on 12 April. A map made from the latest record would send a walker across it in every month. A map of the history needs both a stable bridge ID and a time for each observation.
+
+Suppose the repair log gives exact dates of the changes. Store each state with a start date and an end date. Include the start and exclude the end. The closure then covers 20 March up to the beginning of 12 April. A query for 12 April finds only the reopened state.
+
+An inspection on 20 March alone tells us less. The bridge might already have been closed for days. In that case label the observations as snapshots and keep the change date unknown. A tidy timeline can conceal gaps in evidence.
+
 **Worked example** For a campus inventory, record a lamp as a point with a stable identifier and installation date. A map of illumination needs brightness estimates across the surrounding ground. Counting lamps and measuring illumination answer different questions.
 
 **Try it** Design layers for a cycleway study. Decide how to represent path geometry, repair stations and surface temperature. Give each layer an attribute and a unit where appropriate.
@@ -98,6 +106,22 @@ Mark points along the paths, including between lamps, at turns and behind obstru
 
 </details>
 
+**Challenge** A log says a bridge is open from 1 June up to but excluding 10 June. Its closed state starts on 10 June. Which record should a query for 10 June return?
+
+- A. The open record only
+- B. Both records
+- C. The closed record only
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The open interval ends just before 10 June. The closure includes its start date. With these exact change dates, a single record describes that day.
+
+- **If you chose A** The last date in the open interval is excluded. Look for the state that starts on the requested day.
+- **If you chose B** Treating both ends as inclusive would create two matches. Apply the stated rule to each record.
+
+</details>
+
 ## 02 · Vector geometry and topology
 
 Points mark locations, lines represent paths and polygons enclose areas. Topology describes relationships such as touching, containment and connectivity. Two roads can cross in a drawing while an overpass keeps them disconnected. Conversely, a tiny drafting gap can prevent a routing algorithm from following a real junction.
@@ -121,6 +145,14 @@ Test both missed connections and false connections. A close pair on the same lev
 Trace a route through each intended connection. Count the number of disconnected parts before and after editing. A drop in that number could indicate a successful repair or an accidental shortcut across a barrier.
 
 For district polygons, compare shared boundaries and check for narrow gaps or overlaps. A polygon can have valid rings yet fit badly with its neighbour. Geometry checks on individual shapes and topology checks across a layer answer different questions.
+
+### Look for a hole in a polygon
+
+A park surrounds a privately owned courtyard. Draw the park boundary as a closed ring and draw the courtyard boundary inside it. The inner ring creates a hole. A point inside the courtyard lies inside the outer ring but outside the park. Shading only the outer shape would hide the exclusion.
+
+Suppose the outside measures 100 m by 80 m and the courtyard measures 20 m by 30 m. Subtract its 600 m² from 8,000 m² to get 7,400 m² of park. To measure the total length of the fence, add the two perimeters instead. The outer fence is 360 m and the inner one is 100 m.
+
+Now imagine a second detached park across the road. A single feature can contain several separate polygons. Each can have its own holes. Check the geometry before treating all the rings as independent parks.
 
 **Worked example** Two paths end at (10, 5) and (10.02, 5) in metres. Snapping moves nearby points onto a shared position. Their 0.02 m gap is small enough for a 0.05 m snapping tolerance to join them. Applying the same correction across an entire city could merge separate features where the drawing is more precise.
 
@@ -196,6 +228,22 @@ Check that the two approaches at A share a node and that the same is true at C. 
 
 </details>
 
+**Challenge** A rectangular reserve measures 60 m by 40 m. A 10 m square inside it is excluded. How much area belongs to the reserve?
+
+- A. 2,400 m²
+- B. 2,300 m²
+- C. 2,500 m²
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The outer area is 60 × 40 = 2,400 m². The hole removes 10 × 10 = 100 m². The result is 2,300 m², even though the outer boundary remains in the same place.
+
+- **If you chose A** That is the outer rectangle. Test a point in the middle of the excluded square against the park boundary.
+- **If you chose C** An inner boundary can add fence length. For area it removes the land inside it from the feature.
+
+</details>
+
 ## 03 · Raster cells and resolution
 
 A raster divides space into rows and columns. Each cell stores a value such as elevation or a land-cover code. Resolution describes its footprint. Smaller cells can capture finer details from adequate observations but cost more memory. A missing value needs a separate marker so zero can remain a valid measurement.
@@ -219,6 +267,22 @@ A cell marked as missing is outside the measured support of the calculation. Zer
 Halving cell width doubles both the number of columns and the number of rows. Four times as many values must be stored and processed. More bands multiply the cost again. Compression and file headers change the size on disk. Raw byte counts tell you how large the values would be when unpacked.
 
 A finer display can show smaller squares without adding detail to the original measurements. To resolve a narrow footpath, check whether the instrument and the sampling method can actually distinguish it from its surroundings.
+
+### Carry a mask alongside the values
+
+A rainfall grid records 0, 4, 8 and an unobserved cell. A missing cell can look like a dry one when a program fills empty storage with zero. The average of the three observations is 4 mm. Treating the blank as a fourth observation reduces the mean to 3 mm.
+
+One option is a separate validity mask. Give each cell a flag that says whether its measurement is usable. Keep the measured zero. A program can ignore a stored placeholder wherever the flag is false. Report the valid fraction as well as the mean, because the unobserved part may have had different weather.
+
+Run the program and change the placeholder to 99. The result should stay the same. Then change the third flag to false. The mean becomes 2 mm and the valid fraction falls to one half. Set all four flags to false to return an unknown mean.
+
+```js
+const values = [0, 4, 8, 0]
+const valid = [true, true, true, false]
+const used = values.filter((_, i) => valid[i])
+const mean = used.length ? used.reduce((s, n) => s + n, 0) / used.length : null
+console.log(mean, used.length / values.length) // 4 0.75
+```
 
 **Worked example** A 1 km square divided into 10 m cells contains 100 rows by 100 columns, or 10,000 cells. At 5 m resolution there are 40,000. A single four-byte band then needs 160,000 bytes before compression and metadata.
 
@@ -293,6 +357,22 @@ The original band needs 12 × 2 = 24 bytes. The finer grid has eight columns and
 
 </details>
 
+**Challenge** A grid has four equal cells. The measured rainfall depths are 0, 6 and 12 mm. The fourth cell has no observation. What are the observed mean and valid fraction?
+
+- A. 6 mm and 75%
+- B. 4.5 mm and 100%
+- C. 9 mm and 50%
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** Three of the four cells have observations. The dry cell is among them. Divide 0 + 6 + 12 by three to obtain 6 mm and report the three-quarter coverage.
+
+- **If you chose B** This uses all four cells. The placeholder gives no information about rainfall.
+- **If you chose C** The zero is a measurement and belongs in the average. Check which one of the four cells is actually missing.
+
+</details>
+
 ## 04 · Coordinate reference systems
 
 A coordinate reference system (CRS) tells software how coordinate numbers relate to Earth. A geographic system generally uses angles. A projected system uses plane coordinates in linear units. Assigning a missing definition tells software how to interpret existing numbers. Reprojecting computes new numbers for a target system. Choosing the wrong operation can move a layer far from its true location.
@@ -316,6 +396,14 @@ Keep a copy of the original values. A misplaced layer can still look convincing 
 For local length calculations, select a suitable projected CRS with small distortion across the area of interest. For comparisons of regional area, consider an equal-area projection. A distance measured on a world map in metres can still suffer large distortion. Units alone cannot guarantee accuracy.
 
 Record the source and target systems and any transformation used. Where the ground is moving, also record the coordinate epoch. Another person should be able to retrace the chain of decisions.
+
+### Choose a zone for a survey near São Paulo
+
+Universal Transverse Mercator, or UTM, divides most of the world into numbered longitude zones. In the ordinary six-degree pattern, zone 1 starts at 180° W. Moving east, each zone gets the next number. The projection in each zone is centred on a different meridian.
+
+Use the city study’s São Paulo point at longitude −46.63° and latitude −23.55°. Add 180 to the longitude and divide by six. The result is about 22.23. Take the integer part and add one to get zone 23. Its longitude span is 48° W to 42° W. The point is in the Southern Hemisphere, which also matters when selecting the coordinate system.
+
+The formula needs care at the antimeridian and in the special zones of northern Europe. A survey crossing a zone boundary may need a single suitable projection for the whole area. Keep the zone, hemisphere and datum with a pair of metre coordinates.
 
 **Worked example** A GPS file contains longitude 151.21 and latitude −33.87 in degrees. Labelling both as metres would place the point close to the target grid origin. First declare the known source correctly, then transform into a suitable local projection for distance calculations.
 
@@ -390,6 +478,22 @@ The differences would be 0.010 m and 0.005 m, about a centimetre and half a cent
 
 </details>
 
+**Challenge** A point lies at 47° W and 10° N. In the ordinary six-degree scheme, which UTM zone and hemisphere apply?
+
+- A. Zone 22, northern hemisphere
+- B. Zone 23, northern hemisphere
+- C. Zone 23, southern hemisphere
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The longitude gives (180 − 47) ÷ 6 ≈ 22.17, so the zone is 23. The latitude is positive, placing the point north of the equator.
+
+- **If you chose A** The integer part counts the complete zones west of the point. Add one to identify the zone containing the point.
+- **If you chose C** The zone is correct. Hemisphere in this calculation follows latitude, which is north of the equator.
+
+</details>
+
 ## 05 · Buffers and proximity
 
 A buffer represents locations within a chosen distance of a feature. For points on a plane this gives circles. Buffers around lines can represent corridors. Use an appropriate distance metric and units. A radius measured in plan view is useful for screening, although barriers or slopes can make actual travel much longer.
@@ -423,6 +527,14 @@ const hits = centres.map(([x, y]) => {
 })
 console.log(hits, hits.some(Boolean), hits.every(Boolean))
 ```
+
+### Decide where a corridor ends
+
+A team surveys a straight 100 m stretch of canal. It wants to include ground up to 10 m on either side. A flat-ended buffer stops at the two survey limits. Its width is 20 m, giving a rectangle of 2,000 m².
+
+If the question is which points lie within 10 m of any part of the surveyed line, include the regions around the endpoints. Each contributes a semicircle of radius 10 m. Together they add about 314 m². The round-ended corridor covers roughly 2,314 m².
+
+Software may also offer square ends that extend the rectangle by 10 m at both ends. This version includes corners more than 10 m from the line. Try a point 9 m beyond one end and 9 m to the side. It fits the square extension, but its distance from the endpoint is about 12.7 m.
 
 **Worked example** A point 300 m east and 400 m north of a sensor is exactly 500 m away on a flat grid. A rule including distances up to and including 500 m selects it. A strict less-than test excludes the boundary.
 
@@ -498,6 +610,22 @@ The farthest nearest-sensor distance is 300 m, at sample 8. That radius covers a
 
 </details>
 
+**Challenge** A straight 50 m segment has a 5 m buffer on both sides. How much extra area do round ends add compared with flat ends?
+
+- A. About 157 m²
+- B. About 500 m²
+- C. About 78.5 m²
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The end pieces form one complete disk of radius 5 m. Its area is π × 5² ≈ 78.5 m². The original length affects the shared rectangular part.
+
+- **If you chose A** Each end contributes half a disk. Count the two halves together before multiplying by the disk area.
+- **If you chose B** This is the central rectangle. Both styles include it. Find the area of the two added ends.
+
+</details>
+
 ## 06 · Overlay and spatial joins
 
 Overlay can cut geometry into new pieces. A spatial join associates records according to a spatial relationship. A point-in-polygon join can assign schools to districts without cutting a school. Intersect a road line with each district polygon to get the portions inside each area. Intersect it with boundary lines alone and a simple crossing yields a point. Check whether the desired relationship permits multiple matches.
@@ -519,6 +647,14 @@ The distinction also matters for area. If a parcel crosses a district boundary, 
 ### Check conservation and boundaries
 
 When disjoint districts cover the whole study area, the sum of the pieces should recover the original length or area within a stated tolerance. Gaps can produce a shortfall. Overlapping districts can produce excess. A road on a shared edge may appear in both polygons even if their interiors do not overlap. Give that road an explicit allocation rule.
+
+### Transfer a count across new boundaries
+
+An old census block contains 120 residents. A new district covers three quarters of the block’s area. The other quarter lies in a second district. With an assumption of even density the first gets an estimate of 90 residents and the second gets 30. This is area-weighted interpolation.
+
+Now add a residential land layer. Suppose the two parts have equal amounts of residential land and the rest is a lake. Weighting by residential area gives 60 residents in each district. That estimate uses a different assumption about where the residents live.
+
+Both estimates conserve the total. Compare them with a held-out count if one is available. A building footprint can improve the allocation, but it cannot tell you how many floors or occupied homes a building contains. Describe the estimates as modelled values and retain the original count.
 
 **Worked example** A road crosses two districts. Joining its entire 8 km length to both would yield 16 km if summed. Split at the boundary and measure each resulting part. If the parts are 3 km and 5 km, their sum recovers the original. For a road running along the shared boundary, both polygons can include the same length. Decide who gets that segment before adding totals.
 
@@ -594,6 +730,22 @@ Keep the original segment ID, district ID, measured length, allocation fraction 
 
 </details>
 
+**Challenge** A block has 200 residents. District A receives half the block’s total land area but only a quarter of its residential land. Under uniform density on residential land alone, how many residents are allocated to A?
+
+- A. 100
+- B. 50
+- C. 150
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** District A contains one quarter of the land used by this model. Its estimate is 200 × 0.25 = 50. The other district gets 150, so the total remains 200.
+
+- **If you chose A** This divides the head count by all land area. The stated model gives weight only to residential land.
+- **If you chose C** That is the share assigned to the other district. Check which side receives one quarter of the residential land.
+
+</details>
+
 ## 07 · Resampling a grid
 
 Moving a raster onto a new grid requires estimates at new cell centres. Nearest neighbour copies the closest old value and preserves category codes. Bilinear interpolation first blends two values along each of two rows, then blends the two row results. It can smooth a continuous field but create meaningless categories. Changing grid spacing does not create new observations.
@@ -615,6 +767,14 @@ This bilinear estimate gives greater weight to nearer corners. If all four value
 ### Preserve the right quantity
 
 Imagine four old cells combining into one new cell. If they contain household counts, the new value should preserve the sum when the cells fit exactly. If they contain equal-area temperature averages, a mean may be appropriate. If they store land-cover classes, you might choose the most frequent class or record each class's area fraction.
+
+### Preserve totals across a shifted grid
+
+A one-dimensional strip of land has two 10 m cells. They contain 40 and 20 seedlings. A target grid splits the strip into lengths of 5, 10 and 5 m. The middle cell overlaps half of each source cell. How many seedlings should each target cell contain?
+
+Assume the seedlings are uniformly spread within each source cell. The first target gets half of 40, the middle gets half of 40 plus half of 20, and the last gets half of 20. The estimates are 20, 30 and 10. Their sum is 60, the original total.
+
+For a two-dimensional grid, use the intersection area divided by the source cell’s area as the weight for each contribution. A target cell partly outside the source grid has less support. Distinguish its uncovered part from a surveyed patch with zero seedlings.
 
 **Worked example** Four surrounding temperatures are 12, 14, 18 and 20°C. Arrange 12 and 14 along the top, 18 and 20 along the bottom. At each row midpoint you get 13 and 19. Halfway between those results, (13 + 19) ÷ 2 = 16°C. If the numbers are soil types, the value 16 may have no defined meaning.
 
@@ -688,6 +848,22 @@ The new cell should contain 10 + 18 + 14 + 22 = 64. The interpolated 15 describe
 
 </details>
 
+**Challenge** An old cell contains 80 trees. New cells cover 30% and 70% of its area without overlap. What estimates preserve the total under the uniform-density assumption?
+
+- A. 24 and 56
+- B. 40 and 40
+- C. 30 and 70
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** Multiply 80 by each fraction of the original area. The estimates are 24 and 56. The two fractions sum to one, so the full count is accounted for.
+
+- **If you chose B** This gives each target an equal share. Compare the areas actually covered by the two new cells.
+- **If you chose C** These numbers describe percentages. Apply them to the original count of 80 trees.
+
+</details>
+
 ## 08 · A portable GeoJSON layer
 
 GeoJSON represents geographic objects in text. A Feature combines geometry with properties. A FeatureCollection groups features. Standard GeoJSON uses WGS 84 longitude then latitude in decimal degrees. A third coordinate, if present, gives height in metres relative to the WGS 84 ellipsoid. A polygon ring must close by repeating its first position and have at least four positions. Validate the shape as well as the syntax.
@@ -720,6 +896,14 @@ const station = {
 const layer = {type: "FeatureCollection", features: [station]}
 console.log(JSON.stringify(layer))
 ```
+
+### Bound a group of islands across the date line
+
+A GeoJSON bounding box gives the coordinate limits of a feature. In two dimensions the order is west, south, east, north. Near the antimeridian the west longitude can be numerically larger than the east longitude. The GeoJSON standard gives an example near Fiji.
+
+Imagine points at 178° E and 179° W, with latitudes between 19° S and 16° S. A box covering the short span has values [178, −19, −179, −16]. The longitude range wraps at 180°. It covers two degrees eastwards to the seam and one more degree on the other side.
+
+Sorting the two signed longitudes would produce a box 357° wide. For the short box, a longitude qualifies if it is at least 178° or at most −179°. A latitude still has to lie between −19° and −16°. A box test tells you where to look for a feature. It cannot determine its precise outline.
 
 **Worked example** A point geometry can be written as {"type":"Point","coordinates":[-3,52]}. The first coordinate lies west of Greenwich and the second north of the equator.
 
@@ -791,5 +975,21 @@ Inspect the geometry type and the order of the positions. For a MultiLineString,
 
 - **If you chose A** Both signs match the field card but the first slot in a GeoJSON position is longitude. A range check alone would accept this swapped pair.
 - **If you chose B** The order is right. Which sign distinguishes west of the prime meridian from east?
+
+</details>
+
+**Challenge** A GeoJSON bounding box has values [178, −19, −179, −16]. Which sample point falls inside it?
+
+- A. [0, −17]
+- B. [179, −20]
+- C. [−179.5, −17]
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The longitude lies between 180° W and 179° W, part of the wrapped interval. The latitude lies between 19° S and 16° S, so both tests pass.
+
+- **If you chose A** The latitude qualifies. Longitude zero lies far from the narrow strip that wraps around the antimeridian.
+- **If you chose B** The longitude qualifies. Check whether the latitude lies north of the southern boundary.
 
 </details>
