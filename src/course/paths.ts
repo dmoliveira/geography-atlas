@@ -210,7 +210,10 @@ export const paths = [
         'https://education.nationalgeographic.org/resource/population-density/',
       ],
       ['WorldPop · Population-weighted density', 'https://www.worldpop.org/methods/pwd/'],
-      ['UN · Population by age and sex', 'https://population.un.org/dataportal/about/userguide'],
+      [
+        'UN · Population by age and cohort',
+        'https://population.un.org/wpp/assets/Files/WPP2024_Methodology-Report_Final.pdf#page=67',
+      ],
       [
         'Eurostat · Cities and commuting zones',
         'https://ec.europa.eu/eurostat/web/cities/methodology',
