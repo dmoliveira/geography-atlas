@@ -1,6 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { drainage, flow, heights, width, sightline } from '../src/labs/models'
+import { readFileSync } from 'node:fs'
+import { parseBook } from '../src/course/parse'
+import { drainage, flow, heights, width, sightline, neighbours, spacing } from '../src/labs/models'
 const at = (row: number, column: number) => (row - 1) * width + column - 1
 
 test('every upstream set is the exact inverse of the forward paths, including edges and sinks', () => {
@@ -42,6 +44,19 @@ test('line of sight tests only interior points and preserves the reference frame
   assert.throws(() => sightline([0, 0, 0], -1))
   assert.throws(() => sightline([0, NaN, 0], 1))
   const row = heights.slice(at(11, 1), at(12, 1))
+  const lessons = parseBook('terrain', readFileSync('docs/course/terrain.md', 'utf8'))
+  for (const [column, x, height] of lessons[6].problem!.rows) {
+    const i = Number(column) - 1
+    assert.equal(x, (i * spacing).toLocaleString('en-US') + ' m')
+    assert.equal(height, row[i] + ' m')
+  }
+  const steps = neighbours(heights, width, at(11, 13))
+  for (const [direction, height, kind] of lessons[3].problem!.rows) {
+    const initials = direction.replace(/north|south|east|west/gi, (word) => word[0].toUpperCase())
+    const step = steps.find((s) => s.direction === initials)!
+    assert.equal(heights[step.next] + ' m', height)
+    assert.equal(kind, step.length === 1 ? 'Cardinal' : 'Diagonal')
+  }
   for (const lift of [0, 233, 234]) {
     const { limit, points } = sightline(row, lift)
     assert.equal(limit.column, 10)

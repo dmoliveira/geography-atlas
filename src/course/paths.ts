@@ -464,6 +464,18 @@ export const paths = [
         'https://grass.osgeo.org/grass-stable/manuals/r.watershed.html',
       ],
       ['GRASS · Visibility', 'https://grass.osgeo.org/grass-stable/manuals/r.viewshed.html'],
+      [
+        'USGS · From lidar to a terrain model',
+        'https://www.usgs.gov/faqs/what-difference-between-lidar-data-and-a-digital-elevation-model-dem',
+      ],
+      [
+        'Esri · Hillshade geometry',
+        'https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/how-hillshade-works.htm',
+      ],
+      [
+        'Esri · Flow accumulation',
+        'https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/how-flow-accumulation-works.htm',
+      ],
     ],
   },
   {
