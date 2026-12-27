@@ -150,6 +150,18 @@ test('trip delays and site trade-offs follow the network and project scores', ()
     Array.from('ABCDEF', (id) => minutes('A', id)),
     [0, 3, 2, 7, 10, 12],
   )
+  const siteTables = lessons.filter((l) => ['design-04', 'design-08'].includes(l.id))
+  for (const { problem } of siteTables) {
+    const table = problem!.rows.map(([site, access, affordability]) => [
+      site,
+      Number(access),
+      Number(affordability),
+    ])
+    assert.deepEqual(
+      table,
+      rankSites(60, 'None').map((s) => [s.name, s.access, s.cost]),
+    )
+  }
   checkText(
     'design-04',
     ...rankSites(60, 'None')

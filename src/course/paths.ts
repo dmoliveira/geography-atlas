@@ -550,6 +550,10 @@ export const paths = [
         'Geographic Data Science with Python · Spatial inequality',
         'https://geographicdata.science/book/notebooks/09_spatial_inequality.html',
       ],
+      [
+        'UK government · Trade-offs and sensitivity in decision analysis',
+        'https://www.gov.uk/government/publications/green-book-supplementary-guidance-use-of-multi-criteria-decision-analysis/use-of-multi-criteria-decision-analysis-in-options-appraisal-of-economic-cases',
+      ],
     ],
   },
 ] as const
