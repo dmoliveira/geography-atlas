@@ -24,6 +24,14 @@ A precipitation comparison often needs both an amount and a fraction. An extra 2
 
 The course uses monthly estimates from NASA POWER. A grid cell represents a region. Its temperature series describes air near the surface, at 2 m height. The weather at a particular school or on a mountain ridge within the cell can differ. A place name gives you a way to find the cell on the map. Use the coordinates and dataset period when you record the result.
 
+### Compare the shape of two years
+
+Look at the annual temperature curves for Singapore and Ulaanbaatar in the city study. Each point represents the mean for a calendar month across 1991–2020. In the Singapore cell the highest monthly mean is 27.96°C in May and the lowest is 25.88°C in January. Their difference is 2.08°C.
+
+In the Ulaanbaatar cell July averages 17.06°C and January averages −20.97°C. Subtracting a negative value gives a range of 38.03°C. Notice how much a chart can change if each city gets its own vertical scale. Draw both curves against the same scale to compare their seasonal swings.
+
+Now ask which city has the less predictable weather on a given day. The two ranges cannot answer that question. One describes how far apart the monthly averages are. For day-to-day variation you would need observations within the months. To compare January across years you would need a separate January mean for each year.
+
 **Worked example** In a classroom dataset, long-term January means are 18°C at the coast and 7°C inland. This January the means are 19°C and 10°C. The anomalies are 19 − 18 = +1°C and 10 − 7 = +3°C. The coast is still warmer. The inland month is more unusual in degrees above its own average.
 
 **Try it** A station reports 50, 55, 55 and 100 mm for four successive months. Compare the mean and median. Explain why neither is enough to define a climate normal.
@@ -97,6 +105,22 @@ The difference between May and November is already 0.75°C. It exceeds the Janua
 
 </details>
 
+**Challenge** A city has a range of only 2°C across its twelve monthly means. What could you conclude about the difference between its hottest and coldest days?
+
+- A. It must be 2°C
+- B. It cannot exceed 2°C
+- C. The monthly means alone cannot give that difference
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The range compares the highest and lowest monthly averages. Many different daily sequences can have the same averages. To calculate the range of daily temperatures, specify the daily statistic and find its extremes.
+
+- **If you chose A** Think about a month with many warm days and one exceptionally hot day. Which feature of that month does a mean retain?
+- **If you chose B** A monthly mean is an average. It does not set an upper limit for individual readings within the month.
+
+</details>
+
 ## 02 · Tilt, sunlight and seasons
 
 Earth’s axis tilts about 23.4° from the perpendicular to its orbital plane. At the June solstice the north leans towards the Sun. Compare 40° N with 40° S on that date. The northern site gets more daylight and the midday Sun sits higher in its sky. At the December solstice their roles reverse. A beam spreads its energy over more ground at a shallow angle. Opposite hemispheres therefore experience opposite seasons at the same Earth–Sun distance.
@@ -113,7 +137,7 @@ Near an equinox the boundary between light and darkness runs close to both poles
 
 The latitude where the Sun is directly overhead at local solar noon is called the solar declination. Treat north as positive. At a June solstice it is about +23.4°. At a December solstice it is about −23.4°. Near an equinox it passes through zero.
 
-Subtract the site's latitude from the declination and take the absolute value. This is how far the noon Sun is from directly overhead. Subtract that angle from 90° to get solar elevation. At 40° N in June the difference is 40 − 23.4 = 16.6°. The noon elevation is therefore about 73.4°.
+Subtract the site’s latitude from the declination and take the absolute value. This is how far the noon Sun is from directly overhead. Subtract that angle from 90° to get solar elevation. At 40° N in June the difference is 40 − 23.4 = 16.6°. The noon elevation is therefore about 73.4°.
 
 At 40° N in December the difference is 40 − (−23.4) = 63.4°. The noon elevation falls to about 26.6°. A negative elevation means the Sun is below the horizon even at noon. Check that sign before using a shadow formula.
 
@@ -122,6 +146,14 @@ At 40° N in December the difference is 40 − (−23.4) = 63.4°. The noon elev
 For a vertical pole on level ground, the pole and its shadow form the perpendicular sides of a right triangle. The tangent of the solar elevation is pole height divided by shadow length. Divide the pole height by the tangent to find the length. At 45° the two lengths match. As the Sun approaches the horizon the shadow grows very long.
 
 Solar noon occurs when the Sun crosses the local meridian. Clock noon can fall earlier or later. For a repeatable comparison, record the date, location, time convention and whether surrounding buildings obscure the Sun.
+
+### A day when the Sun never sets
+
+Stand at 70° N in the simple solar model. At the June solstice the noon Sun is 90 − (70 − 23.4) = 43.4° above the horizon. At local midnight it reaches the lowest point of its daily path. How high is that point?
+
+The north celestial pole is 70° above the northern horizon at this site. The Sun is 90 − 23.4 = 66.6° from that pole. On the lower part of its daily circle it lies 70 − 66.6 = 3.4° above the horizon. In the flat-horizon model it stays in view for the full day.
+
+The same reasoning gives the approximate edge of the midnight Sun. At 66.6° N the Sun just touches the horizon at the lowest point. A mountain, the apparent width of the Sun or refraction can change what a person sees from a particular spot.
 
 **Worked example** An equinox occurs as the Sun crosses the celestial equator. Day and night are then nearly equal in length. At the equator the Sun passes nearly overhead at solar noon. At 45° N its noon elevation is about 45°. The same beam covers about 1.41 times as much horizontal ground at that second location.
 
@@ -197,6 +229,22 @@ A negative noon elevation means the Sun remains below the horizon in this model.
 
 </details>
 
+**Challenge** In the same model at the June solstice, which northern site has the Sun strictly above the horizon at local midnight?
+
+- A. 60° N
+- B. 66.6° N
+- C. 75° N
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The lowest elevation at 75° N is 75 − 66.6 = 8.4°. It remains positive, so the model predicts 24 hours of daylight. The corresponding value at 60° N is negative.
+
+- **If you chose A** At this latitude the pole is 60° above the horizon. Subtract the 66.6° angular distance from the pole to the Sun.
+- **If you chose B** In this model the centre of the Sun touches the horizon here. The question asks for a site where it stays above.
+
+</details>
+
 ## 03 · The surface energy budget
 
 Sunlight delivers energy. The fraction a surface reflects is its albedo. An opaque surface absorbs the remaining fraction, 1 − albedo. Earth also emits infrared radiation. Greenhouse gases absorb and emit infrared radiation, changing how energy escapes to space. At the ground, evaporation, heat exchange with air and storage in materials further influence temperature.
@@ -220,6 +268,14 @@ For example, let the ground absorb 350 watts per square metre of sunlight. If 30
 Energy can warm the air by direct heat exchange. This is called sensible heat. It can also evaporate water, transferring energy as latent heat. Some energy moves into the soil or a building and can be released later. A tree-lined square and a dry paved square can divide the same incoming energy among different processes.
 
 Try writing a budget with inputs positive and losses negative. If the numbers leave a remainder, ask whether it represents storage, an unmeasured transfer or an error. A temperature difference alone cannot identify the missing term.
+
+### Compare shade with a brighter surface
+
+A designer has two ways to reduce the sunlight a paved square absorbs. A screen allows only half the original sunlight through. A brighter paving material reflects a larger fraction. The amount absorbed depends on both the sunlight reaching the pavement and its albedo.
+
+Start with 800 W per square metre and dark paving with albedo 0.25. The pavement absorbs 600 W per square metre. Under the screen, the same surface receives 400 and absorbs 300. Without the screen, a surface with albedo 0.5 would absorb 400. Combining both changes gives 200.
+
+A tempting shortcut is to add the two individual reductions, 300 and 200. That predicts only 100 reaches the pavement as absorbed energy. The second reduction applies to the sunlight that remains after shading. This calculation leaves out longwave radiation and heat exchanged with the air. A comparison of air temperatures would require further measurements.
 
 **Worked example** Two surfaces receive 600 W per square metre of sunlight. With albedos of 0.2 and 0.6, they absorb 480 and 240 W per square metre respectively. For the darker surface the calculation is 600 × (1 − 0.2) = 480. These values describe incoming shortwave power absorbed per unit area.
 
@@ -293,6 +349,22 @@ The new sensible heat is 320 − 40 − 60 = 220 W/m². It exceeds the paving va
 
 </details>
 
+**Challenge** A screen lets 40% of 600 W per square metre through to a pavement with albedo 0.25. How much sunlight does the pavement absorb per square metre?
+
+- A. 180 W
+- B. 240 W
+- C. 450 W
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** The screen transmits 600 × 0.4 = 240 W per square metre. The pavement absorbs 75% of that amount. Multiplication gives 240 × 0.75 = 180 W per square metre.
+
+- **If you chose B** That is the incoming power under the screen. Some of it will be reflected before it can warm the pavement.
+- **If you chose C** This would be the absorbed power without a screen. Apply the fraction transmitted before calculating absorption.
+
+</details>
+
 ## 04 · Pressure, rotation and wind
 
 Differences in pressure accelerate air from higher towards lower pressure. Face the direction the air is travelling. Earth’s rotation produces an apparent deflection called the Coriolis effect. Moving air turns to the right in the Northern Hemisphere and to the left in the Southern Hemisphere. Away from the equator and above surface friction, nearly steady large-scale wind can run parallel to pressure contours called isobars.
@@ -316,6 +388,24 @@ Draw an arrow for the wind, then an arrow for the deflection. In the northern ha
 ### Read the wind name backwards
 
 A westerly wind comes from the west and blows eastwards. A northwesterly comes from the northwest and blows towards the southeast. When converting a weather report to an arrow showing motion, reverse the named direction. Some map symbols use a shaft that points back towards the source, so read the key first.
+
+### Average two winds without losing north
+
+A station records wind from 350° and then from 10°. The arithmetic mean is 180°, a wind from the south. Draw both directions on a compass. They straddle north, so the mean should be near north. The mistake comes from treating a circular scale as a straight line.
+
+For a wind of speed s from bearing b, the eastward component of its motion is −s × sin(b) and the northward component is −s × cos(b). The minus signs reverse the reported direction. Average the two components separately. In this example both speeds are 5 m/s. The eastward parts cancel and the mean motion is about 4.92 m/s towards the south.
+
+The short program uses radians. Change the bearings to 90° and 270°. Both mean components should be nearly zero. When the mean vector vanishes, it has no direction even though both winds were strong.
+
+```js
+const readings = [[350, 5], [10, 5]]
+const components = readings.map(([from, speed]) => {
+  const b = from * Math.PI / 180
+  return [-speed * Math.sin(b), -speed * Math.cos(b)]
+})
+const mean = k => components.reduce((sum, v) => sum + v[k], 0) / readings.length
+console.log([mean(0), mean(1)].map(n => Number(n.toFixed(2)))) // [0, -4.92]
+```
 
 **Worked example** On a northern midlatitude weather chart, pressure decreases northward. For a west-to-east wind, a rightward deflection points south. It can balance the northward pressure force. Near the surface friction often lets air cross isobars towards lower pressure.
 
@@ -390,6 +480,22 @@ The eastward component follows the isobars. The northward component crosses them
 
 </details>
 
+**Challenge** Two equally long observations record 6 m/s from the east and 6 m/s from the west. What are the mean speed and the magnitude of the mean velocity, in that order?
+
+- A. 0 m/s and 0 m/s
+- B. 6 m/s and 6 m/s
+- C. 6 m/s and 0 m/s
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** Each speed is 6 m/s. The velocity vectors point in opposite directions and have equal lengths, so their mean is zero. There is no preferred direction for that zero vector.
+
+- **If you chose A** Speed measures how fast the air moves. Both instruments registered motion, even if the two velocities cancel.
+- **If you chose B** This averages the speeds twice. To get a mean velocity, keep track of direction before adding the two readings.
+
+</details>
+
 ## 05 · Water moving through a basin
 
 Rain and snow supply a basin. Water leaves in streams and returns to the air by evaporation from surfaces and transpiration from plants. The combined transfer to the air is evapotranspiration. Soil, snow and groundwater can store the difference. Write all terms over the same area and time period. Assume no water is imported or withdrawn and no groundwater crosses the boundary. Storage change then equals precipitation minus evapotranspiration minus runoff measured at the outlet.
@@ -413,6 +519,14 @@ With changing discharge, calculate a volume for each interval and add the result
 A snow-covered basin may receive most of its precipitation in winter. Its highest flow might occur during spring melt. In the winter balance, snow adds to storage. In spring, melt releases that water. An annual total can hide a large seasonal swing.
 
 A negative change in storage means the basin ended with less water than it began with. Before trusting a calculation, check that the implied drawdown is possible given the starting store. Also look for missing terms, especially pumping, transfers between basins and groundwater crossing the boundary.
+
+### Compare two wet cities month by month
+
+The course’s NASA POWER cells near Mumbai and Singapore each receive more than two metres of precipitation in a typical annual cycle. Their timing differs. Convert each monthly mean rate from millimetres per day to a depth by multiplying by the days in that month. Use a 365-day year here.
+
+For Mumbai the July rate is 25.57 mm per day. Multiplying by 31 gives 792.67 mm out of an annual 2,341.77 mm, or about 33.8%. Singapore’s July rate of 5.50 mm per day gives 170.50 mm out of 2,276.03 mm, or about 7.5%. The two annual amounts are similar enough to hide a large difference in July.
+
+Draw a bar for each month, once for each place. A store that collects runoff needs to carry water through gaps in supply. The annual total says little about the length of those gaps. Monthly averages can also hide an intense storm followed by a dry spell.
 
 **Worked example** Over one year a catchment receives 950 mm, returns 540 mm to the atmosphere and exports 350 mm in the stream. Each depth is a volume spread over the whole basin. Storage changes by 950 − 540 − 350 = +60 mm. A large unmeasured groundwater outflow would lower that estimate.
 
@@ -445,7 +559,7 @@ A model basin covers 5 km². Its three measured fluxes are given as equivalent d
 | Summer | 80 mm | 140 mm | 40 mm |
 | Autumn | 200 mm | 70 mm | 50 mm |
 
-**1. Track the store** Compute the storage change in each season and the amount remaining at each season's end. Which season draws down the most storage?
+**1. Track the store** Compute the storage change in each season and the amount remaining at each season’s end. Which season draws down the most storage?
 
 <details>
 <summary>Check step 1</summary>
@@ -488,6 +602,22 @@ The withdrawal is equivalent to 14 mm. It would take the summer store from 10 mm
 
 </details>
 
+**Challenge** A basin receives 3 mm per day on average in February and the same rate in March. Use 28 days for February. How much more water falls in March, expressed as depth?
+
+- A. 9 mm more
+- B. 3 mm more
+- C. No difference
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** March has three additional days. At 3 mm per day they add 9 mm. The two monthly totals are 93 and 84 mm, even though the mean daily rates agree.
+
+- **If you chose B** The extra days each bring 3 mm in the average calculation. Count the number of additional days in March.
+- **If you chose C** Equal rates over unequal periods yield different totals. Compare the duration of the two months.
+
+</details>
+
 ## 06 · Mountains and rain shadows
 
 Moist air forced up a mountain expands as pressure falls and generally cools. If it cools enough for saturation, droplets can form and precipitation can fall. Descending air on the other side compresses and warms. Its relative humidity can drop, producing a relatively dry rain shadow downwind. Wind direction determines which side is exposed.
@@ -511,6 +641,14 @@ That gives a way for a parcel to arrive warmer and drier on the far side of a ri
 A rain shadow describes a pattern downwind of mountains. The position of the slopes matters relative to the wind. Across a coastal range, a prevailing onshore wind can favour precipitation on the seaward slopes. During a different wind pattern, an inland slope may receive the lift.
 
 A dry place may have several reasons for being dry. Along the Atacama coast the ocean, persistent atmospheric circulation and the Andes all influence the supply and movement of moisture. A strong explanation checks which processes operate together.
+
+### Why fog follows a river valley in Peru
+
+On 26 July 2015 the Landsat 8 satellite recorded a cloud bank over the southern coast of Peru. The fog extended inland along the valleys of the Yauca and Acarí rivers. At the same time, adjacent uplands were visible above the cloud. This is a useful clue about the depth of the moist marine air.
+
+Imagine drawing a section along a valley and then another over the ridge next to it. If the clouds are confined to a low layer, a hillside can block them while a gap admits them. The inland reach of that layer can therefore vary over short distances along the coast.
+
+A foggy morning can occur where the annual rainfall is low. Fog is made of suspended droplets. Rainfall requires drops to fall and reach the surface. Compare the satellite image with a rain gauge, a record of visibility and a wind observation. Each tells you something different about the same event.
 
 **Worked example** A west wind blows from west to east. On a north–south chain, western slopes face that arriving air. The east can be drier. Reverse the wind and the sides swap. The Atacama Desert in northern Chile lies west of the Andes. The mountains limit moisture arriving from the east, and persistent high pressure also keeps storms away.
 
@@ -585,6 +723,22 @@ The crest would be 24 − 30 = −6°C. Warming by 25°C gives 19°C in the vall
 
 </details>
 
+**Challenge** Low marine clouds extend inland along one valley. A nearby ridge rises above the cloud layer. Which observation best tests whether the valley channels the moist air?
+
+- A. A single rain total from a gauge far inland
+- B. Simultaneous wind and visibility records along the valley and across the ridge
+- C. A map of mean annual temperature alone
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** Comparing a route through the gap with one over higher ground tests the proposed topographic control. Wind direction helps distinguish inland movement from cloud forming locally.
+
+- **If you chose A** Rain at one station cannot show how a shallow layer of cloud moves through a particular valley. Look for evidence of direction and height.
+- **If you chose C** Temperature averages describe background conditions. A short-lived fog bank requires observations at the time of the event.
+
+</details>
+
 ## 07 · Ocean currents and coasts
 
 The ocean stores heat and redistributes it through currents. Near the surface winds transfer momentum to water, while density differences and mixing also influence circulation. In some coastal settings, offshore transport at the surface draws colder water up from below. This upwelling can bring nutrients into sunlit waters. Along Peru and Chile in the Humboldt Current system, those nutrients feed microscopic algae that help support fisheries.
@@ -608,6 +762,14 @@ Water rising from depth is often cooler and richer in nutrients. At the surface,
 ### Look beneath the surface
 
 Plot temperature against depth with zero at the top. A thin zone in which temperature falls quickly is called a thermocline. If a particular temperature occurs much closer to the surface near shore than offshore, the contrast can suggest a tilt in the layers. Repeat the profiles through a wind change to test that explanation.
+
+### How deep does the warming reach?
+
+Consider two square metres of sea, one above a shallow mixed layer and the other above a deep one. A mixed layer is a surface zone where stirring keeps properties such as temperature fairly uniform. Imagine both patches gain the same amount of heat. The deeper layer shares that energy among more water.
+
+Use a classroom estimate of 4 million joules to warm a cubic metre of seawater by 1°C. A layer 5 m deep beneath one square metre holds 5 m³. A gain of 20 million joules warms it by about 1°C. Spread that gain through a 20 m layer and the rise is about 0.25°C.
+
+This experiment holds mixing depth fixed and excludes currents. In the ocean, a wind change can deepen the mixed layer and bring cooler water into it. Check profiles before and after a temperature change to distinguish redistribution from heat entering or leaving the surface.
 
 **Worked example** In a simulated week a coastal buoy cools from 18°C to 14°C while a buoy far offshore stays near 18°C. Persistent winds favouring offshore surface transport make upwelling a plausible explanation. A passing cold current could also contribute.
 
@@ -683,6 +845,22 @@ Repeat the two profiles before and after a wind reversal. Compare them with curr
 
 </details>
 
+**Challenge** Two equally large patches gain equal heat. Both layers mix uniformly and lose no heat. One layer is 10 m deep and the other is 30 m deep. How do their temperature changes compare?
+
+- A. Both warm by the same amount
+- B. The deeper layer warms three times as much
+- C. The shallow layer warms three times as much
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The 30 m layer contains three times the water per square metre. With equal heat input its rise is one third as large. This comparison assumes the same heat capacity and no exchange with deeper water.
+
+- **If you chose A** The heat received per square metre is the same. Compare the volumes of water sharing that heat.
+- **If you chose B** Heating each cubic metre by a degree takes the same amount of energy. Which layer contains more cubic metres?
+
+</details>
+
 ## 08 · Cities and extreme heat
 
 Paving, shade, vegetation, building geometry and stored heat all affect urban temperatures. A satellite can estimate the surface temperature of a roof while a shaded weather sensor measures air near people. These are different quantities. Keep the time, instrument and height of observations visible when comparing neighbourhoods.
@@ -704,6 +882,14 @@ A narrow street may be shaded by buildings for much of the day. At night the sam
 First place two sensors side by side. If they disagree under the same conditions, investigate the offset. Then use identical shields, heights and logging intervals. Record the time of each measurement, cloud cover and wind. Compare simultaneous pairs so that a change in weather affects both sides of the comparison.
 
 Repeat on several days. Report individual contrasts as well as their mean. For a decision about shade at a school gate, measurements when the gate is busy may deserve special attention. For overnight cooling, the observations you need come hours later.
+
+### Separate a journey from a changing afternoon
+
+A student walks from a park to a square with an air sensor. At 14:00 the park reads 28°C. At 14:30 the square reads 31°C. The apparent difference is 3°C. During the walk the entire district may have warmed.
+
+Leave a second instrument at a reference site. Suppose its readings rise from 27°C to 29°C over the same period. Compare the moving instrument with the reference at each instant. The park is 1°C above its reference and the square is 2°C above its own simultaneous reference. The adjusted contrast is 1°C.
+
+This correction assumes the reference captures the background change at both sites. Repeat the route in reverse order and compare results. If the contrast changes sign with the direction of the walk, investigate how long the sensor takes to respond and whether the background trend really was shared.
 
 **Worked example** A satellite estimates a roof surface at 48°C at midday. A nearby air station reports 32°C. Subtracting them yields 16°C, but that difference mixes measurement types. If a matched air sensor at a nearby reference site reads 30°C at the same time, the urban air contrast is 32 − 30 = 2°C. Repeated comparisons tell us whether that pattern persists.
 
@@ -775,5 +961,21 @@ Subtract 0.5°C from every plaza air reading. The contrasts become +0.5, +1.5 an
 
 - **If you chose A** Matching the time helps, but the roof and the air respond differently to sunlight. Keep the measured quantity the same.
 - **If you chose C** The shared instrument helps calibration, but the Sun and weather can change between readings. Hold time constant too.
+
+</details>
+
+**Challenge** On another walk the air readings fall from 30°C at a plaza to 28°C at a park. The reference falls from 29°C to 26°C over the same interval. After adjustment, which site is warmer relative to the reference?
+
+- A. The plaza by 2°C
+- B. The park by 1°C
+- C. The park by 3°C
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The plaza is 30 − 29 = 1°C above the reference. The park is 28 − 26 = 2°C above it. Under the shared-trend assumption, the park has the higher adjusted temperature by 1°C.
+
+- **If you chose A** That compares the two raw readings. Subtract the simultaneous reference reading at each stop before comparing the sites.
+- **If you chose C** Three degrees is the change at the reference site alone. Compare each stop with the reference at the same time.
 
 </details>

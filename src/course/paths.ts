@@ -146,6 +146,10 @@ export const paths = [
         'NASA · Rain and vegetation in the Atacama',
         'https://science.nasa.gov/earth/earth-observatory/atacama-greening-144989/',
       ],
+      [
+        'NASA · Fog in the Yauca and Acarí valleys',
+        'https://science.nasa.gov/earth/earth-observatory/foggy-peruvian-valleys-89312/',
+      ],
       ['NOAA · Coastal upwelling', 'https://oceanexplorer.noaa.gov/ocean-fact/upwelling/'],
       ['NOAA · Weather and climate', 'https://oceanservice.noaa.gov/facts/weather_climate.html'],
       [
@@ -166,6 +170,7 @@ export const paths = [
         'https://oceanservice.noaa.gov/facts/windward-leeward.html',
       ],
       ['EPA · Urban heat islands', 'https://www.epa.gov/heatislands/what-are-heat-islands'],
+      ['EPA · Measuring urban heat', 'https://www.epa.gov/heatislands/measuring-heat-islands'],
       [
         'NOAA · The water cycle',
         'https://www.noaa.gov/education/resource-collections/freshwater/water-cycle',

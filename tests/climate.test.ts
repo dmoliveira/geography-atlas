@@ -10,7 +10,29 @@ const cell = (id: string) => data.features.find((f) => f.id === id)!
 const close = (x: number, y: number) => assert.ok(Math.abs(x - y) < 1e-7, x + ' differs from ' + y)
 
 test('climate cells have 12 months, unique coordinates and repeatable public queries', () => {
-  const [seasons, sun] = parseBook('climate', readFileSync('docs/course/climate.md', 'utf8'))
+  const [seasons, sun, , , water] = parseBook(
+    'climate',
+    readFileSync('docs/course/climate.md', 'utf8'),
+  )
+  const temperatureText = seasons.reading.flatMap((s) => s.paragraphs).join(' ')
+  for (const id of ['singapore', 'ulaanbaatar']) {
+    const values = cell(id).properties.temperature_C
+    const high = Math.max(...values)
+    const low = Math.min(...values)
+    for (const t of [high, low, high - low]) {
+      assert(temperatureText.includes(t.toFixed(2).replace('-', '−') + '°C'))
+    }
+  }
+  const rainfallText = water.reading.flatMap((s) => s.paragraphs).join(' ')
+  for (const id of ['mumbai', 'singapore']) {
+    const values = depths(cell(id))
+    const annual = sum(values)
+    assert(rainfallText.includes(values[6].toFixed(2) + ' mm'))
+    assert(
+      rainfallText.includes(annual.toLocaleString('en-US', { minimumFractionDigits: 2 }) + ' mm'),
+    )
+    assert(rainfallText.includes(((100 * values[6]) / annual).toFixed(1) + '%'))
+  }
   for (const [name, january, july] of seasons.problem.rows) {
     const temperatures = data.features.find((f) => f.properties.city === name)!.properties
       .temperature_C
