@@ -32,6 +32,14 @@ const equator = 2 * Math.PI * a
 console.log(b, a - b, equator)
 ```
 
+### Locate a receiver in three dimensions
+
+A satellite calculation needs ordinary distances between points in space. One useful coordinate system puts the origin at Earth’s centre, the X axis through latitude 0° and longitude 0°, the Y axis through 0° and 90° E, and the Z axis towards the North Pole. The axes rotate with the Earth. This is an Earth-centred, Earth-fixed system.
+
+Use the ellipsoid’s equatorial radius a and polar radius b. A point on the equator at 90° E and zero ellipsoidal height has coordinates (0, a, 0). The North Pole has (0, 0, b). Move a receiver ten metres directly above that pole along the ellipsoid normal and its Z coordinate increases by ten.
+
+Away from the poles, the normal to the ellipsoid usually misses the centre. To compute the full coordinates, use an ellipsoid-aware conversion. A straight distance in this system is a chord through space. A route drawn along the surface requires a different calculation.
+
 **Worked example** Take rounded radii of 6,378 km and 6,357 km. Subtract the polar radius from the equatorial radius. Flattening is 21 ÷ 6,378 ≈ 0.0033, or about 0.33%. The distinction can be hard to see in a classroom model and still matter to a survey.
 
 **Try it** Build a scale drawing with an equatorial radius of 300 mm. How far inside that circle should you put the polar point? Explain the precision limit of your drawing.
@@ -105,6 +113,22 @@ Compute the meridian arc on the ellipsoid between the proposed latitudes and com
 
 </details>
 
+**Challenge** At zero ellipsoidal height, what Earth-centred coordinates describe a point on the equator at 90° W?
+
+- A. (−a, 0, 0)
+- B. (0, a, 0)
+- C. (0, −a, 0)
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The equator has Z equal to zero. Looking down from the North Pole, 90° W is a quarter turn west from the positive X axis, reaching the negative Y axis at distance a from the centre.
+
+- **If you chose A** This is the point opposite the origin of longitude on the equator. From 0° longitude, a quarter turn west takes you towards the negative Y axis.
+- **If you chose B** That points towards 90° east. The westward quarter turn has the opposite sign.
+
+</details>
+
 ## 02 · Datums and moving ground
 
 A geodetic datum relates a coordinate system to Earth. A reference frame puts this into practice with measured points, their coordinates and sometimes their velocities. Positions can change as tectonic plates move. An epoch states the time at which a position applies. Record the frame, epoch, axis order and units. A pair of long decimal numbers cannot substitute for this information.
@@ -128,6 +152,14 @@ Positions should already be in the same frame before using this simple propagati
 ### Look for motion the model misses
 
 A slow velocity can fit a quiet decade. An earthquake can produce an abrupt offset. Construction, settling or damage to a monument can also change a measured position. Compare nearby marks and check the time series for jumps. A residual is the observed value minus the predicted value. A large residual calls for investigation.
+
+### Separate a jump from a steady drift
+
+A control mark has measured eastings of 100.000 m in 2018, 100.020 m in 2019, 100.040 m in 2020 and 100.180 m in 2021. Two years of observations suggest movement of 20 mm per year. At that rate the 2021 prediction is 100.060 m. The last point lies 120 mm east of the prediction.
+
+A single straight line through the endpoints would suggest 60 mm per year over the three years. Draw that line and compare its predictions with the middle observations. It misses both. A better working hypothesis might be steady drift interrupted by a jump between the final two visits.
+
+Look for a dated change in the equipment, a disturbance of the mark and a jump at neighbouring stations. Then obtain another observation. If the next reading is 100.200 m, the old rate fits the last interval again. That supports a step in the series, but the cause still needs evidence.
 
 **Worked example** A synthetic marker moves east at 35 mm per year relative to a global frame. A position measured in 2010 and another in 2020 could differ by about 350 mm even with excellent instruments. A plate-fixed frame could show much less motion.
 
@@ -201,6 +233,22 @@ It compares different epochs and reverses the order used for the positive separa
 
 </details>
 
+**Challenge** A station moves north by 12 mm per year. Four years after a baseline survey its recorded displacement is 68 mm north. What is the observed minus predicted residual?
+
+- A. 20 mm north
+- B. 48 mm north
+- C. 20 mm south
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** The predicted displacement is 4 × 12 = 48 mm north. Subtracting it from 68 mm gives +20 mm. A positive northing residual places the observation farther north than predicted.
+
+- **If you chose B** This is the predicted displacement. Subtract it from the total observed displacement.
+- **If you chose C** Check the subtraction order. The measured position is farther north than the prediction.
+
+</details>
+
 ## 03 · Satellite ranging
 
 A receiver needs to know where it is and what time it is. It estimates distance by multiplying a signal’s travel time by the speed of light. A clock offset changes every estimated distance. A three-dimensional fix with an unknown clock bias has four unknowns and needs at least four independent range observations. Each satellite constrains the three coordinates and the shared clock term together.
@@ -224,6 +272,14 @@ If you subtract two pseudoranges measured at the same instant, their common cloc
 A small change in position along a satellite's line of sight changes its range strongly. A small movement perpendicular to that line changes the range much less. If all satellites cluster in one part of the sky, there may be directions in which the position is poorly constrained.
 
 Buildings can block a direct signal and reflect another along a longer path. This is called multipath. The atmosphere also delays signals. Inspect the fit of the ranges to a proposed solution, the distribution of satellites and the surroundings before trusting a position.
+
+### Use a second receiver to test a range
+
+A team sets one receiver on a surveyed mark and a second on a point nearby. Both observe the same satellite at the same time. At the mark the measured range is 8 m longer than the geometric range predicted from the satellite and mark coordinates. The team suspects a common error.
+
+For a simplified trial, suppose the receivers have synchronised clocks and the same atmospheric delay. Subtract 8 m from the second observation. If it originally read 20,000,030 m, the corrected value is 20,000,022 m. That gives one corrected range. Locating the receiver still requires other observations.
+
+In practice the receivers can have different clock offsets. A reflected signal may affect only one antenna. A correction derived at the first station cannot remove that local reflection. Check differences for more than one satellite and record which observations were simultaneous.
 
 **Worked example** Light travels about 300,000 km in one second. A timing error of one microsecond therefore corresponds to about 300 m of range error. The receiver solves for its clock bias as part of the fix.
 
@@ -298,6 +354,22 @@ The geometric range is 1,400 − 400 = 1,000 m. Adding 30 m gives a prediction o
 
 </details>
 
+**Challenge** Two nearby receivers share a 5 m delay. The second also picks up a reflected signal that adds 3 m. A correction removes the shared delay exactly. How much range error remains at the second receiver?
+
+- A. 0 m
+- B. 3 m
+- C. 8 m
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The original error was 5 + 3 = 8 m. The correction removes the shared 5 m. The remaining 3 m belongs to the second receiver’s signal path.
+
+- **If you chose A** A reference station can detect a common delay. Ask whether it experienced the same reflection as the second station.
+- **If you chose C** This is the combined error before correction. Subtract the part measured at the reference receiver.
+
+</details>
+
 ## 04 · Height above what?
 
 A satellite solution may give ellipsoidal height h. A levelled map often uses orthometric height H relative to a gravity-based surface called the geoid. A local geoid model supplies the separation N. In the usual relationship h ≈ H + N, the separation can be negative. Vertical datum and units belong with every elevation dataset.
@@ -321,6 +393,14 @@ A height difference can be much smaller than either height. Keep the original pr
 A geoid model must be compatible with the horizontal reference frame and the desired vertical system. A local construction grid may use a separate zero. A historical gauge can use a nearby benchmark. Record the model, datum, epoch and units and check a known mark before combining heights.
 
 When a task concerns drainage, the direction in which water can move depends on gravity and the local surface. Two ellipsoidal heights by themselves can give a misleading comparison if the geoid changes along the line.
+
+### Transfer a height with a level and staff
+
+A survey team needs the height difference across a courtyard. Set up a level that gives a horizontal line of sight and use an upright graduated staff. A reading on a known mark is a backsight. Adding that reading to the mark’s height gives the height of the line of sight.
+
+Suppose the mark is at 80.000 m and the backsight reads 1.425 m. The line of sight is at 81.425 m. A reading on the new point, called a foresight, is 1.680 m. Subtract it from the sight height. The new point is at 79.745 m, a fall of 0.255 m. A larger staff reading places the ground lower for the same instrument setup.
+
+Repeat from the other end using a fresh setup. The difference should change sign. A disagreement calls for a check of staff placement, instrument level and the recorded readings. A common offset in the original mark would affect both absolute heights.
 
 **Worked example** A receiver gives h = 142 m and the matching geoid model gives N = 22 m. The approximate orthometric height is 142 − 22 = 120 m. Treating the two heights as interchangeable would introduce a substantial bias.
 
@@ -395,6 +475,22 @@ The fall can change by up to 0.12 m. The range is −0.02 to +0.22 m. It spans z
 
 </details>
 
+**Challenge** A level reads 1.70 m on a mark at 52.00 m and 1.10 m on a second mark. Both readings use the same setup. What is the height of the second mark?
+
+- A. 51.40 m
+- B. 53.70 m
+- C. 52.60 m
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The sight line is 52.00 + 1.70 = 53.70 m. The second mark is 1.10 m below it, at 52.60 m. The height change is also the backsight minus the foresight.
+
+- **If you chose A** The second staff reading is smaller, so the second mark lies closer to the horizontal sight line. Is that mark higher or lower?
+- **If you chose B** That is the height of the sight line. The second mark lies below it by the foresight reading.
+
+</details>
+
 ## 05 · Bearings into coordinates
 
 Use easting for the horizontal coordinate increasing right and northing for the vertical coordinate increasing up on a north-up plan. Draw a right triangle with the leg of length d as its hypotenuse. With bearing θ measured clockwise from grid north, east is the opposite side and north the adjacent side. The signed changes are d × sin θ east and d × cos θ north. Most programming languages expect radians. Convert degrees by multiplying by π ÷ 180. Use the same unit for the starting point and the displacement.
@@ -426,6 +522,14 @@ const d = Math.hypot(east, north)
 const deg = Math.atan2(east, north) * 180 / Math.PI
 console.log(east, north, d, (deg + 360) % 360)
 ```
+
+### Locate a point beside a proposed line
+
+A path runs northeast from a survey mark. A proposed drain lies five metres east and one metre north of the mark. A team needs two distances. How far along the path is the closest point, and how far to the side is the drain?
+
+For a bearing of 45°, the unit vector along the path has components (1 ÷ √2, 1 ÷ √2). A unit vector pointing right of the path has components (1 ÷ √2, −1 ÷ √2). Multiply corresponding components and add. This is the dot product. The along-path distance is (5 + 1) ÷ √2 ≈ 4.24 m. The rightward offset is (5 − 1) ÷ √2 ≈ 2.83 m.
+
+Check by squaring both distances and adding. Before rounding, the sum is 18 + 8 = 26, the same as 5² + 1². On a finite segment, check that the along-path distance falls between zero and the segment length. Otherwise the nearest point is an endpoint.
 
 **Worked example** From (500, 200) metres a 100 m line at 30° adds 50 m east and about 86.60 m north. The endpoint is approximately (550, 286.60). At 0° all of the displacement must go north, a useful test of the formula.
 
@@ -500,6 +604,22 @@ The return leg has the same length and a bearing of 200.56°. The angle 69.44° 
 
 </details>
 
+**Challenge** A straight path runs due north for 20 m. A lamp is 3 m west and 8 m north of its start. What are its along-path distance and signed rightward offset?
+
+- A. 3 m and +8 m
+- B. 8 m and −3 m
+- C. 8 m and +3 m
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The closest point is eight metres along the path. Facing north, west is to the left. The signed offset measured towards the right is therefore −3 m.
+
+- **If you chose A** Facing north, the forward direction is north and the right-hand direction is east. Assign each component to its own axis.
+- **If you chose C** The distance along the line is right. Check the side of the line on which the lamp stands.
+
+</details>
+
 ## 06 · Closing a traverse
 
 A traverse chains measured displacements. If a route returns to its starting mark, the vector sum should be zero. The distance between computed and known endpoints is the linear misclosure. A small misclosure is useful evidence of internal consistency. Compensating errors can still hide a badly located intermediate point.
@@ -523,6 +643,24 @@ A uniform rotation of all bearings can leave a closed figure. Multiplying every 
 If no blunder is found, one classroom convention assigns each leg a fraction of the total correction in proportion to its length. This is the compass rule, also called the Bowditch rule. It is a model for distributing small discrepancies when angle and distance observations have comparable quality.
 
 For a 400 m traverse with a 0.20 m eastward error, a 100 m leg receives one quarter of the opposite correction. Subtract 0.05 m from its east component. Apply the same fraction to the north correction. Adjustments are estimates. Keep the original observations and explain the assumptions behind the result.
+
+### Check the area as well as the closure
+
+A closed survey of a small plot forms a triangle with corners (0, 0), (40, 0) and (40, 30) in metres. It has a base of 40 m and a height of 30 m. The area is 600 m². A second survey also closes perfectly but places the last corner at (40, 28). It describes only 560 m².
+
+For a straight-edged, non-crossing polygon, the shoelace formula works even when the plot is irregular. Multiply each easting by the next northing and subtract the next easting times the current northing. Sum around the boundary, including the last edge back to the start. Take half the absolute value.
+
+Run the code on the three corners. Reverse their order and predict the sign of the doubled area. A change in sign records a reversal in the direction around the boundary. Compare the magnitude with the independent base-and-height calculation.
+
+```js
+const points = [[0, 0], [40, 0], [40, 30]]
+let twiceArea = 0
+for (const [i, [x, y]] of points.entries()) {
+  const [u, v] = points[(i + 1) % points.length]
+  twiceArea += x * v - u * y
+}
+console.log(twiceArea, Math.abs(twiceArea) / 2) // 1200 600
+```
 
 **Worked example** A nominal loop ends 0.30 m east and 0.40 m south of the start. Its misclosure is the square root of 0.30² + 0.40², or 0.50 m. Divide total length by the gap. For a 1,000 m route, 1,000 ÷ 0.50 = 2,000 gives one part in 2,000. For a computed gap of zero report the gap and rounding precision directly.
 
@@ -598,6 +736,22 @@ The adjusted east coordinate differs from the independent check by about ten cen
 
 </details>
 
+**Challenge** A rectangular plot measures 20 m by 30 m. A software error doubles all four side lengths while keeping the angles. What will the closed survey report for area?
+
+- A. 600 m²
+- B. 1,200 m²
+- C. 2,400 m²
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The reported sides are 40 m and 60 m. Their product is 2,400 m², four times the true area, even though the loop closes. An independent length check would detect this scale error.
+
+- **If you chose A** Perfect closure only checks the endpoint. Recalculate the product using the altered lengths.
+- **If you chose B** The length error affects both dimensions. Draw the larger rectangle and count how many original plots fit inside.
+
+</details>
+
 ## 07 · Precision, accuracy and bias
 
 Repeated measurements that cluster together are precise. Accuracy refers to closeness to the intended value. A constant instrument offset can produce tight clusters far from an independent reference. Random scatter often decreases in an average of independent observations. A shared bias remains unless it is identified and corrected.
@@ -619,6 +773,14 @@ An instrument that reads 2 cm high on every trial will still average 2 cm high a
 ### Validate a correction
 
 Measure several known marks. Use some to estimate a correction and hold others back for an independent check. If the offset changes with distance or direction, look for a scale or orientation problem. Record the temperature, instrument setup and operator if those factors could affect the result.
+
+### When two errors cancel
+
+Suppose a receiver reports two heights with the same 0.20 m upward offset. One point is reported at 101.20 m and the other at 100.80 m. Their measured difference is 0.40 m. Removing the shared error gives 101.00 and 100.60 m. The difference is still 0.40 m.
+
+Now suppose each reading also has an independent random error with standard deviation 0.03 m. The variance of a difference of independent readings is the sum of their variances. The standard deviation of this difference is √(0.03² + 0.03²), about 0.042 m.
+
+This distinction matters when comparing two survey methods. A shared offset can cancel in a difference and persist in an absolute height. Independent noise can survive subtraction even when its average is zero. Record which error sources are shared before estimating uncertainty.
 
 **Worked example** A benchmark is 100.00 m high. Three readings of 100.39, 100.40 and 100.41 m have a mean error of +0.40 m and little scatter. An average alone does not solve that discrepancy.
 
@@ -693,6 +855,22 @@ Sixteen independent observations reduce the estimated standard error to 2 ÷ √
 
 </details>
 
+**Challenge** Two heights have independent random errors with standard deviations of 3 cm and 4 cm. Both contain the same fixed datum offset. What is the standard deviation of their difference?
+
+- A. 1 cm
+- B. 5 cm
+- C. 7 cm
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The datum offset cancels. The independent variances add to 3² + 4² = 25 square centimetres. The square root gives a standard deviation of 5 cm. A larger error is still possible.
+
+- **If you chose A** Subtracting the readings removes the common offset. For independent random errors, work with the squared standard deviations.
+- **If you chose C** Adding both magnitudes would suit a worst-case bound if they were maximum errors. Here they are standard deviations of independent errors.
+
+</details>
+
 ## 08 · Matching survey control
 
 Georeferencing relates image positions to coordinates on the ground. An affine transformation permits translation, rotation, scaling and shear. For image column u and row v, write east = au + bv + c and north = du + ev + f. Each matched point supplies two equations. Solving for all six coefficients needs at least three pairs whose image points do not lie on one straight line. Extra points can help estimate a fit and expose errors. Set aside independent checkpoints to evaluate performance away from the fitted controls.
@@ -714,6 +892,25 @@ For a north-up image with square cells 2 m wide, the column arrow is (2, 0) and 
 With three exact, noncollinear controls, a solution can match all three locations perfectly. A mistaken match can then distort other parts of the image. With additional controls you can fit a compromise that minimises squared errors. In both cases a separate set of checkpoints helps test how well the model travels.
 
 At each checkpoint subtract the observed coordinate from the predicted one. Inspect the direction and length of the error. Several vectors pointing the same way may indicate a shared shift. Larger errors near the edges may suggest extrapolation or a model that misses local distortion.
+
+### Work backwards from ground to image
+
+A viewer receives a click at (518, 894) metres. Which image pixel holds the feature? Use the forward equations east = 500 + 2u and north = 900 − 2v. Subtract the origin to get the displacements. Divide by the signed steps. The result is u = 9 and v = 3.
+
+An image with tilted axes needs both equations together. The determinant ae − bd measures signed area change. If it is zero the two image axes map to parallel directions or one vanishes. Then different pixels can share a ground location. The inverse needs a nonzero determinant.
+
+The code handles the rotated case as well. Try changing the first line to use [0, −2, 500, 2, 0, 900]. That gives column and row vectors of (0, 2) and (−2, 0). Check the recovered coordinates by plugging them back into the forward equations. Check whether the recovered position lies inside the image before retrieving a pixel.
+
+```js
+const [a, b, c, d, e, f] = [2, 0, 500, 0, -2, 900]
+const dx = 518 - c
+const dy = 894 - f
+const det = a * e - b * d
+if (det === 0) throw Error('No unique inverse')
+const u = (e * dx - b * dy) / det
+const v = (a * dy - d * dx) / det
+console.log(u, v) // 9 3
+```
 
 **Worked example** Three points along a straight road all have image row v = 0. The terms bv and ev vanish for all three. Even a perfect fit tells you nothing about b or e. A point off the road gives the missing information. A small residual at fitted points is insufficient evidence for the rest of the image.
 
@@ -786,5 +983,21 @@ The centre is (80.5, 40.5) in image coordinates. The ground prediction becomes (
 
 - **If you chose A** Different columns u along the row still reveal how easting changes horizontally. Look for a term that vanishes in every equation.
 - **If you chose C** The intercept shifts every easting by the same amount. Distinct columns can identify that shift and the horizontal slope.
+
+</details>
+
+**Challenge** A north-up image uses east = 100 + 5u and north = 200 − 5v. Where is the point (115, 190) in continuous image coordinates?
+
+- A. (15, 10)
+- B. (3, −2)
+- C. (3, 2)
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The easting rises by 15 m, corresponding to three columns. The northing falls by 10 m, corresponding to two rows. Substituting u = 3 and v = 2 reproduces the original point.
+
+- **If you chose A** These are distances in metres from the origin. Divide by the ground distance represented by one image unit.
+- **If you chose B** Rows increase downwards, so a point south of the origin should have a positive row coordinate.
 
 </details>

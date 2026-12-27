@@ -263,6 +263,16 @@ export const paths = [
       ],
       ['GPS.gov · Trilateration', 'https://www.gps.gov/trilateration'],
       ['GPS.gov · Accuracy', 'https://www.gps.gov/gps-accuracy'],
+      ['PROJ · Earth-centred coordinates', 'https://proj.org/en/stable/operations/conversions/cart.html'],
+      [
+        'NOAA · Measuring relative positions',
+        'https://www.ngs.noaa.gov/PUBS_LIB/NGSRealTimeUserGuidelines.v2.0.4.pdf#page=60',
+      ],
+      ['USGS · Survey levelling', 'https://pubs.usgs.gov/tm/11d3/tm11d3.pdf#page=12'],
+      [
+        'NIST · Combining uncertainty',
+        'https://physics.nist.gov/cuu/Uncertainty/combination.html',
+      ],
       ['NGA · WGS 84 parameters', 'https://earth-info.nga.mil/?action=wgs84&dir=wgs84'],
       [
         'PROJ · Geodetic and geocentric latitude',
