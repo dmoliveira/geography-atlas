@@ -35,6 +35,31 @@ LEFT JOIN sites AS s ON r.id = s.id
 ORDER BY r.hour
 ```
 
+### Catch a hidden overlap in a station history
+
+Three location records for the same station cover hours [0, 20), [5, 8) and [12, 16). The bracket includes the start and the parenthesis excludes the end. The first record overlaps the other two. A check that compares each start only with the previous end would miss the overlap at hour 12.
+
+Keep the latest end reached by all earlier intervals for that station. A start before that end signals an overlap. A start equal to it is a clean handover. A later start leaves a gap in the recorded history.
+
+The SQLite window below looks at all preceding rows of the same station. It reports start hours 5 and 12. The second station begins at hour 6 independently. Add a new record for station 1 starting at hour 20 to test the boundary. These records all have known end times.
+
+```sql
+WITH periods(id, start_h, end_h) AS (
+  VALUES (1, 0, 20), (1, 5, 8), (1, 12, 16), (2, 6, 10)
+), checks AS (
+  SELECT id, start_h,
+    MAX(end_h) OVER (
+      PARTITION BY id ORDER BY start_h, end_h
+      ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
+    ) AS previous_end
+  FROM periods
+)
+SELECT id, start_h
+FROM checks
+WHERE start_h < previous_end
+ORDER BY id, start_h
+```
+
 **Worked example** A table called stations holds station_id, name and point geometry. Each reading has a station_id, observed_at, variable and value. Suppose one official value is allowed per station, instant and variable. Require all three key fields and make the triple unique. If two instruments can both report a valid value, add instrument_id to the key or store the originals separately.
 
 **Try it** Design a schema for ferry stops and arrival records. Consider two boats arriving at the same minute and one stop relocating after a new pier opens.
@@ -108,6 +133,22 @@ The first reading has one match. The two July readings each match both locations
 
 </details>
 
+**Challenge** A station has intervals [2, 14), [4, 6) and [9, 11). Which starts overlap some earlier interval?
+
+- A. Only hour 4
+- B. Hours 4 and 9
+- C. Hours 2, 4 and 9
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The first interval covers both start times. The short interval that ends at hour six cannot erase that earlier coverage. A running maximum of previous end times catches both overlaps.
+
+- **If you chose A** The second interval ends at six, but the first is still active at nine. Compare with the maximum earlier end.
+- **If you chose C** The interval starting at two has no earlier record. Only test against periods that precede the current row.
+
+</details>
+
 ## 02 · Geometry and geography
 
 In PostGIS, geometry calculations often use the plane and units of a spatial reference system. Geography represents geodetic coordinates and supports distance calculations in metres over Earth. Choose based on extent, operations, accuracy and cost. A spatial reference identifier (SRID) labels the reference system. Simply changing that identifier does not transform the numbers.
@@ -129,6 +170,14 @@ A cast from a suitable geographic geometry to geography lets PostGIS interpret l
 ### Test a threshold with known points
 
 A query that returns plausible results can still omit a point near a boundary. Include a centre point, a point clearly inside, a point clearly outside and a boundary case. Compare IDs with an independently calculated result. A threshold expressed in metres deserves a check in metres.
+
+### Search across the map seam
+
+A research vessel lies at 179.9° E on the equator. A buoy lies at 179.9° W at the same latitude. The raw longitude difference has magnitude 359.8°. The shorter separation across the antimeridian is 0.2°, or roughly 22 km on the course sphere.
+
+A database query for buoys within 30 km should consider this point. A prefilter that selects only longitudes greater than 179.5° would drop it before the exact distance test runs. A wrapped search window can use two longitude intervals, one at each end of the coordinate range.
+
+Choose the final test for the distance model you intend to report. In PostGIS a suitable geography column allows a distance in metres. Include a known pair across the seam in the tests. A passing result near Greenwich says little about how the same query behaves in the Pacific.
 
 **Worked example** A geometry in geographic degrees and a geometry in a local metre grid cannot share an unexamined threshold of 500. For an appropriate local projection with metre units, ST_DWithin(a.geom, b.geom, 500) represents a 500 m comparison in that plane.
 
@@ -203,6 +252,22 @@ Use ST_DWithin with both values cast to geography and a distance of 800 metres. 
 
 </details>
 
+**Challenge** A vessel and buoy lie on the equator at 179.8° E and 179.9° W. Use 111 km per degree. Should the buoy be inside a 40 km search?
+
+- A. Yes, at about 33 km
+- B. No, the gap is about 360°
+- C. Yes, at about 11 km
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**A.** There are 0.2° from the vessel to the seam and 0.1° from the seam to the buoy. The shorter arc is 0.3 × 111 ≈ 33 km. A longitude filter must allow a match on either side of the seam.
+
+- **If you chose B** Subtracting signed longitudes follows the long way around. Draw the two locations on a circle and measure the shorter arc.
+- **If you chose C** This measures just one part of the gap. Include the distance from the vessel to the seam as well.
+
+</details>
+
 ## 03 · Predicates at the boundary
 
 Spatial predicates turn geometric relationships into true or false values. For a polygon and a single point, ST_Contains excludes a point on the polygon boundary. ST_Covers includes that boundary. ST_Intersects asks whether the objects share any location. Invalid geometry or inconsistent rounding can undermine apparently obvious results.
@@ -224,6 +289,14 @@ For an assignment table, retain the candidate districts and the method used to c
 ### Test difficult points deliberately
 
 Use an interior point, an outer edge, a corner, an interior hole and a hole boundary. Add a point slightly outside each edge. Include a geometry validity check before running the predicates. Rounding coordinates before a test can move a point onto or away from a boundary.
+
+### Distinguish crossing from touching
+
+A line approaches a rectangular park from the west. It could stop at the fence, run along the fence or continue through the park to the other side. An intersection query finds all three. If the aim is to find roads that pass through the park, those cases deserve different treatment.
+
+For a line and a polygon, ST_Touches can identify shared points where the two interiors do not meet. A line ending on the boundary from outside is an example. A line with part inside and part outside the park can satisfy ST_Crosses. A path entirely inside the park can be contained without crossing it.
+
+Draw the three cases and mark a point in each line’s interior. Add a fourth line that enters through one side and ends inside. It also crosses under this line–polygon test. If the application requires a through route with both ends outside, check the endpoints separately.
 
 **Worked example** Two delivery districts meet along a road. A customer point on that road is covered by both polygons and strictly contained by neither. A join can therefore return two rows or zero. Neither count alone implements a one-district assignment policy.
 
@@ -300,6 +373,22 @@ E becomes (10, 7), on the outer boundary. It now passes coverage and intersectio
 
 </details>
 
+**Challenge** A straight road starts outside a park, goes through its interior and ends outside on the other side. Which predicate specifically describes this crossing?
+
+- A. ST_Touches
+- B. ST_Contains with the park first
+- C. ST_Crosses
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The road has interior points in the park and others outside it. The line crosses the polygon. An intersection test would also be true but would admit additional cases.
+
+- **If you chose A** Here a section of the road’s interior lies in the park’s interior. Touching requires those interiors to be disjoint.
+- **If you chose B** A contained road cannot have a portion outside the park. Examine both endpoints before selecting this test.
+
+</details>
+
 ## 04 · Spatial joins without double counting
 
 A join can multiply rows when a feature matches several geometries. Decide whether the output represents features, matches or fragments. A left join retains unmatched rows from its left table. After a left join, counting all rows can give an empty district a nonzero count. Count a non-null identifier from the matched side.
@@ -334,6 +423,27 @@ ORDER BY z.zone
 Summing counts by zone counts a shared school once per zone. Counting distinct school IDs across all matches counts it once overall. Neither calculation reveals schools outside every zone unless you compare with the original school table.
 
 For a population or area total, first establish a rule for shares. If a school serves two zones, its catchment may cross both even though its building lies inside only one. A point location and the distribution of its users describe different relationships.
+
+### Stop two joins from multiplying a total
+
+One station has two rainfall readings and three maintenance visits. Joining all three tables by station ID gives six combinations. Each reading appears three times. Adding rainfall after that join would triple its total.
+
+Choose the unit of the result before joining. For one row per station, aggregate the readings and visits separately, then join their summaries. For readings of 4 and 6 mm over distinct periods, the rain total is 10 mm. The visit count is three.
+
+The query below includes a station without either kind of record. It should have an unknown rain total and zero recorded visits. Try adding another reading of 4 mm. The total should rise to 14. Summing only distinct values would incorrectly discard the new reading.
+
+```sql
+WITH stations(id) AS (VALUES ('A'), ('B')),
+  rain(id, mm) AS (VALUES ('A', 4), ('A', 6)),
+  visits(id, day) AS (VALUES ('A', 1), ('A', 2), ('A', 5)),
+  totals AS (SELECT id, SUM(mm) AS mm FROM rain GROUP BY id),
+  counts AS (SELECT id, COUNT(*) AS n FROM visits GROUP BY id)
+SELECT s.id, t.mm, COALESCE(c.n, 0) AS visits
+FROM stations AS s
+LEFT JOIN totals AS t ON t.id = s.id
+LEFT JOIN counts AS c ON c.id = s.id
+ORDER BY s.id
+```
 
 **Worked example** A district table contains North and South. Two libraries match North and none match South. The left join produces three rows. Counting library identifiers yields two and zero. Counting every row yields two and one.
 
@@ -409,6 +519,22 @@ North receives L1. West receives L2 and L3. South receives none. L4 remains unas
 
 </details>
 
+**Challenge** A station has four independent measurements and three inspection records. An inner join uses only the station ID. How many rows does it produce for that station?
+
+- A. 7
+- B. 12
+- C. 4
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** Each of the four measurements matches three inspections, giving 4 × 3 = 12 rows. Summing the measurement values after the join would count each measurement three times.
+
+- **If you chose A** This adds the two input counts. A join creates one row per matching pair of records.
+- **If you chose C** That would be the number of measurements before the join. Count how many inspection records match each one.
+
+</details>
+
 ## 05 · Bounding boxes and spatial indexes
 
 An axis-aligned bounding box stores minimum and maximum coordinates. Two disjoint boxes imply disjoint enclosed geometries. Overlapping boxes only identify candidates. Spatial indexes group bounding boxes to avoid inspecting every feature. An exact geometry predicate then rejects false positives such as a point in the hollow centre of a ring.
@@ -440,6 +566,14 @@ FROM stations
 WHERE x BETWEEN -5 AND 5 AND y BETWEEN -5 AND 5
 ORDER BY id
 ```
+
+### Compare a tall tree with overlapping boxes
+
+An R-tree groups nearby objects inside rectangular bounds. A query visits a group if its box could contain a match. Unlike a grid of disjoint tiles, two group boxes can overlap. A point inside their overlap may require both branches to be searched.
+
+Imagine two groups with 80 and 20 records. The first encloses the left half of a study area and the second encloses the right half. A small search entirely inside the right half can skip the larger group. If a long diagonal feature stretches the first box across both halves, the same search must inspect both boxes.
+
+An index saves work when it can discard enough candidates. Compare the number of boxes examined, the number of exact tests and the elapsed time on similar runs. Use a range of query sizes. A fast result for one small window gives little evidence about a city-wide query.
 
 **Worked example** Set the lab centre to (300, 180) metres and the radius to 105 m. Of 126 stations, 32 pass the box test and 28 lie in the circle. Station 1 at (201, 247) differs by 99 m and 67 m. Both offsets fit the box but 99² + 67² = 14,290 exceeds 105² = 11,025. The station is a false positive.
 
@@ -515,6 +649,22 @@ Subtract the result set from the independently computed set. The missing ID is A
 
 </details>
 
+**Challenge** A point lies inside two overlapping group boxes in an R-tree. You want every polygon covering the point. Which branches should remain in the search?
+
+- A. Only the group with fewer records
+- B. Only the group whose centre lies closer to the point
+- C. Both groups
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** Each box could contain a polygon covering the point. Keep both branches and apply the exact test to the resulting candidates. The boxes alone do not guarantee any matches.
+
+- **If you chose A** The smaller group might cost less to scan. The other group’s box still allows possible matches.
+- **If you chose B** A group’s centre does not constrain how close an enclosed polygon can come to the search point.
+
+</details>
+
 ## 06 · Quadtrees and map tiles
 
 A quadtree recursively divides a square into four children. An ideal pyramid starts with one tile at zoom zero. At zoom z it has 2 to the power z columns and the same number of rows, both numbered from zero. A full level therefore contains 4 to the power z tiles. Real systems can omit empty tiles and use different matrix definitions. Always document the tile origin and projection.
@@ -546,6 +696,14 @@ for (let z = 0; z <= 4; z++) {
   console.log(z, count, total)
 }
 ```
+
+### Repair a tile row that appears upside down
+
+Two map services divide the same square into eight rows. The first numbers them from the top, as in an XYZ tile grid. The second numbers them from the bottom. Both use zero-based indices and the same left-to-right column numbering. A request for row two will reach different parts of the map.
+
+The top row is zero in the first scheme and seven in the second. The bottom row is seven in the first and zero in the second. Their row numbers always add to seven. At zoom z the equivalent row is 2 raised to z, minus one, minus the supplied row.
+
+Check the result by converting back. A conversion that misses the subtraction of one sends the first row outside the valid range. A shoreline that appears in the opposite part of a map can be a useful clue. Verify the projection and grid dimensions as well as row order.
 
 **Worked example** At zoom 3 there are eight columns and eight rows, or 64 tiles. A parent tile at (2, 3) has children with x in {4, 5} and y in {6, 7} at zoom 4 under the same origin convention.
 
@@ -621,6 +779,22 @@ Levels zero through three contain 1 + 4 + 16 + 64 = 85 tiles. Level four adds 25
 
 </details>
 
+**Challenge** At zoom 4, a tile has column 6 and row 3 counted from the top. The matching grid counts rows from the bottom and uses the same column convention. What address should it receive?
+
+- A. (6, 13)
+- B. (9, 12)
+- C. (6, 12)
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** At zoom 4 there are 16 rows numbered from 0 to 15. The reversed index is 15 − 3 = 12. The column remains 6.
+
+- **If you chose A** There are 16 rows. The highest valid index is 15. Use that index as the sum of the two row numbers.
+- **If you chose B** The row conversion is correct. Both services count columns from the same side, so keep the original column.
+
+</details>
+
 ## 07 · Nearest neighbours at scale
 
 A nearest-neighbour query needs a distance definition, a candidate search and a tie rule. A bounding box supplies a lower bound for planar distance to any object inside it. Search promising boxes first. Once a box’s lower bound exceeds the best exact distance, its contents cannot improve the answer. A strict comparison preserves equal-distance candidates.
@@ -652,6 +826,14 @@ const dx = gap(1, 4, 7)
 const dy = gap(4, 2, 6)
 console.log(Math.hypot(dx, dy))
 ```
+
+### Decide what the third nearest means
+
+A station search produces exact distances of 2, 4, 4 and 4 km. A request for the nearest three stations could return three records or four. The difference depends on whether the application needs exactly three records or everyone tied at the cutoff.
+
+For a fixed count, sort by distance and then by a stable station ID. For all ties, find the third distance and include every record at or below it. In a box search you must still consider a lower bound equal to the cutoff when looking for all ties. A new station at that distance could also have a smaller ID.
+
+A radius search asks a different question. With a limit of three kilometres, only the first station qualifies. A request for three nearest stations can reach much farther than that. Specify the distance model and the tie policy with the result.
 
 **Worked example** A known station is 3 km away. Another group lies in a rectangle whose closest point is 4 km away in the same metric. That group can be skipped. A second rectangle at a 2 km lower bound still needs checking. In a local grid, find that bound by moving each coordinate of the query point to the nearest value within the corresponding box range and measuring to the resulting point.
 
@@ -726,6 +908,22 @@ C must be inspected because there are only two known stations so far. Its distan
 
 </details>
 
+**Challenge** Five stations lie at 1, 2, 2, 2 and 5 km. A request asks for the two nearest stations including every tie at the second distance. How many should the query return?
+
+- A. Two
+- B. Four
+- C. Three
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**B.** The second distance is 2 km. The first station and all three at two kilometres qualify. The last station falls outside the cutoff.
+
+- **If you chose A** This would enforce a fixed count. Check whether other records have the same distance as the second one.
+- **If you chose C** There are three stations tied at the second distance. Include the closer station as well.
+
+</details>
+
 ## 08 · Testing an import pipeline
 
 A reliable geographic import records source version, units and coordinate reference before transformation. Validate identifiers, geometry type, coordinate range, bounds, duplicates and missing attributes separately. Keep rejected records with reasons. An idempotent load has the same final effect when replayed with the same input.
@@ -749,6 +947,24 @@ An import can be safe to retry if each accepted record has a stable key and a we
 A replay test should check the IDs and values in both directions. Compare the old and new results using a set difference or a keyed join. A second test can permute the input order. If the source semantics are independent of order, the accepted output should be independent too.
 
 Keep a rejection log and reconcile the totals. Count accepted records, exact duplicates and distinct reasons for rejection. If a row has several problems, specify whether the counts describe rows or reasons.
+
+### Rehearse a failed import
+
+A batch changes a station position and adds a reading. If only the position change reaches the published tables, later queries can mix two versions. A transaction lets you apply related changes together. Test the failure path by deliberately rejecting a batch in a disposable database.
+
+This SQLite example creates its own in-memory table of demonstration coordinates. It begins with two stations. Inside a transaction it moves A and inserts C. A simulated validation failure leads to a rollback. The final query should still find the original A and B.
+
+Run the demonstration in a fresh SQLite session. Replace ROLLBACK with COMMIT and compare the results. In production a validation routine must make that choice based on the entire batch, including checks on units and references.
+
+```sql
+CREATE TEMP TABLE demo(id TEXT PRIMARY KEY, x_m REAL);
+INSERT INTO demo VALUES ('A', 10), ('B', 20);
+BEGIN;
+UPDATE demo SET x_m = 15 WHERE id = 'A';
+INSERT INTO demo VALUES ('C', 30);
+ROLLBACK;
+SELECT id, x_m FROM demo ORDER BY id
+```
 
 **Worked example** A batch contains 1,000 rows. Ten fail a range check and five different rows duplicate accepted identifiers. The first pass yields 985 distinct accepted records and 15 rejections. A replay should leave those same 985 rows and values. Compare IDs and attributes in both directions. Equal row counts alone can conceal a dropped record and an unexpected replacement.
 
@@ -822,5 +1038,21 @@ The second run has lost R and introduced Q. Equal counts hide both changes. Comp
 
 - **If you chose B** A replacement or duplicate in the middle can preserve both endpoints. Which records would that check leave unseen?
 - **If you chose C** An import can shift a point or alter an attribute while remaining inside the allowed region. Compare the actual records after replay.
+
+</details>
+
+**Challenge** A transaction updates one station and inserts a second. A later check rejects the batch, and the program rolls back the transaction. What should a fresh query find?
+
+- A. The updated position and the new record
+- B. The updated position without the new record
+- C. The original position and no new record
+
+<details>
+<summary>Answer and reasoning</summary>
+
+**C.** The rollback undoes the update and the insert. This assumes both changes use the same transaction and neither was committed separately.
+
+- **If you chose A** Those are the tentative changes inside the transaction. Check whether the program committed them.
+- **If you chose B** Both writes belong to the same transaction. Rolling it back reverses both.
 
 </details>

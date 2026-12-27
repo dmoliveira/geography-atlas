@@ -576,12 +576,18 @@ export const paths = [
       ],
       ['PostGIS · Coordinate transformation', 'https://postgis.net/docs/ST_Transform.html'],
       ['PostGIS · Containment', 'https://postgis.net/docs/ST_Contains.html'],
+      ['PostGIS · Touching boundaries', 'https://postgis.net/docs/ST_Touches.html'],
+      ['PostGIS · Crossing an interior', 'https://postgis.net/docs/ST_Crosses.html'],
+      ['PostGIS · Tile envelopes', 'https://postgis.net/docs/ST_TileEnvelope.html'],
       [
         'PostGIS · Nearest-neighbour queries',
         'https://postgis.net/workshops/postgis-intro/knn.html',
       ],
       ['SQLite · Counting rows and values', 'https://www.sqlite.org/lang_aggfunc.html'],
       ['SQLite · Conflict handling', 'https://www.sqlite.org/lang_upsert.html'],
+      ['SQLite · Window functions', 'https://www.sqlite.org/windowfunctions.html'],
+      ['SQLite · R-tree indexes', 'https://www.sqlite.org/rtree.html'],
+      ['SQLite · Transactions', 'https://www.sqlite.org/lang_transaction.html'],
     ],
   },
   {
