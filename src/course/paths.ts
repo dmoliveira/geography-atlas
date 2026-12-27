@@ -335,6 +335,16 @@ export const paths = [
         'USGS · Landsat NDVI',
         'https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index',
       ],
+      ['USGS · Laser ranging', 'https://dmsdata.cr.usgs.gov/lidar-monitoring/what-is-lidar'],
+      ['USGS · Landsat 8 bands and resolution', 'https://www.usgs.gov/landsat-missions/landsat-8'],
+      [
+        'USGS · Landsat scale factors and fill values',
+        'https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products',
+      ],
+      [
+        'USGS · Landsat quality flags',
+        'https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands',
+      ],
     ],
   },
   {
