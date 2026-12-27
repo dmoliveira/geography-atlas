@@ -4,6 +4,26 @@
 
 A head count measures how many people live in an area. Population density divides that count by the land area it describes. The same mean density can arise from a compact town in empty countryside or an even spread of houses. Always ask what a boundary includes, which year the count represents and who may have been missed.
 
+### Decide who belongs in the count
+
+A census usually has a rule about where to count each person. Imagine a student who sleeps near a university during the week, goes home at weekends and spends the summer in another city. A count of people present on one night could place that student in a different district from a count of usual residents.
+
+The distinction matters if a town wants to size a water supply, a bus service or a school. The number of people using the centre at midday may include commuters and visitors. The number living there gives a different kind of demand. Write the population definition beside the date.
+
+Counts can also miss people. An apartment block might be recorded as one address. Some residents may have moved since the list was prepared. A survey team might find some households easier to reach than others. A careful map gives the source and explains how the count was made.
+
+### Choose the area that fits the question
+
+Take a town with 9,000 residents and 30 km² of land. Its average density is 300 people per square kilometre. Suppose every resident lives in a built-up area of 3 km². Density over that smaller area is 3,000 people per square kilometre. Both values can be correct when the stated areas differ.
+
+Large parks, reservoirs, steep slopes and industrial land can all change the meaning of a density value. A district that includes an airport may appear sparsely settled even when its residential streets are crowded. If you switch to residential land area, make the same change for every district in a comparison.
+
+### Look inside the average
+
+A density tells you how a population relates to area. It does not tell you the position of each home. A region could have one dense settlement near a well and a large unoccupied plain. Draw the same total as evenly spaced dots, then cluster all the dots at one end. A service placed at the geometric centre would have very different travel times in the two drawings.
+
+If you have two adjacent regions, combine them by adding the people and adding the areas first. The density of the combined area weights each local density by its area. A small, dense centre can have a large influence on the number of people and a small influence on the land area.
+
 **Worked example** A town has 18,000 residents in 6 square kilometres, or 3,000 per square kilometre. The surrounding district has 20,000 residents in 100 square kilometres. Dividing 20,000 by 100 gives 200 people per square kilometre. The district has more people overall, yet the town packs fifteen times as many into each square kilometre on average.
 
 **Try it** Draw two grids of ten equal cells. Place 100 residents evenly in the first and put everyone in one cell of the second. Compare mean and maximum density if each cell covers a square kilometre.
@@ -21,6 +41,43 @@ Both average ten residents per square kilometre. The maximum is ten in the even 
 <summary>Check your observation</summary>
 
 Junction has 1,600 households and Lake has 320, a ratio of five to one. The tiles are schematic. Density needs actual land areas, and counting people also needs household sizes.
+
+</details>
+
+### A town and its green belt
+
+A planning class maps three fictional areas. Each row counts usual residents on the same date. The residential column gives the land used for housing. All of the counted residents live within that land.
+
+| Area | Residents | All land | Residential land |
+| --- | --- | --- | --- |
+| Centre | 6,000 | 2 km² | 1.5 km² |
+| Fringe | 3,000 | 8 km² | 0.5 km² |
+| Green belt | 0 | 10 km² | 0 km² |
+
+**1. Calculate two densities** Compare Centre and Fringe using all land. Repeat using residential land. Which district is denser under each definition?
+
+<details>
+<summary>Check step 1</summary>
+
+Over all land, Centre has 3,000 residents per km² and Fringe has 375. Over residential land, Centre has 4,000 and Fringe has 6,000. The ranking reverses. Housing occupies only 0.5 km² in Fringe. The green belt has zero residents per km² of all land. Its residential density is undefined because the denominator is zero.
+
+</details>
+
+**2. Combine the districts** Find the whole town's density with both definitions. Check your answer against the simple average of the three all-land densities.
+
+<details>
+<summary>Check step 2</summary>
+
+There are 9,000 residents on 20 km², giving 450 per km². Over 2 km² of residential land the average is 4,500 per km². The unweighted all-land average is (3,000 + 375 + 0) ÷ 3 = 1,125. It gives Centre the same influence as the green belt, which occupies five times as much land.
+
+</details>
+
+**3. Explain a boundary change** The green belt is transferred to another authority. Recalculate the town's all-land density. Write a caption that explains the change without implying that homes became crowded.
+
+<details>
+<summary>Check step 3</summary>
+
+With the same 9,000 people on 10 km², the town now averages 900 residents per km². It doubled because the boundary lost half its land area. A useful caption would say “Density uses the revised boundary. The residential area and the number of residents are unchanged in this example.”
 
 </details>
 
@@ -44,6 +101,26 @@ Junction has 1,600 households and Lake has 320, a ratio of five to one. The tile
 
 Population change combines natural change, meaning births minus deaths, with net migration, meaning arrivals minus departures. Gross movement counts both directions. A place can have a stable population and a very mobile community. Counts are sensitive to time windows, boundary changes and the definition of usual residence.
 
+### Keep a population ledger
+
+Start with everyone who meets the residence rule at the beginning of the year. Births add people and deaths remove them. An arrival adds a resident if the person moves into the area. A departure takes one away. A daily commuter can cross the same boundary twice without changing residence.
+
+The ledger expresses a stock and flows. The stock is the population at a given instant. The flows are changes during an interval. Use the same time span, boundary and definition for every entry. If a record counts journeys, a person who moves twice may generate two entries.
+
+If the population at the end differs from your calculation, keep the difference visible. An unrecorded move is one possibility. A delayed registration, a revised estimate or a change in the district boundary could also explain the gap. Check the definitions before assigning the difference to migration.
+
+### Compare the size of a change
+
+A gain of 100 residents represents 10% in a town of 1,000 and 1% in a town of 10,000. To calculate a simple growth percentage, divide the change by the starting population and multiply by 100. A birth rate reported per thousand people often uses the population near the middle of the period instead. Read the denominator before comparing the two measures.
+
+An annual rate can compound. If 1,000 people increase by 10% in a year, you get 1,100. A further 10% of that larger population gives 1,210. A projection that repeats a percentage assumes something about future births, deaths and migration. A change in housing supply or employment could alter those flows.
+
+### Follow people across a larger boundary
+
+A household moving from one village to another within a district is a departure for one and an arrival for the other. For the district as a whole it is an internal move. The net district change from that move is zero. The number of moves across the district boundary is also zero.
+
+When you combine small areas, ask if the goal is to count changes of address or crossings of the larger boundary. Adding local counts of arrivals and departures will count an internal move at both ends. An origin–destination table lets you identify which journeys actually cross the outer edge.
+
 **Worked example** A region starts with 5,000 residents. It records 60 births, 40 deaths, 300 arrivals and 320 departures. Natural change is +20, net migration −20 and total change zero. Gross migration is 620 moves.
 
 **Try it** Two towns each gain 50 people through migration. In one, 60 arrive. In the other, 600 arrive. Work out departures and compare the demand for welcoming new residents.
@@ -61,6 +138,44 @@ Departures are 10 and 550 respectively. The second town receives ten times as ma
 <summary>Check your observation</summary>
 
 Departures must match arrivals in each year. Gross movements are 24 and 240 households. The same end-of-year count can hide a tenfold difference in the number of moves.
+
+</details>
+
+### The two villages ledger
+
+Two villages form one district. The fictional figures cover one year. The ledger distinguishes moves between the villages from entries and exits across the district boundary. There are no other moves.
+
+Alder receives 30 people from outside and loses 10 to outside. Beech receives 5 from outside and loses 15. Within the district, 40 move from Alder to Beech and 25 move from Beech to Alder.
+
+| Village | Opening | Births | Deaths |
+| --- | --- | --- | --- |
+| Alder | 1,200 | 18 | 12 |
+| Beech | 800 | 7 | 13 |
+
+**1. Reconcile each village** Calculate natural change, net migration and the closing population for each place. Which village grows faster as a percentage of its starting population?
+
+<details>
+<summary>Check step 1</summary>
+
+Alder gains 6 by natural change and 30 + 25 − 10 − 40 = 5 by migration. It ends at 1,211. Beech loses 6 by natural change and gains 5 + 40 − 15 − 25 = 5 through migration. It ends at 799. Alder grows about 0.92%. Beech declines by 0.125%.
+
+</details>
+
+**2. Redraw the boundary** Compute gross and net migration across the district boundary. Compare the gross count with the sum of the two village gross counts.
+
+<details>
+<summary>Check step 2</summary>
+
+The district has 35 external arrivals and 25 external departures. Net migration is +10 and gross migration is 60. The village gross counts are 105 for Alder and 85 for Beech, together 190. The extra 130 entries come from counting the 65 internal moves twice.
+
+</details>
+
+**3. Check a published count** A later estimate gives 2,018 residents at the close of the year. How large is the discrepancy? What would you ask before revising the migration numbers?
+
+<details>
+<summary>Check step 3</summary>
+
+Natural changes cancel and the district gains ten through migration. The ledger closes at 2,010. The estimate is eight higher. Ask whether the estimates use the same date, geographic boundary and residence rule, and whether any events were recorded late. The gap alone gives no way to assign those eight people to a particular flow.
 
 </details>
 
@@ -84,6 +199,26 @@ Departures must match arrivals in each year. Gross movements are 24 and 240 hous
 
 A formal region groups places by a shared rule such as an administrative boundary. A functional region grows around connections such as commuting, trade or a water supply. A perceived region reflects how people understand a place. These boundaries can overlap. Choosing one determines which relationships a study makes visible.
 
+### Start with the relationship
+
+A river basin, a language area and a school district all divide space in ways that make sense for particular questions. The river basin groups land by drainage. The school district groups addresses by an administrative rule. A language area might be drawn from the answers people give in a survey. These areas can cross one another.
+
+A formal region uses a shared criterion. A boundary might be fixed by a government or drawn where a measurement passes a threshold. A region defined by annual rainfall below a chosen amount can change as the period changes. Even a rule that seems objective needs a date, a unit and a scale.
+
+A functional region depends on exchanges. Think of a town and the villages that send people to work there. Some people work from home, some commute to a second town and others travel beyond the study area. A commuter map needs a rule for deciding how strong a connection must be.
+
+### Draw the boundary from flows
+
+For each village count the employed residents who work in the centre. Divide by the total employed residents of that village. This answers “what share of the village workforce depends on the centre for jobs?” Dividing by the number of jobs in the centre would answer a different question about where its workers come from.
+
+Eurostat uses a commuting criterion of at least 15% of employed residents working in a city to help identify its commuting zone. The city and commuting zone together form a functional urban area. Actual methods also consider geography. For a classroom example, state whether neighbouring areas need to touch and how you handle places linked to more than one centre.
+
+Draw an arrow from each origin to its destination. Give the arrow a width for the count. Now shade the origin by its percentage. A large village may produce a wide arrow and a pale patch. A small village may show the opposite. Both patterns help describe the same connection.
+
+### Ask residents where a place begins
+
+A perceived region can have a clear centre and an uncertain edge. Ask ten people to draw the area they call downtown. Their outlines may overlap near a square and diverge along the streets leading away from it. Map the number of people including each block. The overlap itself becomes information about how the city is understood.
+
 **Worked example** A rail line carries residents from three municipalities to one employment centre. A study restricted to the centre’s city limits omits many riders. Include municipalities where at least one fifth of employed residents commute to the centre. A town sending 240 of 1,000 workers is now inside. Raise the cutoff to a quarter and it falls outside, even if no one changes their journey.
 
 **Try it** Sketch a school district, the catchment of a library and an area residents might call downtown. Describe a location included in two of them but outside the third.
@@ -101,6 +236,43 @@ A home inside the school boundary and near a library may fall well beyond downto
 <summary>Check your observation</summary>
 
 Samples 4 and 5 fall in both closed circles. A service area answers a distance question. A resident’s neighbourhood identity or the administrative district could follow quite different boundaries.
+
+</details>
+
+### Where does the city end?
+
+Three fictional towns lie outside a city boundary. Each touches the city. The class has origin counts for a single year and uses a simple threshold to draw a commuting zone. Each worker is counted once.
+
+| Town | Employed residents | Work in city |
+| --- | --- | --- |
+| Canal | 2,000 | 320 |
+| Mill | 500 | 120 |
+| Ridge | 1,200 | 144 |
+
+**1. Draw the zone** Calculate the three shares. Use an inclusive 15% threshold first. Raise it to 20%. Which town changes status?
+
+<details>
+<summary>Check step 1</summary>
+
+Canal sends 16%, Mill 24% and Ridge 12%. Canal and Mill qualify at 15%. Only Mill qualifies at 20%. The threshold moves the boundary through Canal while the observed journeys stay the same.
+
+</details>
+
+**2. Compare a service decision** A shuttle operator can open one route. Which town would you study first to reach the greatest number of existing city commuters? Would the same choice follow from a rule that prioritises the strongest proportional connection?
+
+<details>
+<summary>Check step 2</summary>
+
+Canal sends 320 workers, the largest count. Mill sends the largest proportion, 24%. A demand study could start in Canal and a study of reliance on city jobs in Mill. The actual route decision would also need information about existing transport, working hours and likely ridership.
+
+</details>
+
+**3. Test a second centre** Suppose 150 of Mill's employed residents work in another city. Can Mill meet the 20% rule for both destinations? How would you show that on a map?
+
+<details>
+<summary>Check step 3</summary>
+
+The second share is 150 ÷ 500 = 30%. Both reach 20%. A map can show overlapping commuting zones, or give each town a primary destination with a separate arrow for the other flow. If you assign one city only, name the rule and report the flow it hides.
 
 </details>
 
@@ -124,6 +296,26 @@ Samples 4 and 5 fall in both closed circles. A service area answers a distance q
 
 Cities concentrate jobs, services and infrastructure. Accessibility can raise the value of sites near a station, but zoning, history, ownership and affordability shape who benefits. Land cover records what physically covers a site. Land use records what people do there. Similar roofs can conceal very different activities.
 
+### Read a city at two scales
+
+A satellite view can show a band of roofs along a railway and a patch of trees between blocks. A street survey might find flats above workshops, a station under a shopping centre and a park open only during daylight. Both views describe the same place. They answer different questions.
+
+Land cover is the physical surface. A tree canopy can cover a garden, a plantation or a school yard. Land use describes human activity or management. A building can contain several uses on different floors. If a dataset assigns a single label to each parcel, find out which use takes priority.
+
+Draw one city block. Colour the ground that is paved, planted or roofed. Now draw a second map with housing, retail, transport and recreation. A shop converted to flats could change the second map without changing the first. Planting trees in a car park could change the first while leaving the site's main use intact.
+
+### Follow the change around a station
+
+A new rail connection can shorten journeys to jobs and services. A site that becomes easier to reach may attract new investment. Existing tenants might gain a better connection, face a rent increase or both. The outcome also depends on building rules, ownership and what was happening before the station opened.
+
+Look at two dates around the station and at the same dates in a comparison area. If both areas gained shops, the change near the station may partly reflect a wider trend. Subtracting the change in the comparison area gives an estimate of the additional change near the station under a specific assumption. Without the project, the two areas would have followed similar trends.
+
+To test that assumption, look for earlier years. A neighbourhood that was already growing faster might have attracted the station in the first place. You can report the observed difference even when the cause remains uncertain.
+
+### Check who stayed
+
+Property records can show that the number of homes increased. They cannot tell you whether earlier residents were able to stay. A survey of housing costs, tenure and movement can help separate the experiences of long-term residents from those of new arrivals. Avoid inferring an individual household's history from the average for the block.
+
 **Worked example** A warehouse becomes a school without changing its roof. A satellite image may show the same built surface before and after. A register of building uses or a field survey could reveal the conversion.
 
 **Try it** List two kinds of evidence for testing whether a new rail stop is associated with changing land use. Select a comparison area and name a confounder, a factor associated with both the choice of station site and the change in land use.
@@ -141,6 +333,42 @@ Compare dated permits and repeated business or land-use surveys near the stop an
 <summary>Check your observation</summary>
 
 A roof can stay the same while a home becomes a shop. Compare dated occupancy or business records with imagery and inspect a similar block away from the new stop.
+
+</details>
+
+### What changed around the station?
+
+Two fictional blocks each contain 100 ground-floor premises. The class tracks how many operate as shops. A station opens in the first block between the middle and last surveys. Both blocks have 80% roof cover throughout.
+
+| Block | 2016 shops | 2020 shops | 2024 shops |
+| --- | --- | --- | --- |
+| Station | 20 | 32 | 48 |
+| Comparison | 20 | 22 | 30 |
+
+**1. Compare land-use changes** Find the change in shop share between 2020 and 2024 in each block. Why would a map of roof cover miss it?
+
+<details>
+<summary>Check step 1</summary>
+
+The Station block rises from 32% to 48%, a gain of 16 percentage points. The comparison block gains eight points. A roof map still shows 80% at both sites. A premise can change what it sells, or become a shop, while keeping its roof.
+
+</details>
+
+**2. Estimate an additional change** Subtract the comparison change from the Station change. Then repeat the calculation for 2016 to 2020. What does the earlier period tell you about the assumption?
+
+<details>
+<summary>Check step 2</summary>
+
+From 2020 to 2024 the difference in changes is 16 − 8 = 8 points. Earlier, it was 12 − 2 = 10 points. The shop share near the future station was already growing faster. These two periods give weak support for the assumption of similar trends. The later eight points cannot be attributed to the station from these data alone.
+
+</details>
+
+**3. Improve the study** Suggest one extra source of evidence about the timing of change and another about its distribution among residents.
+
+<details>
+<summary>Check step 3</summary>
+
+Look for dated leases, planning permissions or business registrations to see whether conversions began before the announcement. Compare housing and commercial rents alongside a survey of tenants who stayed and those who moved. This would help distinguish growth in the number of shops from changes in who can afford to occupy the block.
 
 </details>
 
@@ -164,6 +392,24 @@ A roof can stay the same while a home becomes a shop. Compare dated occupancy or
 
 Accessibility asks which opportunities people can reach under real constraints. A distance circle may include a clinic across a river with no nearby bridge. A travel-time catchment follows connected paths using a stated mode, timetable and cost. Barriers can affect people differently even when their origins are the same.
 
+### Count opportunities within reach
+
+A map of bus stops shows where a service is offered. A map of access to jobs asks where a traveller can actually get within a time budget. Draw a circle around a home, then cross out any destinations that require an unavailable bridge. Add the links people can use. The reachable area may have narrow extensions along fast routes and gaps behind barriers.
+
+Choose an origin, a mode of travel and a departure time. Measure the journey from door to door. Walking to a stop, waiting for the bus, changing vehicles and walking from the final stop can all matter. A fast route with a long wait can offer less access than a slower service that leaves often.
+
+For each destination, find the best available travel time under the stated conditions. Count it if the time is at or below the budget. If a route reaches the same clinic twice, count that clinic once. If the question concerns appointment capacity, sum available appointments instead of counting buildings.
+
+### Test the boundary of the catchment
+
+Suppose an office is 19 minutes away and a second office is 21 minutes away. With a 20-minute budget only one qualifies. With a 25-minute budget both do. A small change in the threshold can move many destinations into a catchment. Report the threshold and test a second one.
+
+A return journey can take a different amount of time. A bridge may have one-way traffic. A bus route can serve a stop in only one direction. Evening service may end before someone finishes work. Specify the direction and the time of day of the analysis.
+
+### Account for different travellers
+
+A route may be present in a network and unavailable to a particular traveller. Stairs, missing pavements, a fare or a closed gate can change the set of usable paths. Collect information about those restrictions before calculating times. A missing record about a lift deserves an explicit unknown status.
+
 **Worked example** A station across the river is 400 m away in a straight line. Walking to the bridge, crossing and returning along the opposite bank takes 1.8 km. At 4.5 km per hour the walk takes (1.8 ÷ 4.5) × 60 = 24 minutes, ignoring delays. A 15-minute walking catchment would exclude it.
 
 **Try it** Compare that station with one 1.1 km away along a direct pavement. Calculate the walk at the same speed. Add a five-minute signal wait and check whether the ranking changes.
@@ -181,6 +427,43 @@ The direct walk is about 14.7 minutes. Including the signal gives about 19.7 min
 <summary>Check your observation</summary>
 
 The trip grows from 4 to 13 minutes via C and E. Losing one connection adds nine minutes. A straight-line buffer around D would miss that loss of access.
+
+</details>
+
+### Three clinics on two banks
+
+A resident has 20 minutes to reach a clinic. These hypothetical times already include the walk to each stop and the ride. Add the stated wait. All clinics are open, and each can be reached by its listed route only.
+
+| Clinic | Travel | Wait | Route |
+| --- | --- | --- | --- |
+| West | 12 min | 4 min | Step-free |
+| East | 8 min | 9 min | Stairs |
+| Bridge | 17 min | 3 min | Step-free |
+
+**1. Count the options** Find the total time for each clinic. Count how many qualify for a traveller who can use all routes and for a traveller who requires step-free access.
+
+<details>
+<summary>Check step 1</summary>
+
+West takes 16 minutes, East 17 and Bridge 20. All three qualify under the inclusive time rule. A traveller who needs a step-free route can reach West and Bridge. The 8-minute ride to East looks fastest until you add the wait and check the stairs.
+
+</details>
+
+**2. Change the timetable** Each wait increases by four minutes in the evening. Redraw the catchment for each traveller. Which clinic sits exactly at the time boundary?
+
+<details>
+<summary>Check step 2</summary>
+
+The totals rise to 20, 21 and 24 minutes. West alone qualifies for either traveller. A program using a strict “less than 20” comparison would exclude it incorrectly. The catchment can shrink even though the physical network stays the same.
+
+</details>
+
+**3. Compare two improvements** In the daytime, a lift makes East step-free. Alternatively, the bus company cuts the wait for West by two minutes. Which option adds a destination for the step-free traveller? Which shortens the fastest trip?
+
+<details>
+<summary>Check step 3</summary>
+
+The lift adds East, giving three reachable clinics. The fastest trip stays West at 16 minutes. The timetable change shortens West to 14 minutes while two clinics remain reachable. The better choice depends on whether the goal is more destinations or a shorter journey.
 
 </details>
 
@@ -204,6 +487,24 @@ The trip grows from 4 to 13 minutes via C and E. Losing one connection adds nine
 
 A product links extraction, processing, assembly, distribution and use across places. Maps of trade can show tonnes, monetary value or frequency. These encode different relationships. A large shipment by mass may have modest value, while a small component can be critical to production. A shared port can make separate supply chains dependent on one location.
 
+### Read a product backwards
+
+Choose an everyday object such as a bicycle light. Work backwards from the shop to the warehouse, the assembly plant and the makers of the lens, circuit board and case. Each stage can happen in a different place. A map of final sales shows only the end of those journeys.
+
+Represent each location as a node and each shipment as a directed link. Put a quantity and time period beside the arrow. A route carrying 50 tonnes a month and one carrying 10 tonnes a week have different units. Convert both to a common period before comparing their importance.
+
+The size of a flow depends on the question. By mass, a shipment of steel can dominate a map. By value, a shipment of electronics might dominate. By importance to the factory, the most critical item could be a small component with no substitute. A missing part can interrupt the whole assembly line.
+
+### Find the shared bottleneck
+
+Two suppliers may use different roads to reach the same port. They look independent until you draw the transfer from road to ship. A disruption at the port affects both. Trace the full path of each shipment and mark any bridge, terminal or transfer point shared between them.
+
+A second route helps only if it can handle the goods, has capacity at the required time and avoids the disruption. A railway that can move the weight may lack the handling equipment for a particular load. When you add a route to a map, record what it can actually deliver.
+
+### Connect the map to production
+
+If each light needs one case, one board and two clips, the maximum number of complete lights is limited by the scarcest part relative to its requirement. Divide each stock by the number needed per light. Round down to complete units and take the smallest result. This connects geographic flows to what happens at the plant.
+
 **Worked example** Two suppliers serve a factory. One ships 80 tonnes a week and the other 20. Both load at the same port. Losing the smaller supplier removes one fifth of mass, but a port closure interrupts both routes. If the smaller load contains a unique part needed for every product, even that smaller loss could stop assembly.
 
 **Try it** Draw suppliers, port and factory as a network. Add an alternative that survives a closure of the port. Specify a second measure besides tonnes for comparing the alternatives.
@@ -221,6 +522,43 @@ A route using a different port or an independent rail corridor could help. Check
 <summary>Check your observation</summary>
 
 Rotterdam connects river, sea and land transport. Panama connects ocean routes. Rerouting through a second port or around a continent may preserve a connection while changing cost, time and capacity.
+
+</details>
+
+### A week of bicycle-light production
+
+A small plant has no starting inventory. The following shipments are fictional. Each finished light needs one case, one circuit board and two clips. The plant can assemble any number of complete sets and all arrivals occur before assembly.
+
+| Part | Units delivered | Total mass | Route |
+| --- | --- | --- | --- |
+| Cases | 1,200 | 180 kg | Port A |
+| Boards | 900 | 18 kg | Port A |
+| Clips | 2,400 | 2.4 kg | Rail |
+
+**1. Find the limit** How many lights can the plant make? How many of each part remain? Compare the part that limits production with the heaviest shipment.
+
+<details>
+<summary>Check step 1</summary>
+
+Cases allow 1,200 lights, boards allow 900 and clips allow 2,400 ÷ 2 = 1,200. The plant makes 900 lights. It has 300 cases, no boards and 600 clips left. The cases make up the heaviest shipment. The boards weigh only one tenth as much and set the output.
+
+</details>
+
+**2. Close the port** Port A closes before either shipment arrives. A different port can bring 600 cases and 700 boards in time. Rail operates normally. How much output can the plant recover?
+
+<details>
+<summary>Check step 2</summary>
+
+The alternative permits 600 complete lights because cases now run out first. The plant recovers 600 ÷ 900 = two thirds of its original output. It has 100 boards and 1,200 clips left. The change in route also changes which part is scarce.
+
+</details>
+
+**3. Allocate a small extra shipment** An independent courier can bring 120 extra units of either cases or boards, or any mixture totalling 120. How should the plant split the order to maximise complete lights?
+
+<details>
+<summary>Check step 3</summary>
+
+First use 100 units to bring the case count up to 700. Split the remaining 20 evenly. An order of 110 cases and 10 boards gives 710 of each, enough for 710 lights. Any other split leaves one count below 710. The clips still cover 1,200 lights. This calculation assumes capacity is measured in units regardless of mass.
 
 </details>
 
@@ -244,6 +582,24 @@ Rotterdam connects river, sea and land transport. Panama connects ocean routes. 
 
 A count map can emphasise populous places. A rate divides events by a relevant population or opportunity count. On a choropleth map, where regions are shaded by value, use comparable rates when asking about prevalence. Small denominators can produce unstable rates, and a district average says little about a particular individual.
 
+### Decide what the darker colour should mean
+
+Imagine a city that wants to connect homes to a water network. A district with many homes can have a large number waiting even if most homes already have service. A small district can have fewer waiting homes and a much larger gap in coverage. Both questions matter, and the map needs a legend that tells the reader which one it answers.
+
+To compare shares, divide the number of unserved households by all households in the same district. A rate of 12% means 12 out of every 100 households on average. It has a different meaning if the denominator includes only those that applied for a connection.
+
+For a count map, put a circle over each district and make its area proportional to the count. A district with four times the count should have a circle with twice the radius. For a rate map, shade the district itself. Large districts take up more space on the page, so keep the counts beside the colours.
+
+### Inspect the breaks between colours
+
+Classifying rates into groups can help a reader recognise a pattern. It can also make nearly identical values look very different. With a break at 15%, a district at 14.9% and one at 15.1% fall into different groups. Show the cutoffs and keep the actual figures available.
+
+For a pair of maps across time, use the same breaks if you want the same colour to mean the same thing. A map that gives the darkest colour to the highest district in each year can hide a city-wide improvement. The highest district can remain highest while its rate drops.
+
+### Test a policy with the same data
+
+Before allocating a fixed number of kits, write down the rule and its intended outcome. Giving every kit to the largest count can reduce that backlog quickly. Giving kits to the greatest share can narrow a relative gap. If every kit connects a different waiting household, the city-wide count falls by the number of kits under either rule. The local outcomes can differ.
+
 **Worked example** In the city lab, Harbour has 150 unserved households out of 1,250. Lake has 80 out of 320. Harbour needs 70 more kits than Lake, yet its unserved share is only 150 ÷ 1,250 = 12% compared with Lake’s 25%. Switch Count to Rate and see which tile becomes darkest.
 
 **Try it** Choose a measure for allocating a fixed number of connection kits and another for comparing service coverage. If one of ten already counted households loses service, how far does the unserved share move?
@@ -261,6 +617,43 @@ Use counts to estimate kits and proportions to compare coverage. In a district o
 <summary>Check your observation</summary>
 
 Junction and Harbour meet the count threshold. Pines and Lake meet the rate threshold. The lists are disjoint, so a funding rule based on one list alone would overlook the other pair.
+
+</details>
+
+### Allocate 60 connections
+
+Three districts from the city lab need new connections. Use these three rows only. Each kit serves one currently unserved household. Compare two policies with exactly 60 kits and no change in the number of households.
+
+| District | Households | Unserved |
+| --- | --- | --- |
+| Harbour | 1,250 | 150 |
+| Lake | 320 | 80 |
+| Pines | 400 | 72 |
+
+**1. Make the initial maps** Calculate the unserved share for each district. In which order would the circles appear by size? In which order would the districts appear by rate?
+
+<details>
+<summary>Check step 1</summary>
+
+Counts descend from Harbour to Lake to Pines. The rates are 12%, 25% and 18% respectively. The shading order from highest to lowest is Lake, Pines, Harbour. The three districts together have 302 unserved households out of 1,970, about 15.3%.
+
+</details>
+
+**2. Give every kit to the largest count** Recalculate the three shares. Does this policy reduce the largest unserved share? Find the overall share after the allocation.
+
+<details>
+<summary>Check step 2</summary>
+
+Harbour falls to 90 unserved, or 7.2%. Lake stays at 25% and Pines at 18%. The largest share remains 25%. Overall, 242 of 1,970 households remain unserved, about 12.3%. This policy reduces the largest backlog without changing the highest rate.
+
+</details>
+
+**3. Reduce the highest shares together** Give Lake 32 kits and Pines 28. Compare the highest remaining share and total unserved count with the first policy. What trade-off would you tell the council about?
+
+<details>
+<summary>Check step 3</summary>
+
+Lake falls to 48 out of 320, or 15%. Pines falls to 44 out of 400, or 11%. Harbour remains at 12%. The largest share drops to 15%. The total is still 242. Harbour retains its full backlog of 150. A map of shares shows the improvement in Lake, while a count map shows how many households in Harbour still need service.
 
 </details>
 
@@ -284,6 +677,26 @@ Junction and Harbour meet the count threshold. Pines and Lake meet the rate thre
 
 Publishing the precise coordinates of homes, movement traces or small groups can reveal identities even after names disappear. Start by asking what decision the map serves and who can be affected. Collect only the information needed, respect consent and consider aggregation or an entirely synthetic example. A blank area may signal missing data rather than absence.
 
+### Start with the decision
+
+A school asks whether a later bus would help students get home. It could collect exact home locations and travel times. If the aim is to estimate demand for a later bus, a count of interested students by broad travel-time band may be enough. Collecting fewer details reduces the amount of personal information that could be exposed.
+
+A point on a map can reveal more than its label. A single home at the end of a road may be easy to recognise. A pattern of trips can connect a workplace, a home and a regular stop. Replacing names with numbers still leaves those patterns in the data.
+
+Ask who can see the detailed records and who needs the public map. A private working file may support a task that a public summary cannot. Decide what to publish before collecting the data. Explain the purpose and intended audience to the people contributing it.
+
+### Distinguish four kinds of blank
+
+A surveyed area with zero reports has a measured value of zero for the stated question. In an unvisited area there was no survey. In an area with no responses, the survey took place but returned no answers. A withheld value exists and was deliberately omitted. Use distinct symbols or patterns and a text key for each.
+
+A reader seeing pale areas may infer that there are few people or few problems. To prevent that mistake, print the response count or coverage alongside the result where it is appropriate to do so. A district with two respondents tells a different story from one with two hundred.
+
+### Check what another table could reveal
+
+Suppose two published reports give totals for the same group, one with a small subgroup included and one without it. The difference can reveal the withheld count. This is called disclosure by differencing. Check the whole release, including totals, earlier tables and maps, before relying on a hidden cell.
+
+Aggregation can help, but no single group size guarantees privacy. A map can still disclose information when a category is rare or highly predictable. Where the learning goal is practising the method, fictional data let you demonstrate the issue without exposing anyone.
+
 **Worked example** A class wants to show how far students commute. Instead of pinning each home, the class can report broad travel-time bands for the entire group and combine sparse categories. Extreme cases can still stand out.
 
 **Try it** Draft a public caption for a map with one unsurveyed district. Also include a district where nobody responded and one where a small count is withheld. What can readers infer in each case?
@@ -301,6 +714,44 @@ A possible caption reads “In the spring survey we did not visit West. In East 
 <summary>Check your observation</summary>
 
 Yes. Multiplying 320 by 0.25 recovers 80. A disclosure review must check combinations of published values, including totals, percentages and downloads. These districts are fictional.
+
+</details>
+
+### A school travel survey
+
+A class rehearses publication with completely fictional counts. West and East answered the same survey. No responses came from North. The class intended to hide East's small count of pupils with trips over 30 minutes.
+
+| Area | Responses | Over 30 min |
+| --- | --- | --- |
+| West | 40 | 11 |
+| East | 12 | Withheld |
+| North | 0 | No responses |
+| All respondents | 52 | 13 |
+
+**1. Read the missing values** Write a caption explaining North and East. What population does the last row describe?
+
+<details>
+<summary>Check step 1</summary>
+
+North supplied no answers, so the survey gives no estimate of how many pupils there have long journeys. East supplied twelve answers. The class withheld one count. The last row describes 52 respondents in West and East. It cannot describe everyone who attends the school unless coverage is complete.
+
+</details>
+
+**2. Review the release** Can a reader recover the withheld count from this table? Explain the problem using only the fictional numbers.
+
+<details>
+<summary>Check step 2</summary>
+
+Subtract the West count of 11 from the total of 13. The missing count is two. Suppressing one cell leaves the row total and the other component available. The map and any downloadable spreadsheet would need to be reviewed together.
+
+</details>
+
+**3. Design a safer summary** The school only needs the share of respondents with longer trips. Give a version that uses the fewest geographic details and names its limitation.
+
+<details>
+<summary>Check step 3</summary>
+
+Report that 13 out of 52 respondents, or 25%, reported journeys over 30 minutes. State that North had no replies. Omit the separate counts by area and avoid publishing another table that allows them to be recovered. Assess the release in context, including what readers may already know about the groups.
 
 </details>
 

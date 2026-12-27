@@ -194,6 +194,23 @@ export const paths = [
         'National Geographic · Population density',
         'https://education.nationalgeographic.org/resource/population-density/',
       ],
+      [
+        'Eurostat · Cities and commuting zones',
+        'https://ec.europa.eu/eurostat/web/cities/methodology',
+      ],
+      ['USGS · Land use and land cover', 'https://pubs.usgs.gov/publication/cir1549/full'],
+      [
+        'World Bank · Access by public transport',
+        'https://thedocs.worldbank.org/en/doc/dec35433d7ba89e18cf01a124bd8d059-0190062021/original/TDI-paper-Decarbonizing-Cities-by-Improving-Public-Transport-and-Managing-Land-Use-and-Traffic-October-2021.pdf#page=7',
+      ],
+      [
+        'UN · Shipping and trade',
+        'https://woa.un.org/third-world-ocean-assessment/socioecological-systems/sustainable-and-inclusive-ocean-economy/chapter-6-shipping',
+      ],
+      [
+        'ONS · Protecting small counts in tables',
+        'https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/disclosurecontrol/policyonprotectingconfidentialityintablesofbirthanddeathstatistics',
+      ],
     ],
   },
   {

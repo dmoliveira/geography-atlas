@@ -20,13 +20,10 @@ import {
   traverse,
 } from '../src/labs/models'
 
-const activities = new Map(
-  paths.flatMap((p) =>
-    parseBook(p.id, readFileSync('docs/course/' + p.id + '.md', 'utf8')).map(
-      (l) => [l.id, l.activity] as const,
-    ),
-  ),
+const lessons = paths.flatMap((p) =>
+  parseBook(p.id, readFileSync('docs/course/' + p.id + '.md', 'utf8')),
 )
+const activities = new Map(lessons.map((l) => [l.id, l.activity]))
 
 function checkText(id: string, ...fragments: string[]) {
   const answer = activities.get(id)?.observation
@@ -74,6 +71,21 @@ test('city and sunlight comparisons can be checked from the saved climate cells 
   assert.deepEqual(names(false), ['Junction', 'Harbour'])
   assert.deepEqual(names(true), ['Pines', 'Lake'])
   checkText('people-07', ...names(false), ...names(true))
+  const table = lessons.find((l) => l.id === 'people-07')!.problem!.rows
+  const totals = table.map(([name, households, unserved]) => {
+    const record = districts.find((d) => d[0] === name)!
+    assert.equal(households, record[1].toLocaleString('en-US'))
+    assert.equal(unserved, String(record[2]))
+    return record
+  })
+  assert.equal(
+    totals.reduce((n, [, , u]) => n + u, 0),
+    302,
+  )
+  assert.equal(
+    totals.reduce((n, [, count]) => n + count, 0),
+    1970,
+  )
 })
 
 test('pixel, site and sample activities distinguish order, missingness and spatial support', () => {
