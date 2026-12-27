@@ -46,7 +46,7 @@ With affordability alone the current site leads at 0.85. A baseline can include 
 
 A committee compares the current locker with a proposed one. The table gives invented one-way travel times in minutes and expected weekly collections. Assume the same number of visits under both arrangements.
 
-| Building | Collections | Current | Proposed |
+| Building | Trips | Current | Proposed |
 | --- | --- | --- | --- |
 | Studio | 40 | 8 min | 5 min |
 | Library | 20 | 6 min | 4 min |

@@ -436,9 +436,9 @@ With seasonal rain, about 57% of demand is supplied and some water spills. Sprea
 
 ### Water through four seasons
 
-A model basin covers 5 km². Its three measured fluxes are given as equivalent depths over the whole basin. At the start of winter the store contains 90 mm of water. Assume these are the only transfers.
+A model basin covers 5 km². Its three measured fluxes are given as equivalent depths over the whole basin. At the start of winter the store contains 90 mm of water. Assume these are the only transfers. P denotes precipitation and ET denotes evapotranspiration.
 
-| Season | Precipitation | Evapotranspiration | Runoff |
+| Season | P | ET | Runoff |
 | --- | --- | --- | --- |
 | Winter | 240 mm | 30 mm | 90 mm |
 | Spring | 160 mm | 80 mm | 180 mm |

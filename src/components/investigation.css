@@ -168,7 +168,26 @@
   }
   .prose .reading-section,
   .prose .investigation {
-    margin-top: 15pt;
+    margin-top: 12pt;
+  }
+  .prose .investigation {
+    padding-top: 9pt;
+  }
+  .prose .reading-section p,
+  .prose .investigation p {
+    margin-top: 6pt;
+  }
+  .prose .investigation details,
+  .prose .investigation details[open] {
+    padding: 0 0 2pt 8pt;
+    margin-top: 4pt;
+  }
+  .prose .investigation details[open] summary {
+    padding-block: 3pt;
+    margin-bottom: 0;
+  }
+  .investigation ol {
+    margin-block: 12pt;
   }
   .prose .investigation h3 {
     font-size: 13pt;
@@ -197,7 +216,7 @@
     font-size: 12pt;
   }
   .investigation li + li {
-    margin-top: 10pt;
+    margin-top: 8pt;
   }
   .prose p {
     orphans: 3;
