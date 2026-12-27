@@ -134,6 +134,11 @@ test('trip delays and site trade-offs follow the network and project scores', ()
   assert.deepEqual(times('A', 'F'), [12, 13])
   assert.deepEqual(times('B', 'D'), [4, 13])
   assert.deepEqual(times('B', 'E'), [7, 10])
+  const crossings = lessons.find((l) => l.id === 'routing-07')!.problem!.rows
+  for (const [trip, , open, closed] of crossings) {
+    const [a, b] = trip.split(' to ')
+    assert.deepEqual([parseInt(open), parseInt(closed)], times(a, b))
+  }
   assert.deepEqual(
     ['B', 'E'].map((c) => ['A', 'F'].map((a) => minutes(a, c))),
     [

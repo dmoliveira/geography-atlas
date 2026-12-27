@@ -426,6 +426,10 @@ export const paths = [
         'NetworkX · A* search',
         'https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.astar.astar_path.html',
       ],
+      [
+        'NetworkX · Bridges and connectivity',
+        'https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.bridges.bridges.html',
+      ],
     ],
   },
   {
