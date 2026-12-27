@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
-import { parseBook } from '../src/course/parse'
+import { parseBook, parseSubmissions } from '../src/course/parse'
 import {
   covered,
   daylight,
@@ -115,6 +115,27 @@ test('the GeoJSON solution parses as a whole Feature and sensor overlap can have
 })
 
 test('the field projects have checkable threshold, clustering and site-selection results', () => {
+  const samples = parseSubmissions(readFileSync('docs/projects.md', 'utf8'))
+  for (const [position, angle, hours, shadow] of samples.climate.rows) {
+    const [latitude, day] = position.split(' · ')
+    const lat = latitude === 'Equator' ? 0 : parseInt(latitude) * (latitude.endsWith('S') ? -1 : 1)
+    const sun = daylight(lat, Number(day))
+    assert.equal(sun.noon.toFixed(1) + '°', angle)
+    assert.equal(sun.hours.toFixed(2) + ' h', hours)
+    assert.equal(Number((3 / Math.tan((sun.noon * Math.PI) / 180)).toFixed(2)), parseFloat(shadow))
+  }
+  for (const [radius, counts, ...areas] of samples.gis.rows) {
+    const r = parseInt(radius)
+    const modes = [false, true]
+    assert.equal(
+      modes.map((both) => sites.filter((s) => covered(s, r, both)).length).join(' / '),
+      counts,
+    )
+    for (const [i, cell] of [20, 100].entries()) {
+      const hectares = modes.map((both) => gridCoverage(r, cell, both).area / 10000)
+      assert.deepEqual(hectares, areas[i].split(' / ').map(Number))
+    }
+  }
   const indices = [
     [60, 20],
     [20, 20],
@@ -123,6 +144,10 @@ test('the field projects have checkable threshold, clustering and site-selection
     [30, 20],
     [0, 0],
   ].map(([nir, red]) => ndvi(nir, red))
+  assert.deepEqual(
+    samples.sensing.rows.map((row) => row[3]),
+    indices.map((v) => (v === null ? 'Missing' : v.toFixed(3).replace('-', '−'))),
+  )
   assert.deepEqual(
     indices.map((n) => (n === null ? null : n >= 0.15)),
     [true, false, false, true, true, null],
@@ -140,6 +165,12 @@ test('the field projects have checkable threshold, clustering and site-selection
     assert.deepEqual(
       [false, true].map((q) => Number(moran(data, q).index!.toFixed(3))),
       values,
+    )
+  }
+  for (const [i, weight] of [20, 60, 80].entries()) {
+    assert.deepEqual(
+      samples.design.rows.map((row) => row[i + 1]),
+      rankSites(weight, 'None').map((site) => site.score.toFixed(2)),
     )
   }
   assert.deepEqual(

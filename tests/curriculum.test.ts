@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { paths, year, level } from '../src/course/paths'
-import { parseBook } from '../src/course/parse'
+import { parseBook, parseSubmissions } from '../src/course/parse'
 import { trips } from '../src/course/trips'
 import { landmarks } from '../src/course/places'
 import { films, type FilmId, duration } from '../src/course/films'
@@ -15,6 +15,11 @@ const hasAsset = (path: string) => assert(statSync('public/' + path).size > 500,
 test('three years have four paths each, every path has sources, media and a project', () => {
   assert.equal(ids.size, 96)
   assert.equal(paths.length, 12)
+  const submissions = parseSubmissions(read('docs/projects.md'))
+  assert.deepEqual(
+    Object.keys(submissions),
+    paths.map((p) => p.id),
+  )
   assert.deepEqual(
     readdirSync('docs/course')
       .filter((n) => n.endsWith('.md'))
@@ -28,6 +33,13 @@ test('three years have four paths each, every path has sources, media and a proj
       assert.equal(level(p.id), ['Core', 'Applied', 'Advanced'][y - 1])
       hasAsset('art/' + p.id + '.webp')
       assert.equal(p.steps.length, 3)
+      const sample = submissions[p.id]
+      assert.equal(sample.project, p.project)
+      assert(
+        sample.link.route.startsWith('lab/' + p.id + '?') ||
+          sample.link.route === 'lesson/' + p.id + '-01',
+      )
+      assert(sample.method && sample.result && sample.revision)
       assert(p.sources.length >= 2)
       for (const [, link] of p.sources) assert.equal(new URL(link).protocol, 'https:')
       for (const text of [p.benchmark, p.observation, p.investigation, ...p.steps])

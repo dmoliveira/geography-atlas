@@ -28,6 +28,7 @@ import {
   ordinal,
   pad,
   paths,
+  submissions,
   year,
   discussions,
   type Lesson,
@@ -37,7 +38,7 @@ import { answer, completion, setComplete, toggle } from '../progress'
 import { Bar, ButtonLink, Crumbs, Intro, MetaTime, PublicLink, Sources, Status } from './Shared'
 import { useJournal, Note, Save, CopyLink } from './Notebook'
 import { Listen } from './Listen'
-import { SessionLinks, Reading, Investigation } from './Investigation'
+import { SessionLinks, Reading, Investigation, DataTable } from './Investigation'
 import { lessonText } from '../course/parse'
 import { LessonGlossary } from './Glossary'
 import { Campus } from './Campus'
@@ -647,6 +648,7 @@ export function ProjectPage({ path: p }: { path: Path }) {
   const { book, update } = useJournal(),
     key = 'project/' + p.id
   const ready = p.steps.every((_, i) => book.milestones.includes(key + '/' + i))
+  const sample = submissions[p.id]
   return (
     <div className="wrap sub-page">
       <Crumbs
@@ -697,6 +699,29 @@ export function ProjectPage({ path: p }: { path: Path }) {
               <p>{p.benchmark}</p>
             </details>
           </section>
+          <details className="project-example panel">
+            <summary>See a worked submission</summary>
+            <h2 className="minor" id="submission-heading">
+              {sample.title}
+            </h2>
+            {sample.paragraphs.map((text, i) => (
+              <p key={i}>{text}</p>
+            ))}
+            <DataTable table={sample} headingId="submission-heading" />
+            <p>
+              <strong>Method</strong> {sample.method}
+            </p>
+            <p>
+              <strong>Result</strong> {sample.result}
+            </p>
+            <p>
+              <strong>Revision</strong> {sample.revision}
+            </p>
+            <a className="textlink" href={'#/' + sample.link.route}>
+              {sample.link.label}
+              <ArrowRight size={16} />
+            </a>
+          </details>
           <Note id={key} prompt="Record the result, limitations and revisions you made…" />
           {!ready && <small>Tick all three steps when you have completed the work.</small>}
           <div className="actions">

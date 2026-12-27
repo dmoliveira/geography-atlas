@@ -1,6 +1,7 @@
 type Reading = { title: string; paragraphs: string[]; code?: string; language?: 'js' | 'sql' }
 type Step = { title: string; prompt: string; answer: string[] }
-type Problem = Reading & { columns: string[]; rows: string[][]; steps: Step[] }
+export type Table = { columns: string[]; rows: string[][] }
+type Problem = Reading & Table & { steps: Step[] }
 
 type Question = {
   question: string
@@ -53,14 +54,11 @@ function readSections(blocks: string[], id: string) {
   return sections
 }
 
-function readProblem(blocks: string[], id: string): Problem {
+function readTable(block: string, id: string): Table {
   const fail = (field: string): never => {
-    throw Error(id + ' has an invalid problem ' + field)
+    throw Error(id + ' has an invalid ' + field)
   }
-  const table = blocks.findIndex((s) => s.startsWith('| '))
-  const intro = readSections(blocks.slice(0, table), id)
-  if (intro.length !== 1 || intro[0].code || table < 2) return fail('introduction')
-  const [columns, separator, ...rows] = blocks[table].split('\n').map((line) => {
+  const [columns, separator, ...rows] = block.split('\n').map((line) => {
     if (!line.startsWith('|') || !line.endsWith('|')) return fail('table')
     const cells = line
       .slice(1, -1)
@@ -77,6 +75,16 @@ function readProblem(blocks: string[], id: string): Problem {
     [separator, ...rows].some((r) => r.length !== columns.length)
   )
     return fail('table layout')
+  return { columns, rows }
+}
+
+function readProblem(blocks: string[], id: string): Problem {
+  const fail = (field: string): never => {
+    throw Error(id + ' has an invalid problem ' + field)
+  }
+  const table = blocks.findIndex((s) => s.startsWith('| '))
+  const intro = readSections(blocks.slice(0, table), id)
+  if (intro.length !== 1 || intro[0].code || table < 2) return fail('introduction')
   const steps: Step[] = []
   let i = table + 1
   while (i < blocks.length) {
@@ -94,7 +102,50 @@ function readProblem(blocks: string[], id: string): Problem {
     i = end + 1
   }
   if (steps.length !== 3) return fail('steps')
-  return { ...intro[0], columns, rows, steps }
+  return { ...intro[0], ...readTable(blocks[table], id), steps }
+}
+
+// The public workbook uses the same tables as a lesson. The heading links to
+// the project brief, and the last link restores the relevant course example.
+export function parseSubmissions(source: string) {
+  const [, ...sections] = source.trim().replace(/\r\n/g, '\n').split(/^## /m)
+  const entries = sections.map((section) => {
+    const [heading, ...blocks] = section.trim().split(/\n\s*\n/)
+    const match = heading.match(
+      /^\[([^\]]+)\]\(https:\/\/dmoliveira\.github\.io\/geography-atlas\/#\/project\/([a-z]+)\)$/,
+    )
+    if (!match) throw Error('Invalid project heading ' + heading)
+    const [, project, id] = match
+    const table = blocks.findIndex((block) => block.startsWith('| '))
+    const intro = readSections(blocks.slice(0, table), id)
+    const [method, result, revision, link, ...extra] = blocks.slice(table + 1)
+    const destination = link?.match(
+      /^\[([^\]]+)\]\(https:\/\/dmoliveira\.github\.io\/geography-atlas\/#\/((?:lab|lesson)\/[a-z0-9-]+(?:\?[^\s()]+)?)\)$/,
+    )
+    if (table < 2 || intro.length !== 1 || intro[0].code || extra.length || !destination)
+      throw Error('Invalid project submission for ' + id)
+    const sectionText = (block: string, label: string) => {
+      const prefix = '**' + label + '** '
+      if (!block.startsWith(prefix) || !block.slice(prefix.length).trim())
+        throw Error('Missing ' + label + ' for ' + id)
+      return block.slice(prefix.length)
+    }
+    return [
+      id,
+      {
+        ...intro[0],
+        ...readTable(blocks[table], id),
+        project,
+        method: sectionText(method, 'Method'),
+        result: sectionText(result, 'Result'),
+        revision: sectionText(revision, 'Revision'),
+        link: { label: destination[1], route: destination[2] },
+      },
+    ] as const
+  })
+  if (new Set(entries.map(([id]) => id)).size !== entries.length)
+    throw Error('Duplicate project submission')
+  return Object.fromEntries(entries)
 }
 
 function readQuestion(blocks: string[], label: string, id: string): Question {

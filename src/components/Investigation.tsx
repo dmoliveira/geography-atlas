@@ -1,4 +1,5 @@
 import type { Lesson } from '../course'
+import type { Table } from '../course/parse'
 import { ArrowDown, ArrowUp } from 'lucide-react'
 import './investigation.css'
 
@@ -45,6 +46,34 @@ export function Reading({ lesson }: { lesson: Lesson }) {
   ))
 }
 
+export function DataTable({ table, headingId }: { table: Table; headingId: string }) {
+  return (
+    <div className="problem-data">
+      <table aria-labelledby={headingId}>
+        <thead>
+          <tr>
+            {table.columns.map((text, i) => (
+              <th scope="col" key={i}>
+                {text}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map(([label, ...data], row) => (
+            <tr key={row}>
+              <th scope="row">{label}</th>
+              {data.map((cell, i) => (
+                <td key={i}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 export function Investigation({ lesson }: { lesson: Lesson }) {
   const problem = lesson.problem
   return (
@@ -64,29 +93,7 @@ export function Investigation({ lesson }: { lesson: Lesson }) {
       {problem.paragraphs.map((text, i) => (
         <p key={i}>{text}</p>
       ))}
-      <div className="problem-data">
-        <table aria-labelledby="problem-heading">
-          <thead>
-            <tr>
-              {problem.columns.map((text, i) => (
-                <th scope="col" key={i}>
-                  {text}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {problem.rows.map(([label, ...data], row) => (
-              <tr key={row}>
-                <th scope="row">{label}</th>
-                {data.map((cell, i) => (
-                  <td key={i}>{cell}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <DataTable table={problem} headingId="problem-heading" />
       <ol>
         {problem.steps.map((step, i) => (
           <li key={step.title}>

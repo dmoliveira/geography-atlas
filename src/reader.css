@@ -368,6 +368,18 @@ details summary:hover {
 details[open] summary {
   margin-bottom: 9px;
 }
+.project-example.panel {
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.project-example summary {
+  font-size: 18px;
+}
+.project-example p strong {
+  color: var(--deep);
+  margin-right: 4px;
+}
 .prose details {
   font-size: 17px;
   margin-top: 17px;
@@ -1340,6 +1352,7 @@ input::placeholder {
   .mini-lab .lab-analysis,
   .mini-lab details:not([open]),
   .task details:not([open]),
+  .project-example:not([open]),
   .btn,
   .icon,
   .bottom-nav,
@@ -1356,6 +1369,14 @@ input::placeholder {
     display: block;
     width: 100%;
     padding: 0;
+  }
+  .project-example.panel {
+    break-inside: auto;
+    font-size: 12pt;
+  }
+  .project-example h2,
+  .project-example summary {
+    break-after: avoid;
   }
   .activity-address {
     display: block;

@@ -27,6 +27,7 @@ import {
   lessons,
   pad,
   paths,
+  submissions,
   repo,
   year,
   discussions,
@@ -90,7 +91,12 @@ const entries: Item[] = [
       label: p.type + ' lab',
       detail: p.investigation + ' ' + p.question,
     },
-    { id: 'project/' + p.id, title: p.project, label: 'Field project', detail: p.brief },
+    {
+      id: 'project/' + p.id,
+      title: p.project,
+      label: 'Field project',
+      detail: [p.brief, submissions[p.id].title, ...submissions[p.id].paragraphs].join(' '),
+    },
   ]),
   {
     id: 'practice',
