@@ -1,4 +1,4 @@
-type Reading = { title: string; paragraphs: string[]; code?: string }
+type Reading = { title: string; paragraphs: string[]; code?: string; language?: 'js' | 'sql' }
 type Step = { title: string; prompt: string; answer: string[] }
 type Problem = Reading & { columns: string[]; rows: string[][]; steps: Step[] }
 
@@ -26,8 +26,14 @@ function readSections(blocks: string[], id: string) {
     const current = sections.at(-1)
     if (block.startsWith('### ') && block.length > 4 && !block.includes('\n')) {
       sections.push({ title: block.slice(4), paragraphs: [] })
-    } else if (current && !current.code && block.startsWith('```js\n') && block.endsWith('\n```')) {
-      current.code = block.slice(6, -4)
+    } else if (
+      current &&
+      !current.code &&
+      /^```(?:js|sql)\n/.test(block) &&
+      block.endsWith('\n```')
+    ) {
+      current.language = block.startsWith('```sql') ? 'sql' : 'js'
+      current.code = block.slice(block.indexOf('\n') + 1, -4)
       if (!current.code.trim() || current.code.includes('```'))
         throw Error(id + ' has an invalid code example')
     } else if (

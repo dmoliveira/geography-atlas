@@ -505,6 +505,18 @@ export const paths = [
       ['PostGIS · Spatial indexing', 'https://postgis.net/workshops/postgis-intro/indexing.html'],
       ['PostGIS · ST_Covers and boundaries', 'https://postgis.net/docs/ST_Covers.html'],
       ['PostGIS · ST_DWithin', 'https://postgis.net/docs/ST_DWithin.html'],
+      [
+        'PostgreSQL · Keys and constraints',
+        'https://www.postgresql.org/docs/current/ddl-constraints.html',
+      ],
+      ['PostGIS · Coordinate transformation', 'https://postgis.net/docs/ST_Transform.html'],
+      ['PostGIS · Containment', 'https://postgis.net/docs/ST_Contains.html'],
+      [
+        'PostGIS · Nearest-neighbour queries',
+        'https://postgis.net/workshops/postgis-intro/knn.html',
+      ],
+      ['SQLite · Counting rows and values', 'https://www.sqlite.org/lang_aggfunc.html'],
+      ['SQLite · Conflict handling', 'https://www.sqlite.org/lang_upsert.html'],
     ],
   },
   {

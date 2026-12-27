@@ -4,6 +4,37 @@
 
 A spatial database stores shapes alongside ordinary attributes and gives them a coordinate reference. Start with the entity whose identity persists. Separate a station from the many measurements taken there. A primary key identifies the station, and a foreign key connects a measurement to it. Keep a history of positions if the station can move.
 
+### Keep identity separate from position
+
+A weather station may be moved from a roof to a garden. It can keep its station ID while its position changes. If the database stores only the current point, a map of older readings will place all of them in the garden. A history of the station's locations lets each reading use the position valid when it was taken.
+
+A station table can hold a permanent ID and name. A second table can hold location versions with a start and end time. A third table stores readings. Each row in the third table describes a measurement of one variable by one instrument at one instant. Use that definition to decide what counts as a duplicate.
+
+A primary key identifies a record. A foreign key requires the referenced record to exist. A foreign key to the station table alone cannot guarantee a unique location at every instant. Check location intervals too.
+
+### Use half-open intervals
+
+Include the start time and exclude the end. If one location ends at 10:00 and the next begins at 10:00, the reading at that instant belongs to the new location. An open-ended current interval can use a missing end time, with an explicit rule that the location remains valid.
+
+Overlapping intervals can give one reading two positions. A gap can leave it with none. Count the number of location matches for every reading. Also look for overlapping intervals during periods with no readings.
+
+### Test a historical join
+
+Here is a complete SQLite query using invented data. It uses integer hours and a simple location label in place of a point. Predict which place belongs to hour 10. Then change the last comparison to include the end and inspect the extra row.
+
+```sql
+WITH sites(id, start_h, end_h, place) AS (
+  VALUES (1, 0, 10, 'Roof'), (1, 10, 24, 'Garden')
+), readings(id, hour) AS (
+  VALUES (1, 9), (1, 10), (1, 12)
+)
+SELECT r.hour, s.place
+FROM readings AS r
+LEFT JOIN sites AS s ON r.id = s.id
+  AND r.hour >= s.start_h AND r.hour < s.end_h
+ORDER BY r.hour
+```
+
 **Worked example** A table called stations holds station_id, name and point geometry. Each reading has a station_id, observed_at, variable and value. Suppose one official value is allowed per station, instant and variable. Require all three key fields and make the triple unique. If two instruments can both report a valid value, add instrument_id to the key or store the originals separately.
 
 **Try it** Design a schema for ferry stops and arrival records. Consider two boats arriving at the same minute and one stop relocating after a new pier opens.
@@ -21,6 +52,43 @@ Use stable stop and vessel identifiers, a trip or arrival identifier and an even
 <summary>Check your observation</summary>
 
 The smaller sample contains 20 IDs already in the 185-event export. Keep the catalogue ID on each event. A second table can link the event ID to a run ID carrying the filter and boundaries. Preserve a snapshot date for revisions.
+
+</details>
+
+### One station, two instruments
+
+A station moves at midnight on 1 July. All times are UTC. The first location is valid from 1 January up to 1 July. The second is valid from 1 July up to the following 1 January. The two instruments both measure temperature.
+
+| Record | Date and time | Instrument | Value |
+| --- | --- | --- | --- |
+| 101 | 30 Jun 23:59 | A | 17°C |
+| 102 | 1 Jul 00:00 | A | 18°C |
+| 103 | 1 Jul 00:00 | B | 19°C |
+
+**1. Assign locations** Place each record at the correct site. How many matches should a historical join return?
+
+<details>
+<summary>Check step 1</summary>
+
+Record 101 uses the first location. Records 102 and 103 use the second. The move instant belongs to the new interval. Each reading has exactly one match, so there should be three rows.
+
+</details>
+
+**2. Choose a key** A proposed unique constraint uses station ID and timestamp. Which records conflict? What would identify an individual observation?
+
+<details>
+<summary>Check step 2</summary>
+
+Records 102 and 103 have the same station and time. Add the instrument identifier and measured variable if each instrument can report one value per variable at an instant. A stable reading ID can serve as the primary key. A separate uniqueness rule can then express the expected measurement grain.
+
+</details>
+
+**3. Repair a history error** The first location's end was mistakenly recorded as 2 July. How many matches result? What check would catch the error even if nobody had taken readings on 1 July?
+
+<details>
+<summary>Check step 3</summary>
+
+The first reading has one match. The two July readings each match both locations, giving five rows. Check every pair of intervals for the same station. They overlap if each begins before the other ends. With half-open intervals, equal endpoints are allowed. Confirm the move date before repairing either record.
 
 </details>
 
@@ -44,6 +112,24 @@ The smaller sample contains 20 IDs already in the 185-event export. Keep the cat
 
 In PostGIS, geometry calculations often use the plane and units of a spatial reference system. Geography represents geodetic coordinates and supports distance calculations in metres over Earth. Choose based on extent, operations, accuracy and cost. A spatial reference identifier (SRID) labels the reference system. Simply changing that identifier does not transform the numbers.
 
+### Choose the surface before the distance
+
+A planar distance between two points in a projected grid uses the units of that grid. On an Earth-wide layer, a geodetic distance follows a model of the curved surface. Different coordinate systems and distance models can give different numbers for the same pair.
+
+A degree of longitude spans about 111 km near the equator and half that near 60° N. A search with a threshold measured in degrees therefore covers different ground distances at different latitudes. A circle in degree coordinates can also be stretched on the ground.
+
+In PostGIS, a geometry column can store geographic coordinates in degrees. A geography value supports geodetic distance in metres. For geography, ST_DWithin uses a spheroidal calculation by default. A suitable local projection can also support a metre-based geometry search. Check its distortion and intended area.
+
+### Understand what each operation does
+
+ST_SetSRID assigns a coordinate reference identifier to an existing set of numbers. Use it when the source definition is known and the numbers need their correct label. ST_Transform converts coordinates into a different system. Applying a new label to degree coordinates leaves the same numbers in place.
+
+A cast from a suitable geographic geometry to geography lets PostGIS interpret longitude and latitude on an Earth model. A geometry projected in metres first needs conversion to an appropriate geographic system. Keep the source and target definitions clear.
+
+### Test a threshold with known points
+
+A query that returns plausible results can still omit a point near a boundary. Include a centre point, a point clearly inside, a point clearly outside and a boundary case. Compare IDs with an independently calculated result. A threshold expressed in metres deserves a check in metres.
+
 **Worked example** A geometry in geographic degrees and a geometry in a local metre grid cannot share an unexamined threshold of 500. For an appropriate local projection with metre units, ST_DWithin(a.geom, b.geom, 500) represents a 500 m comparison in that plane.
 
 **Try it** Specify two defensible ways to search for points within 2 km of a site stored in WGS 84 longitude and latitude. Explain why changing only the SRID fails.
@@ -61,6 +147,43 @@ For two valid WGS 84 geometries with SRID 4326, use ST_DWithin(a.geom::geography
 <summary>Check your observation</summary>
 
 The globe reports about 1,430 km. The equatorial rule suggests about 3,330 km. At high latitude meridians are closer together. A distance query must specify a surface or a suitable projection with known units.
+
+</details>
+
+### Three stations near 60° north
+
+The centre is at 10° E, 60° N. Use a local approximation of 55.6 km per degree east and 111.2 km per degree north. The search radius is 800 m. The inputs are geographic positions with longitude first.
+
+| Station | Longitude | Latitude |
+| --- | --- | --- |
+| A | 10.010° | 60.000° |
+| B | 10.000° | 60.010° |
+| C | 10.010° | 60.005° |
+
+**1. Estimate the distances** Convert each coordinate difference to metres and use the straight-line formula. Which stations qualify?
+
+<details>
+<summary>Check step 1</summary>
+
+A lies about 556 m east. B lies about 1,112 m north. C lies about 556 m east and 556 m north, giving √(556² + 556²) ≈ 786.3 m. A and C qualify. C is close enough to the threshold to merit checking with the actual distance model.
+
+</details>
+
+**2. Diagnose a query** A geometry search uses the number 800 directly on the original degree coordinates. Which stations would it include? Explain the unit error.
+
+<details>
+<summary>Check step 2</summary>
+
+The largest coordinate difference here is 0.010° in either axis. All three points lie well inside a planar radius of 800 degrees. The query treats the number as a distance in the geometry's units. A reported result of three would conceal a false match for B.
+
+</details>
+
+**3. Specify a defensible query** The data have verified WGS 84 coordinates and SRID 4326. Describe the geography and projected alternatives. Name one independent test case.
+
+<details>
+<summary>Check step 3</summary>
+
+Use ST_DWithin with both values cast to geography and a distance of 800 metres. Alternatively, transform both geometries to a suitable local projected system in metres and apply the same numeric threshold. Test B as an outside point and compare C with an independently computed distance using the selected model.
 
 </details>
 
@@ -84,6 +207,24 @@ The globe reports about 1,430 km. The equatorial rule suggests about 3,330 km. A
 
 Spatial predicates turn geometric relationships into true or false values. For a polygon and a single point, ST_Contains excludes a point on the polygon boundary. ST_Covers includes that boundary. ST_Intersects asks whether the objects share any location. Invalid geometry or inconsistent rounding can undermine apparently obvious results.
 
+### Read a polygon as three regions
+
+Take a square and draw a hole inside it. A point can lie in the polygon's interior, on one of its boundaries or in its exterior. The rim of the hole is part of the boundary. A point inside the hole lies in the exterior of the polygon.
+
+For a point, a containment test requires the point to lie in the interior. A coverage test includes the boundary. An intersection test is true if any part of the two geometries is shared. For a single point and a polygon, coverage and intersection therefore agree.
+
+For a line, containment is more subtle. The line must have no part outside the polygon and some part of its interior must meet the polygon interior. A path can end on the boundary and still be contained. A line lying entirely along the boundary is covered and fails the interior condition.
+
+### Turn a predicate into an assignment rule
+
+A district map can have adjacent polygons that share a boundary. If a delivery point lies exactly on the line, two districts can cover it. The spatial result gives the possible matches. The service rule must decide what to do with them.
+
+For an assignment table, retain the candidate districts and the method used to choose one. A priority rule, an explicit review or a separate shared-service category can all be defensible. The database should record which decision was made.
+
+### Test difficult points deliberately
+
+Use an interior point, an outer edge, a corner, an interior hole and a hole boundary. Add a point slightly outside each edge. Include a geometry validity check before running the predicates. Rounding coordinates before a test can move a point onto or away from a boundary.
+
 **Worked example** Two delivery districts meet along a road. A customer point on that road is covered by both polygons and strictly contained by neither. A join can therefore return two rows or zero. Neither count alone implements a one-district assignment policy.
 
 **Try it** Use a square from (0, 0) to (10, 10). Predict ST_Contains and ST_Covers for (5, 5), (11, 5), (0, 5) and (10, 10), in that order. Which point can be covered by four squares on a regular grid?
@@ -101,6 +242,45 @@ The first pair of results is true and true. The outside point gives false and fa
 <summary>Check your observation</summary>
 
 The point at (21, 31) lies exactly 5 m away. A closed test includes it and a strict one excludes it. At 4 m both exclude it. An inclusive box must retain the point at 5 m so the final test can decide.
+
+</details>
+
+### A courtyard inside a parcel
+
+The parcel is a square from (0, 0) to (10, 10). It has a square hole from (4, 4) to (6, 6). All coordinates are in metres. The points are candidates for an inventory of features in the parcel.
+
+| Point | East | North |
+| --- | --- | --- |
+| A | 2 | 5 |
+| B | 5 | 5 |
+| C | 4 | 5 |
+| D | 10 | 10 |
+| E | 10.01 | 7 |
+
+**1. Classify the points** Label each point interior, boundary or exterior. Include both rings when locating the boundaries.
+
+<details>
+<summary>Check step 1</summary>
+
+A is in the interior. B lies inside the hole and is exterior to the parcel. C sits on the hole's western edge. D sits at the outer corner. Both are on the boundary. E lies just outside the eastern edge.
+
+</details>
+
+**2. Predict query results** List the IDs returned by ST_Contains, ST_Covers and ST_Intersects when the parcel is compared with each point.
+
+<details>
+<summary>Check step 2</summary>
+
+ST_Contains returns A. ST_Covers and ST_Intersects return A, C and D. The hole excludes B under all three tests. E also fails all three. These results apply to the stated point comparisons.
+
+</details>
+
+**3. Test coordinate rounding** A program rounds every coordinate to whole metres before testing. Which result changes? What kind of record would help explain that discrepancy?
+
+<details>
+<summary>Check step 3</summary>
+
+E becomes (10, 7), on the outer boundary. It now passes coverage and intersection, while containment still excludes it. Keep the original coordinates, measurement precision and transformation rules. A deliberate tolerance policy is easier to audit than silent rounding.
 
 </details>
 
@@ -124,6 +304,37 @@ The point at (21, 31) lies exactly 5 m away. A closed test includes it and a str
 
 A join can multiply rows when a feature matches several geometries. Decide whether the output represents features, matches or fragments. A left join retains unmatched rows from its left table. After a left join, counting all rows can give an empty district a nonzero count. Count a non-null identifier from the matched side.
 
+### Track the cardinality of a join
+
+A table of schools may have one row per school. A table of zones may have one row per zone. After a spatial join, one result row may represent one school–zone match. A school in an overlap can generate several rows. A matching count measures relationships.
+
+Begin by deciding which records must survive. For a list of all zones, put zones on the left and use a left join. For a list of unmatched schools, start from schools instead. An inner join returns matches and leaves unmatched objects out of the result.
+
+A left join can supply a row with missing values on the right. COUNT(*) includes that row. COUNT of a non-null school ID counts only actual matches. A condition on the right-hand table in a later filter can remove the empty row. Put matching conditions in the join when empty zones must remain visible.
+
+### Reproduce the count in SQLite
+
+This query starts with precomputed spatial matches. The values are labels only, so an ordinary SQLite installation can run it. Compare the two count columns for South. Change the join to an inner join and check what disappears.
+
+```sql
+WITH zones(zone) AS (
+  VALUES ('North'), ('South'), ('West')
+), matches(zone, school) AS (
+  VALUES ('North', 1), ('North', 2), ('West', 2)
+)
+SELECT z.zone, COUNT(*) AS rows_kept, COUNT(m.school) AS schools
+FROM zones AS z
+LEFT JOIN matches AS m ON m.zone = z.zone
+GROUP BY z.zone
+ORDER BY z.zone
+```
+
+### Check the total at the correct level
+
+Summing counts by zone counts a shared school once per zone. Counting distinct school IDs across all matches counts it once overall. Neither calculation reveals schools outside every zone unless you compare with the original school table.
+
+For a population or area total, first establish a rule for shares. If a school serves two zones, its catchment may cross both even though its building lies inside only one. A point location and the distribution of its users describe different relationships.
+
 **Worked example** A district table contains North and South. Two libraries match North and none match South. The left join produces three rows. Counting library identifiers yields two and zero. Counting every row yields two and one.
 
 **Try it** A third library is on the shared boundary. Using a covers predicate, calculate each district’s count and the total number of distinct libraries. Explain how you would flag duplicates.
@@ -141,6 +352,44 @@ Counts become three and one, while there are three distinct libraries. In a tabl
 <summary>Check your observation</summary>
 
 IDs 4 and 5 occur in both service areas. Retain both matches to describe access options. Count distinct sample IDs for a coverage total. Six covered sites generate eight valid associations.
+
+</details>
+
+### A library inventory
+
+There are three service zones and four libraries. A coverage predicate has already been applied. Each row describes a library and all its zone matches. A dash means no match.
+
+| Library | First match | Second match |
+| --- | --- | --- |
+| L1 | North | — |
+| L2 | North | West |
+| L3 | West | — |
+| L4 | — | — |
+
+**1. Audit the match table** Count successful matches and distinct matched libraries. Which IDs need attention before publishing one location per library?
+
+<details>
+<summary>Check step 1</summary>
+
+The successful rows are North–L1, North–L2, West–L2 and West–L3. Four matches represent three distinct libraries. L2 has two candidate zones. L4 has none. The number of successful rows happens to equal the number of libraries.
+
+</details>
+
+**2. Count all zones** Use a left join from North, South and West to the successful matches. Give COUNT(*) and COUNT of the library ID for each zone.
+
+<details>
+<summary>Check step 2</summary>
+
+North has two rows and two library IDs. South has one placeholder row and zero IDs. West has two rows and two IDs. The row total is five and the matched-ID total is four. A count of all rows would give South a library it does not have.
+
+</details>
+
+**3. Produce an exclusive summary** Assign shared libraries to West by agreement. Preserve unmatched records in a separate category. Reconcile the output with the inventory.
+
+<details>
+<summary>Check step 3</summary>
+
+North receives L1. West receives L2 and L3. South receives none. L4 remains unassigned. The counts 1 + 2 + 0 + 1 recover all four original IDs. Keep the original matches so the effect of changing the assignment rule can be reviewed.
 
 </details>
 
@@ -164,6 +413,34 @@ IDs 4 and 5 occur in both service areas. Retain both matches to describe access 
 
 An axis-aligned bounding box stores minimum and maximum coordinates. Two disjoint boxes imply disjoint enclosed geometries. Overlapping boxes only identify candidates. Spatial indexes group bounding boxes to avoid inspecting every feature. An exact geometry predicate then rejects false positives such as a point in the hollow centre of a ring.
 
+### Prove the filter is safe
+
+For a point to lie within a circle of radius r, its horizontal and vertical offsets must each be at most r in absolute value. If either offset exceeds r, the point is outside. That gives a cheap first test using the square that encloses the circle.
+
+Every genuine hit passes the box test. The reverse can fail at a corner. For the second test, add the squared offsets and compare with r². The filter saves work only if it removes candidates cheaply enough. Its correctness depends on preserving all possible matches.
+
+Consider an arbitrary polygon. The smallest axis-aligned box enclosing it is defined by the extrema of its coordinates. Disjoint boxes rule out intersection. Overlap between boxes still leaves the actual shapes to check. Narrow diagonal features can have large boxes with a lot of empty space.
+
+### Separate an index from a predicate
+
+A simple program can test every box in a file. An index organises boxes so that a query can skip whole groups. A parent box encloses its children. If it is disjoint from the search window, none of its descendants can match.
+
+The result should be the same with and without a correct index. Test exact identifiers, including boundary cases and empty results. Then investigate performance with a representative dataset and query plan. A highly selective filter may help, while a query covering almost everything may still require a large scan.
+
+### Reproduce the two tests
+
+The SQLite query below applies both predicates to four points on a metre grid. The search centre is (0, 0) and the radius is five metres. Predict the candidates and matches before running it.
+
+```sql
+WITH stations(id, x, y) AS (
+  VALUES ('A', 3, 4), ('B', 5, 5), ('C', -6, 0), ('D', 0, 0)
+)
+SELECT id, x*x + y*y <= 25 AS exact_hit
+FROM stations
+WHERE x BETWEEN -5 AND 5 AND y BETWEEN -5 AND 5
+ORDER BY id
+```
+
 **Worked example** Set the lab centre to (300, 180) metres and the radius to 105 m. Of 126 stations, 32 pass the box test and 28 lie in the circle. Station 1 at (201, 247) differs by 99 m and 67 m. Both offsets fit the box but 99² + 67² = 14,290 exceeds 105² = 11,025. The station is a false positive.
 
 **Try it** Compute candidate precision for the lab example. Now move the centre to (16, 26) and set radius to 5 m. Where is station 0 at (21, 31) relative to the box and circle? Move the centre 5 m east and repeat.
@@ -181,6 +458,44 @@ Precision starts at 28 ÷ 32 = 87.5%. The second box includes station 0 at a cor
 <summary>Check your observation</summary>
 
 The largest coordinate difference is 12 m. The Euclidean distance is √148, about 12.17 m. The point passes both boxes and only the larger circle. The exact test recovers the difference.
+
+</details>
+
+### Test a search at its limits
+
+Use the four points from the query. The centre is the origin. Both the box and the circle include their boundaries. Keep the station IDs attached to every result.
+
+| ID | East | North |
+| --- | --- | --- |
+| A | 3 m | 4 m |
+| B | 5 m | 5 m |
+| C | −6 m | 0 m |
+| D | 0 m | 0 m |
+
+**1. Filter the points** List the candidates and exact matches for radius five. Which point is a false positive of the first stage?
+
+<details>
+<summary>Check step 1</summary>
+
+A, B and D pass the box test. Their squared distances are 25, 50 and zero. A and D pass the exact test. B is in a corner of the square and fails the circle test. C lies beyond the western edge of the box.
+
+</details>
+
+**2. Check two boundary cases** Repeat with radius zero. Then return to radius five and use a strict comparison only for the exact distance.
+
+<details>
+<summary>Check step 2</summary>
+
+At radius zero the box and circle both select D alone. With radius five and a strict circle, A drops out because its squared distance equals 25. D remains. An inclusive search that used this strict test would lose a real match.
+
+</details>
+
+**3. Audit a false shortcut** A developer returns B and D instead of A and D. Both outputs have two IDs. Show how to detect the error without relying on counts.
+
+<details>
+<summary>Check step 3</summary>
+
+Subtract the result set from the independently computed set. The missing ID is A. Subtract the expected set from the result to find the extra ID B. A count comparison would pass both sets. Check the actual identities and whether each appears only once.
 
 </details>
 
@@ -204,6 +519,34 @@ The largest coordinate difference is 12 m. The Euclidean distance is √148, abo
 
 A quadtree recursively divides a square into four children. An ideal pyramid starts with one tile at zoom zero. At zoom z it has 2 to the power z columns and the same number of rows, both numbered from zero. A full level therefore contains 4 to the power z tiles. Real systems can omit empty tiles and use different matrix definitions. Always document the tile origin and projection.
 
+### Divide a square recursively
+
+A quadtree gives each square four children. At every split the child occupies half the parent's width and half its height. Start from one root. After three splits a cell covers one eighth of the original width and one sixty-fourth of the area.
+
+An ideal map pyramid stores every square at each level. A spatial index may split only crowded squares. That adaptive tree saves space where features are sparse. A map viewer may fetch only the tiles visible in its current window.
+
+In the convention here, x increases rightwards and y downwards. A tile with indices (x, y) has children at (2x, 2y), (2x + 1, 2y), (2x, 2y + 1) and (2x + 1, 2y + 1). The parent is found by halving both indices and rounding down.
+
+### Find the tile containing a point
+
+Normalise each coordinate to a fraction of the original square's width or height. For level z, multiply the fraction by 2 raised to z and round down. The result is a zero-based index. With a half-open convention, an internal boundary belongs to the tile on its right or below it.
+
+Check the outer boundary first. A normalised value of one gives an index equal to the number of columns, which lies outside the grid. A wrapping world map may use a separate rule for longitude. Do not silently wrap both axes.
+
+### Calculate the storage growth
+
+For a complete level, square the number of columns. The short program accumulates the counts from level zero. Change the final level and compare the number of new tiles with the whole earlier pyramid.
+
+```js
+let total = 0
+for (let z = 0; z <= 4; z++) {
+  const across = 2 ** z
+  const count = across ** 2
+  total += count
+  console.log(z, count, total)
+}
+```
+
 **Worked example** At zoom 3 there are eight columns and eight rows, or 64 tiles. A parent tile at (2, 3) has children with x in {4, 5} and y in {6, 7} at zoom 4 under the same origin convention.
 
 **Try it** Find the parent of tile (13, 9) at zoom 5. Calculate the number of tiles across all levels from zero through three in a complete pyramid.
@@ -221,6 +564,44 @@ Divide each coordinate by two and round down to get (6, 4) at zoom 4. The first 
 <summary>Check your observation</summary>
 
 The default box straddles both splits and visits all four quadrants. The second box spans x = 16 to 26 and y = 26 to 36, wholly inside the upper-left quadrant. Three can be skipped in that hypothetical tree.
+
+</details>
+
+### A map of a square campus
+
+A fictional campus covers a square 800 m on each side. The origin is the upper-left corner. Coordinates measure metres east and down. A point is 500 m east and 300 m down. Use half-open tiles and an ideal full pyramid.
+
+| Level | Tiles across | Tile width |
+| --- | --- | --- |
+| 0 | 1 | 800 m |
+| 1 | 2 | 400 m |
+| 2 | 4 | 200 m |
+| 3 | 8 | 100 m |
+
+**1. Trace the tile address** Find the indices for the point at every level. Explain what happens at level three when both coordinates are on tile edges.
+
+<details>
+<summary>Check step 1</summary>
+
+The addresses are (0, 0), (1, 0), (2, 1) and (5, 3). At level three, 500 ÷ 100 and 300 ÷ 100 are exact integers. The point is the upper-left corner of tile (5, 3). The half-open rule assigns it once.
+
+</details>
+
+**2. Check the hierarchy** List the four children of its level-two tile. Does the computed level-three address belong to that group?
+
+<details>
+<summary>Check step 2</summary>
+
+The children of (2, 1) are (4, 2), (5, 2), (4, 3) and (5, 3). The last contains the point. Halving its indices and rounding down recovers (2, 1).
+
+</details>
+
+**3. Budget a new level** Count all tiles from level zero to three. Then add level four. If each tile occupies 20 kB, how much storage does the added level require?
+
+<details>
+<summary>Check step 3</summary>
+
+Levels zero through three contain 1 + 4 + 16 + 64 = 85 tiles. Level four adds 256, bringing the total to 341. At 20 kB each, the additional level occupies 5,120 kB. Real compressed sizes vary with content.
 
 </details>
 
@@ -244,6 +625,34 @@ The default box straddles both splits and visits all four quadrants. The second 
 
 A nearest-neighbour query needs a distance definition, a candidate search and a tie rule. A bounding box supplies a lower bound for planar distance to any object inside it. Search promising boxes first. Once a box’s lower bound exceeds the best exact distance, its contents cannot improve the answer. A strict comparison preserves equal-distance candidates.
 
+### Establish a lower bound
+
+Imagine a query point outside a box. The closest point on the box is found by clamping each coordinate to its permitted interval. A coordinate already within the interval stays unchanged. An outside coordinate moves to the nearer endpoint.
+
+For a box from (4, 2) to (7, 6) and a query at (1, 4), the closest point is (4, 4). The horizontal gap is three and the vertical gap is zero. Every object enclosed by the box is at least three units away. The closest object might be much farther away.
+
+This is a lower bound on a planar distance. A distance computed in geographic degrees cannot automatically bound a geodetic distance in metres. Use a bound that matches the metric of the exact test.
+
+### Search boxes in promising order
+
+Put the available boxes in a priority queue ordered by lower bound. Inspect the most promising one first. An internal box supplies smaller boxes to inspect. A leaf supplies actual objects whose distances can be measured.
+
+Keep the best exact distance found so far. If the next lower bound is greater than that distance, all remaining boxes can be skipped. When every tied nearest object must be returned, a box at exactly the current best distance still deserves inspection.
+
+For the nearest k objects, keep the best k candidates and use the farthest of those as the cutoff. Until you have k objects, a smaller cutoff could discard a needed result. An empty dataset needs an explicit no-match response.
+
+### Compute a box distance in JavaScript
+
+This example uses the box above. Try a point inside the box, then move it outside both coordinate ranges. A zero lower bound only says that the query is inside the box.
+
+```js
+const gap = (value, low, high) =>
+  Math.max(low - value, 0, value - high)
+const dx = gap(1, 4, 7)
+const dy = gap(4, 2, 6)
+console.log(Math.hypot(dx, dy))
+```
+
 **Worked example** A known station is 3 km away. Another group lies in a rectangle whose closest point is 4 km away in the same metric. That group can be skipped. A second rectangle at a 2 km lower bound still needs checking. In a local grid, find that bound by moving each coordinate of the query point to the nearest value within the corresponding box range and measuring to the resulting point.
 
 **Try it** Suppose the first two exact candidates are 5 km and 3 km away. Three unvisited boxes have lower bounds of 2, 3 and 6 km. Which boxes could still matter if every tie must be returned?
@@ -261,6 +670,43 @@ Keep the 2 and 3 km boxes. A boundary case at exactly 3 can tie. The 6 km box ca
 <summary>Check your observation</summary>
 
 A 13 m radius returns station 59 at (288, 178). Its squared distance is 148 m². There is no other point in that closed circle, so no omitted point can be nearer or tied.
+
+</details>
+
+### A nearest station search
+
+The query lies at (0, 0). All coordinates are in kilometres. Three boxes contain one station each. The second column gives the lower-left corner and the third the upper-right corner. Use Euclidean distance.
+
+| Box | Lower left | Upper right | Station |
+| --- | --- | --- | --- |
+| A | (0, 2) | (4, 5) | (3, 4) |
+| B | (3, 4) | (7, 6) | (3, 4) |
+| C | (6, 0) | (8, 3) | (6, 0) |
+
+**1. Order the boxes** Compute the lower bounds and list the search order. Why is the first bound smaller than the first station's actual distance?
+
+<details>
+<summary>Check step 1</summary>
+
+The nearest corners or edge points are (0, 2), (3, 4) and (6, 0). The bounds are 2, 5 and 6 km. Inspect A first. Its station is √(3² + 4²) = 5 km away. The closest point of the box is unoccupied.
+
+</details>
+
+**2. Keep every tie** Decide which remaining boxes to inspect. Two station records at the same location have distinct IDs. What result should the search return?
+
+<details>
+<summary>Check step 2</summary>
+
+The best exact distance after A is five. B has a lower bound of five, so it can tie. Its station also lies five kilometres away. Return both IDs. C has a bound of six and can be skipped. A stop rule using equality would miss B.
+
+</details>
+
+**3. Change the request** The planner asks for three stations instead of all nearest ties. Can the same pruning rule discard C? How should the returned list be ordered?
+
+<details>
+<summary>Check step 3</summary>
+
+C must be inspected because there are only two known stations so far. Its distance is six. The result contains both five-kilometre records and then C. Use a stable secondary key such as station ID for equal distances. Check separately whether the service needs distinct stations or distinct physical locations.
 
 </details>
 
@@ -284,6 +730,26 @@ A 13 m radius returns station 59 at (288, 178). Its squared distance is 148 m².
 
 A reliable geographic import records source version, units and coordinate reference before transformation. Validate identifiers, geometry type, coordinate range, bounds, duplicates and missing attributes separately. Keep rejected records with reasons. An idempotent load has the same final effect when replayed with the same input.
 
+### Preserve the source before transforming it
+
+Start with a staging table. Give every raw row a source file, version and line number. Keep the original coordinate strings and identifiers. A failed conversion should produce a reason that points back to the original input.
+
+Check required fields and data types first. Then check coordinate ranges, geometry type, expected extent and reference system. A point can pass every global range test and still lie on the wrong continent. A map of a few known control locations is useful alongside automated tests.
+
+A missing field and a value of zero have different meanings. If the import quietly replaces the missing value with zero, a downstream average can change. Keep missingness visible in both the staging and published tables.
+
+### Decide how to handle duplicates
+
+An exact repeat of the same ID and values may be a duplicate delivery. A repeated ID with a new position could be a correction, a relocation or an error. A rule that always keeps the last row makes the result depend on file order. Define which source versions are allowed to replace earlier records.
+
+An import can be safe to retry if each accepted record has a stable key and a well-defined update policy. Run the import in a transaction where possible. Check row counts and data before committing. A failed validation should leave the previously published version available.
+
+### Compare the actual sets
+
+A replay test should check the IDs and values in both directions. Compare the old and new results using a set difference or a keyed join. A second test can permute the input order. If the source semantics are independent of order, the accepted output should be independent too.
+
+Keep a rejection log and reconcile the totals. Count accepted records, exact duplicates and distinct reasons for rejection. If a row has several problems, specify whether the counts describe rows or reasons.
+
 **Worked example** A batch contains 1,000 rows. Ten fail a range check and five different rows duplicate accepted identifiers. The first pass yields 985 distinct accepted records and 15 rejections. A replay should leave those same 985 rows and values. Compare IDs and attributes in both directions. Equal row counts alone can conceal a dropped record and an unexpected replacement.
 
 **Try it** Write a test case that passes global latitude and longitude limits even after the axes are reversed. Describe an additional guard for a study restricted to one region.
@@ -301,6 +767,45 @@ A pair such as longitude 20°, latitude 50° remains legal as longitude 50°, la
 <summary>Check your observation</summary>
 
 Both coordinates still fit global ranges and the ID is unchanged. In the study area a longitude near −23° or a latitude near −68° fails the regional check. Keep the original row so that the error can be diagnosed.
+
+</details>
+
+### A station import with a missing label
+
+A fictional survey accepts longitude from 19° to 21° E and latitude from 49° to 51° N, inclusive. The file promises longitude first. In this exercise, retain one copy of each exact repeat, reject missing coordinates and flag out-of-area records for review.
+
+| Row | Station | Longitude | Latitude |
+| --- | --- | --- | --- |
+| 1 | P | 20.0 | 50.0 |
+| 2 | Q | 50.5 | 20.5 |
+| 3 | P | 20.0 | 50.0 |
+| 4 | R | 21.0 | 49.0 |
+| 5 | S | — | 50.0 |
+
+**1. Classify each row** Which rows pass the stated checks? Which record passes global ranges but fails the study extent? How many distinct stations can be loaded?
+
+<details>
+<summary>Check step 1</summary>
+
+Rows 1 and 4 are valid. R lies exactly on the inclusive boundary. Row 2 has legal global coordinates but falls outside the study. Row 3 repeats P exactly. Row 5 lacks longitude. The load contains two distinct stations, P and R.
+
+</details>
+
+**2. Investigate a repair** Reversing Q's coordinates would place it inside the extent. Should the import swap them automatically? Give one independent check.
+
+<details>
+<summary>Check step 2</summary>
+
+The reversed pair would be (20.5, 50.5). That is consistent with the extent and does not prove the intended location. Inspect the source schema and the original station record. An independently surveyed position could confirm the correction. Keep Q flagged until the evidence supports it.
+
+</details>
+
+**3. Test a replay** A second run ends with two records, P and Q. Both have valid locations. Does the count establish idempotence? What evidence would you compare?
+
+<details>
+<summary>Check step 3</summary>
+
+The second run has lost R and introduced Q. Equal counts hide both changes. Compare the two ID sets, coordinates and attributes, then inspect the rejection log. Under the specified rule and unchanged input, the result should still be exactly P and R.
 
 </details>
 
