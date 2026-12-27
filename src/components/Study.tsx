@@ -816,12 +816,13 @@ export function Plan() {
           <p>
             <b>Session two · 30–60 minutes.</b> Choose Explore to test a prediction. Then use Apply
             to work through three questions with a new set of data. Check each step, write a field
-            note and finish the quick check. Revisit questions in your review queue.
+            note and finish the quick check. Choose Try a challenge for a second question. The two
+            questions alternate in scheduled reviews.
           </p>
           <p>
-            At the end of each year, compare your four project briefs. Keep one unchanged as
-            evidence and revise another using a method from a later path. Follow the schedule faster
-            or slower as you need.
+            In week nine, open See a worked submission on the project page. Try to reproduce a
+            result, then revise your own project using a classmate’s feedback. At the end of the
+            year, compare the four projects.
           </p>
           <ButtonLink href="#/lesson/maps-01">First lesson</ButtonLink>
         </div>

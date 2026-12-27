@@ -46,9 +46,11 @@ The quickest open route takes 12 minutes along A → C → B → D → E → F. 
 
 Each nine-week path has **eight lessons, one interactive lab and a project**. Study a lesson in two sessions. The first develops the idea through a guided reading, a worked example and a problem to try. The second starts with a map, experiment or field trip and gives you a new set of evidence to work through.
 
-The **96 lessons** include **288 application steps**. Check the reasoning for each step when you are ready. The final quick check schedules later review. Use week 9 to make and revise a project. Four paths a year give you 108 study weeks.
+The **96 lessons** include **288 application steps** with worked answers. Each lesson ends with a quick check and a second question that asks you to apply the idea in a new setting. Select **Try a challenge** to practise it. Scheduled reviews alternate between the two questions.
 
-Try [a map for a library visitor](https://dmoliveira.github.io/geography-atlas/#/lesson/maps-01), [a vegetation index from satellite data](https://dmoliveira.github.io/geography-atlas/#/lesson/sensing-04) or [a shortest-path algorithm](https://dmoliveira.github.io/geography-atlas/#/lesson/routing-03). Choose **Apply** to reach the problem directly. The technical lessons include runnable JavaScript and SQLite examples.
+In week 9, choose **See a worked submission** on the project page. Follow the calculations, open the matching experiment and compare the revision with your own work. Four paths a year give you 108 study weeks.
+
+Try [a map for a library visitor](https://dmoliveira.github.io/geography-atlas/#/lesson/maps-01), [a vegetation index from satellite data](https://dmoliveira.github.io/geography-atlas/#/lesson/sensing-04) or [a shortest-path algorithm](https://dmoliveira.github.io/geography-atlas/#/lesson/routing-03). Choose **Apply** to reach the problem directly. The readings include 28 runnable JavaScript and SQLite examples.
 
 | Year | Path | Interactive lab | Week 9 project |
 | --- | --- | --- | --- |
@@ -65,7 +67,7 @@ Try [a map for a library visitor](https://dmoliveira.github.io/geography-atlas/#
 | 3 · Advanced | [Spatial databases](https://dmoliveira.github.io/geography-atlas/#/path/databases) | [Spatial index explorer](https://dmoliveira.github.io/geography-atlas/#/lab/databases) | [Prove a spatial query](https://dmoliveira.github.io/geography-atlas/#/project/databases) |
 | 3 · Advanced | [Engineering decisions](https://dmoliveira.github.io/geography-atlas/#/path/design) | [Site selector](https://dmoliveira.github.io/geography-atlas/#/lab/design) | [The campus design review](https://dmoliveira.github.io/geography-atlas/#/project/design) |
 
-Prefer reading on GitHub? Browse the [12 chapters](docs/course/) and [96-term glossary](docs/glossary.md). The [teaching guide](docs/teaching.md) includes two lesson plans, a nine-week sequence and a project rubric. The [content review](docs/content-review.md) has one reproducible check for each path.
+Prefer reading on GitHub? Browse the [12 chapters](docs/course/), [worked project submissions](docs/projects.md) and [96-term glossary](docs/glossary.md). The [teaching guide](docs/teaching.md) includes two lesson plans, a nine-week sequence and a project rubric. The [content review](docs/content-review.md) has one reproducible check for each path.
 
 ## 🏔️ Beneath the Andes
 
@@ -102,7 +104,7 @@ The [standalone JavaScript workbook](data/) includes the data, sources, assumpti
 - **Practise a calculation.** Choose from [24 skills](https://dmoliveira.github.io/geography-atlas/#/practice), request fresh values or share the same question with a classmate. Reveal the worked answer for help, or solve it to advance your practice record. Download the exact [JavaScript calculation](examples/) and try a different input in Node.js.
 - **Compare experiments.** Choose **Copy experiment link** below any lab to share its settings. Try [the same route with the north bridge closed](https://dmoliveira.github.io/geography-atlas/#/lab/routing?bridges=North+closed&from=A&to=F). Globe links include the two coordinates you selected. Private notes and progress are excluded.
 - **Keep a notebook.** Record predictions and save notes as Markdown. Export lab data as CSV to check in a spreadsheet or a program.
-- **Review over time.** A correct quick check completes the lesson. Glossary practice has its own round score and leaves your study dates unchanged. [My progress](https://dmoliveira.github.io/geography-atlas/#/progress) tracks labs and projects separately and schedules questions for later recall. Try a five-question mixed session between reviews.
+- **Review over time.** A correct quick check completes the lesson. Use the challenge and glossary rounds for independent practice between reviews. [My progress](https://dmoliveira.github.io/geography-atlas/#/progress) tracks labs and projects separately and schedules questions for later recall. Try a five-question mixed session between reviews.
 - **Study offline.** Choose **Save offline** in [My progress](https://dmoliveira.github.io/geography-atlas/#/progress) in a regular browser window. The optional download is about 16 MB, including the atlas and films. Reopen the same site in that browser. Refresh the copy online for updates. Browser storage can be cleared or evicted, so keep a separate backup of your work. Discussions, external references and some voices need a connection.
 - **Take your work with you.** Progress is stored in this browser on this site. No account is needed. There is no automatic cloud sync. Download a private JSON backup before clearing site data or changing browsers. Importing a backup replaces the current record after confirmation.
 

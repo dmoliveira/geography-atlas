@@ -6,7 +6,9 @@ Use a single lab for an afternoon, pick one nine-week path for a short course, o
 
 In the first session, read the explanation together. Pause at a calculation or a sketch and ask learners to predict the next step. Give them time to work through **Try it** before opening **Compare your approach**. The reading gives the terms, assumptions and units needed to attempt the problem.
 
-In the second session, choose **Explore** to reach the experiment. Ask each learner to note a prediction, one change to the settings and an observation. Then choose **Apply**. Every lesson includes a table and three linked questions. The first establishes a result, the next tests it and the last asks for a decision or a limit. Open each answer independently. The quick check records course progress.
+In the second session, choose **Explore** to reach the experiment. Ask each learner to note a prediction, one change to the settings and an observation. Then choose **Apply**. Every lesson includes a table and three linked questions. The first establishes a result, the next tests it and the last asks for a decision or a limit. Open each answer independently. The quick check records course progress. Choose **Try a challenge** for a second question. Ask learners to explain their answer before selecting it. Use **Back to quick check** to return to the original question.
+
+For a short class discussion, try the [wind lesson](https://dmoliveira.github.io/geography-atlas/#/lesson/climate-04). Ask a pair to draw equal winds from opposite directions. One student reports the average speed and the other reports the length of the average velocity vector. Both can be right. Run the JavaScript example with bearings of 90° and 270° and compare the result with the challenge.
 
 A beginner can draw the [library route](https://dmoliveira.github.io/geography-atlas/#/lesson/maps-01) and revise it when a gate closes. A programmer can trace [Dijkstra’s algorithm](https://dmoliveira.github.io/geography-atlas/#/lesson/routing-03) and run the example in Node.js. An engineering group can use the [drainage exercise](https://dmoliveira.github.io/geography-atlas/#/lesson/survey-04) to evaluate whether uncertainty in two heights could reverse a proposed slope.
 
@@ -58,7 +60,7 @@ For a paper activity, open **Print lesson**. The print view includes the reading
 | 8 | Finish lesson 8. Exchange your project inputs and try to reproduce a peer’s result. | A note on what could or could not be reproduced |
 | 9 | Finish the three project steps. Respond to one criticism and keep the earlier version. | A concise portfolio entry and a reflection |
 
-A correct lesson check schedules later reviews. Projects and labs have their own completion controls. Treat the journal as a private study aid. It records self-reported work and quick checks, so assess the reasoning and artefacts independently.
+A correct lesson check schedules later reviews. The first review uses the quick check. The next uses the challenge. The questions alternate as the interval grows. Trying a challenge inside the lesson is voluntary practice. Projects and labs have their own completion controls. Treat the journal as a private study aid. It records self-reported work and quick checks, so assess the reasoning and artefacts independently.
 
 ## One dataset, three years
 
@@ -73,6 +75,8 @@ The [city workbook](../data/README.md) includes source queries, calculations and
 For a **computer science** group, ask for pseudocode, an invariant and a small independent test. For an **engineering** group, ask for units at every step, a check on conservation and the local measurements needed before any real decision. For beginners, start by tracing one month through a table with a ruler.
 
 ## A project review sheet
+
+Choose **See a worked submission** on a project page or open the [workbook](projects.md). Cover the result and ask a partner to reproduce one number from the table. In the [coverage audit](https://dmoliveira.github.io/geography-atlas/#/project/gis), for example, compare the two exact sample matches at 250 m with the grid estimate at 100 m spacing. Change only the cell size to 20 m. Ask which part of the caption needs revision.
 
 Give each row 0, 1 or 2 points. Use 0 if the evidence is absent, 1 if it is present but incomplete and 2 if another person can inspect and use it. Ask for a revision of the lowest-scoring row.
 

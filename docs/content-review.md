@@ -1,6 +1,6 @@
 # Geography content review
 
-This review covers the [12 chapters](course/), the 96 exercises and quick checks, the corresponding projects and the links between lessons and experiments. It records what a student should be able to demonstrate. It also gives reviewers small tests they can repeat without completing the entire course.
+This review covers the [12 chapters](course/), 96 lessons, 192 questions with feedback, the [worked projects](projects.md) and the links between lessons and experiments. It records what a student should be able to demonstrate. It also gives reviewers small tests they can repeat without completing the entire course.
 
 ## What to try first
 
@@ -25,15 +25,17 @@ The first session develops the concept in short sections, then asks for a constr
 
 Each of the 96 lessons then uses a new dataset for a three-part application. Students can check each step before continuing. Examples include an [earthquake section](https://dmoliveira.github.io/geography-atlas/#/lesson/land-01), [a wetland sampling plan](https://dmoliveira.github.io/geography-atlas/#/lesson/patterns-01) and [a campus design review](https://dmoliveira.github.io/geography-atlas/#/lesson/design-08). A table labelled as a classroom example uses constructed inputs. The data notes and chapter readings identify observations and model outputs.
 
-Every quick check has three choices. Feedback is attached to the meaning of the chosen option. The source contains 96 explanations for correct answers and 192 hints for other choices. The review queue changes the display order. Bookmarks, notes and progress retain their original lesson IDs.
+Each quick check and challenge has three choices. The source contains 192 explanations for correct answers and 384 hints for other choices. Review alternates between the two questions and rotates the choices. Feedback follows the chosen meaning.
+
+The [worked submissions](projects.md) include a calculation, the result and a revision for each week-nine project. Try the [route comparison](https://dmoliveira.github.io/geography-atlas/#/project/routing). With the north crossing closed, the A to F trip takes one minute longer. The B to D trip takes nine minutes longer. A single trip would give an incomplete account of the disruption.
 
 The [glossary](glossary.md) is an alternative entry point for technical vocabulary. Its five-term rounds use related alternatives from the same chapter. A first-try score describes that round only. A correct answer in one of these rounds does not complete a lesson.
 
 ## What the checks establish
 
-- [Chapter checks](../tests/books.test.ts) and [glossary checks](../tests/glossary.test.ts) verify numbering, destinations, distinct prompts, examples and feedback. The chapter check requires a complete application in every lesson, with 288 distinct prompts and worked answers. The [browser suite](../tests/atlas.spec.ts) visits all 96 pages and selects every answer.
-- [Worked examples](../tests/course-examples.test.ts) and [activity checks](../tests/activities.test.ts) reproduce selected calculations. The [terrain checks](../tests/relief.test.ts) compare all 841 contributing sets with forward traces and check sight lines across all 29 rows.
-- The [earthquake study](../data/andes.md) uses a dated catalogue extract. The [climate study](../data/README.md) uses regional monthly estimates. Each documents the data source, units, operations and limits.
+- [Chapter checks](../tests/books.test.ts) and [glossary checks](../tests/glossary.test.ts) verify numbering, destinations, distinct prompts, examples and feedback. The chapter check requires four readings, a three-step application and two questions per lesson. The [browser suite](../tests/atlas.spec.ts) opens all 96 pages and checks feedback for all 576 choices.
+- [Worked examples](../tests/course-examples.test.ts) and [activity checks](../tests/activities.test.ts) reproduce selected calculations. The project checks compare solar angles, shadow lengths, coverage, vegetation indices and site scores with the published tables. The [terrain checks](../tests/relief.test.ts) compare all 841 contributing sets with forward traces and check sight lines across all 29 rows.
+- The [earthquake study](../data/andes.md) uses a dated catalogue extract. Split the sample at 22.5° S to check the [six depth medians](https://dmoliveira.github.io/geography-atlas/#/lesson/land-01). The [climate study](../data/README.md) uses regional monthly estimates. Compare July’s share of annual precipitation for Mumbai and Singapore in the [water budget lesson](https://dmoliveira.github.io/geography-atlas/#/lesson/climate-05).
 - The street network, districts, spectral samples, terrain, search points and site scores are teaching examples. A model run demonstrates its own assumptions. Applying a result to a real site would require independent observations and local review.
 
 This is an editorial and computational review. No independent instructor assessment or classroom learning study has been conducted. To report a problem, include the lesson link, the inputs, the result you saw and the result you expected in a [correction request](https://github.com/dmoliveira/geography-atlas/issues/new/choose).
