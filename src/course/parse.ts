@@ -21,7 +21,7 @@ export interface Lesson extends Question {
   solution: string
   activity: { route: string; title: string; prompt: string; observation: string }
   problem: Problem
-  challenge?: Question
+  challenge: Question
 }
 
 function readSections(blocks: string[], id: string) {
@@ -180,8 +180,7 @@ export function parseBook(path: string, source: string): Lesson[] {
     if (!link || !observation?.trim()) return fail('activity')
     const [, title, route, prompt] = link
     const check = readQuestion(fields.slice(quizIndex, quizIndex + 6), 'Quick check', id)
-    const extra = fields.slice(quizIndex + 6)
-    const challenge = extra.length ? readQuestion(extra, 'Challenge', id) : undefined
+    const challenge = readQuestion(fields.slice(quizIndex + 6), 'Challenge', id)
     return {
       id,
       path,

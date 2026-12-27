@@ -28,16 +28,17 @@ test('chapters have distinct titles, eight stable lesson numbers and complete an
     assert.equal(lessons.length, 8, name)
     for (const l of lessons) {
       assert(!titles.has(l.title), l.title)
-      assert(!checks.has(l.question), l.question)
-      if (l.challenge) {
-        const { question, choices, answer, feedback } = l.challenge
-        assert(question !== l.question && !checks.has(question), l.id)
-        assert(choices[answer] && feedback.length === 3, l.id)
+      assert(l.reading.length >= 4, l.id)
+      for (const { question, choices, answer, feedback } of [l, l.challenge]) {
+        assert(!checks.has(question), question)
+        checks.add(question)
+        assert(choices[answer] && feedback[answer].length > 35, l.id)
+        assert.equal(feedback.length, choices.length)
         assert(
           feedback.every((note) => note.length >= 24 && !note.includes('**')),
           l.id,
         )
-        checks.add(question)
+        assert.equal(new Set(feedback).size, 3, l.id)
       }
       assert(!problems.has(l.problem.title), l.id)
       problems.add(l.problem.title)
@@ -56,19 +57,12 @@ test('chapters have distinct titles, eight stable lesson numbers and complete an
       activities.add(prompt)
       activities.add(observation)
       titles.add(l.title)
-      checks.add(l.question)
       assert(l.concept.length > 160, l.id)
       assert(l.example.length > 50 && l.task.length > 45 && l.solution.length > 60, l.id)
-      assert(l.choices[l.answer] && l.feedback[l.answer].length > 35, l.id)
-      assert.equal(l.feedback.length, l.choices.length)
-      assert(
-        l.feedback.every((note) => note.length >= 24 && !note.includes('**')),
-        l.id,
-      )
-      assert.equal(new Set(l.feedback).size, 3, l.id)
     }
   }
   assert.equal(titles.size, 96)
+  assert.equal(checks.size, 192)
   assert.equal(activities.size, 192)
   assert.equal(problems.size, 96)
   assert.equal(prompts.size, 288)
@@ -116,6 +110,7 @@ test('refuse malformed answers and unstable numbers', () => {
     book.replace('https://dmoliveira.github.io', 'https://example.org'),
     book.replace('Check your observation', 'Look'),
     book.replace('**Quick check**', ''),
+    book.replace(/\*\*Challenge\*\* [\s\S]*?<\/details>\n\n/, ''),
     book.replace('**Challenge**', '**Quick check**'),
     book.replace(
       '- A. Draw a thinner line between the platforms',

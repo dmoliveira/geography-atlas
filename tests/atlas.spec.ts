@@ -78,7 +78,6 @@ test('all 96 lesson routes open with their own exercise, correct answer and no b
       detail.links.forEach((k) => found.add(k))
       // Exercise every choice without scrolling through each lesson.
       for (const check of [l, l.challenge]) {
-        if (!check) continue
         if (check === l.challenge)
           await button(page, 'Try a challenge').evaluate((el: HTMLButtonElement) => el.click())
         await expect(page.locator('.quiz h2')).toHaveText(check.question)

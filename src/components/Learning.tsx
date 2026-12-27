@@ -204,7 +204,7 @@ export function Quiz({ lesson: l, review = false }: { lesson: Lesson; review?: b
   const [practice, setPractice] = useState(false)
   const [recorded, setRecorded] = useState<number | null>(null)
   const [extra, setExtra] = useState<number | null>(null)
-  const check = (practice || alternate) && l.challenge ? l.challenge : l
+  const check = practice || alternate ? l.challenge : l
   const chosen = practice ? extra : recorded
   const passed = chosen === check.answer
   const options = check.choices.map((name, i) => ({ name, i }))
@@ -220,7 +220,7 @@ export function Quiz({ lesson: l, review = false }: { lesson: Lesson; review?: b
           <CircleHelp size={17} />
           {review ? 'Recall' : practice ? 'Challenge' : 'Quick check'}
         </span>
-        {!review && l.challenge && (
+        {!review && (
           <button className="textlink" onClick={() => setPractice(!practice)}>
             {practice ? 'Back to quick check' : 'Try a challenge'}
           </button>
