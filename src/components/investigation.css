@@ -189,6 +189,18 @@
   .investigation ol {
     margin-block: 12pt;
   }
+  /* Leave room to write on worksheets. Use that space for worked answers on instructor copies. */
+  .prose:has(.investigation details[open]) .note:has(.paper-note:empty) {
+    display: none;
+  }
+  .prose:has(.investigation details[open]) .investigation li p {
+    font-size: 11pt;
+    line-height: 1.36;
+  }
+  .prose:has(.investigation details[open]) .quiz.panel {
+    margin-top: 8pt;
+    padding-block: 6pt;
+  }
   .prose .investigation h3 {
     font-size: 13pt;
     break-after: avoid;

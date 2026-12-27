@@ -42,7 +42,7 @@ Open [Beneath the Andes](https://dmoliveira.github.io/geography-atlas/#/case/and
 
 Open **Glossary** within any lesson. The current term comes first, followed by the rest of the path. A search looks across the course. Press Escape to return to the lesson. For a warm-up, choose a path in the [full glossary](https://dmoliveira.github.io/geography-atlas/#/glossary) and start a round. Only the first response to each term contributes to the round score. Let a partner explain a correction in their own words.
 
-For a paper activity, open **Print lesson**. The print view includes the reading, the investigation, its online address, the application table and room to write a prediction if the notes are empty. Expand **Compare your approach**, **Check your observation** and the three step answers before printing an instructor copy. Use a fresh browser profile for a handout. Existing field notes and quiz feedback can appear on a personal printout.
+For a paper activity, open **Print lesson**. The print view includes the reading, the investigation, its online address, the application table and room to write a prediction if the notes are empty. Expand **Compare your approach**, **Check your observation** and the three step answers before printing an instructor copy. Opening a step answer removes the empty writing space from the printout. Saved notes still appear. Use a fresh browser profile for a handout. Existing field notes and quiz feedback can appear on a personal printout.
 
 ## A nine-week path
 
