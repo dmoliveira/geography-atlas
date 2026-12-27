@@ -527,6 +527,8 @@ export const paths = [
         'https://grass.osgeo.org/grass-stable/manuals/r.watershed.html',
       ],
       ['GRASS · Visibility', 'https://grass.osgeo.org/grass-stable/manuals/r.viewshed.html'],
+      ['Esri · Breaklines in a triangulated surface', 'https://doc.esri.com/en/arcgis-pro/latest/help/data/tin/tin-editing-basics.html'],
+      ['Esri · Curvature in visibility analysis', 'https://pro.arcgis.com/en/pro-app/3.3/tool-reference/3d-analyst/using-viewshed-and-observer-points-for-visibility-analysis.htm'],
       [
         'USGS · From lidar to a terrain model',
         'https://www.usgs.gov/faqs/what-difference-between-lidar-data-and-a-digital-elevation-model-dem',

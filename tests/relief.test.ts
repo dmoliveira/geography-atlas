@@ -23,7 +23,11 @@ test('every upstream set is the exact inverse of the forward paths, including ed
     [13, 14, 15].map((c) => above(at(11, c)).size),
     [1, 2, 3],
   )
+  assert.equal(outlets.size, 113)
+  const bySize = [...outlets].sort((a, b) => above(b).size - above(a).size)
+  assert.deepEqual(bySize.slice(0, 2), [at(29, 18), at(1, 23)])
   assert.equal(above(at(29, 18)).size, 148)
+  assert.equal(above(at(1, 23)).size, 92)
   assert.equal(above(at(5, 28)).size, 48)
   assert.deepEqual(flow(heights, width, at(5, 28)), [at(5, 28)])
   assert.deepEqual(
